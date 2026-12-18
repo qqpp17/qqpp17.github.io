@@ -591,6 +591,19 @@ img { max-width: 100%; display: block; }
   .honor-thumb img { width: 160px; height: 108px; }
 }
 
+/* 正文内图片 */
+.prose img {
+  display: block;
+  max-width: 520px;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  margin: 22px 0 8px;
+  cursor: zoom-in;
+  transition: border-color 0.25s ease;
+}
+.prose img:hover { border-color: var(--accent); }
+
 /* CSDN 文章卡片 */
 .csdn-card {
   display: flex;

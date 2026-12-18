@@ -38,11 +38,18 @@
   }
 
   document.addEventListener('click', function (e) {
-    var target = e.target.closest ? e.target.closest('.honor-thumb') : null;
-    if (!target) return;
-    var el = target.querySelector('img');
-    if (!el) return;
-    show(el.currentSrc || el.src, el.getAttribute('data-lightbox') || el.alt);
+    if (!e.target.closest) return;
+    var thumb = e.target.closest('.honor-thumb');
+    if (thumb) {
+      var el = thumb.querySelector('img');
+      if (!el) return;
+      show(el.currentSrc || el.src, el.getAttribute('data-lightbox') || el.alt);
+      return;
+    }
+    var im = e.target.closest('.prose img');
+    if (im) {
+      show(im.currentSrc || im.src, im.alt || '');
+    }
   });
 
   document.addEventListener('keydown', function (e) {
