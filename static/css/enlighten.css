@@ -604,6 +604,82 @@ img { max-width: 100%; display: block; }
 }
 .prose img:hover { border-color: var(--accent); }
 
+/* 通知助手在线体验 */
+.ndemo {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(36, 71, 255, 0.08), rgba(36, 71, 255, 0) 55%);
+  padding: 26px 28px;
+  margin: 26px 0 8px;
+  border-radius: 2px;
+}
+.ndemo h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.ndemo .ndemo-sub { font-size: 12.5px; color: var(--dim); margin-bottom: 20px; line-height: 1.7; }
+.ndemo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.ndemo-field { display: flex; flex-direction: column; gap: 6px; }
+.ndemo-field.full { grid-column: 1 / -1; }
+.ndemo-field label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.ndemo-field input,
+.ndemo-field select,
+.ndemo-field textarea {
+  width: 100%;
+  background: #0b0b0d;
+  border: 1px solid var(--line);
+  color: #fff;
+  font-size: 13.5px;
+  font-family: inherit;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.ndemo-field input:focus,
+.ndemo-field select:focus,
+.ndemo-field textarea:focus { border-color: var(--accent); }
+.ndemo-field textarea { resize: vertical; min-height: 62px; line-height: 1.6; }
+.ndemo-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.ndemo-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #fff;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.ndemo-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ndemo-btn.primary { border-color: var(--accent); background: rgba(36, 71, 255, 0.16); }
+.ndemo-btn.primary:hover { color: #fff; background: var(--accent); }
+.ndemo textarea.ndemo-output {
+  margin-top: 18px;
+  min-height: 200px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  color: #e9e9ee;
+  background: #08080a;
+  border-color: rgba(36, 71, 255, 0.35);
+}
+@media (max-width: 760px) {
+  .ndemo { padding: 20px 18px; }
+  .ndemo-grid { grid-template-columns: 1fr; }
+}
+
 /* CSDN 文章卡片 */
 .csdn-card {
   display: flex;
