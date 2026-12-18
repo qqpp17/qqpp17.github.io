@@ -84,11 +84,13 @@
       <div class="eyebrow">04 / Writing</div>
       <h2>最新文章</h2>
     </div>
-    <p>学习笔记、技术分享与日常思考。</p>
-    <a class="more" href="{{ "/posts/" | relURL }}">全部文章 →</a>
+    <p>文章主要发布在 CSDN，学习笔记、技术分享与日常思考。</p>
+    <a class="more" href="{{ site.Params.csdn }}" target="_blank" rel="noopener">前往 CSDN →</a>
   </div>
+  {{ partial "csdn-card.html" . }}
+  {{ with $posts }}
   <div class="post-list">
-    {{ range first 4 $posts }}
+    {{ range first 4 . }}
     <a class="post-row" href="{{ .RelPermalink }}">
       <div class="date">{{ .Date.Format "2006.01.02" }}</div>
       <div>
@@ -98,6 +100,7 @@
     </a>
     {{ end }}
   </div>
+  {{ end }}
 </section>
 
 {{ end }}

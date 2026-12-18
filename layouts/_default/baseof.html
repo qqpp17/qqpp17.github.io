@@ -44,6 +44,7 @@
         <a href="{{ "/posts/" | relURL }}">文章</a>
         <a href="{{ "/about/" | relURL }}">关于</a>
         {{ with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+        {{ with site.Params.csdn }}<a href="{{ . }}" target="_blank" rel="noopener">CSDN ↗</a>{{ end }}
         {{ with site.Params.email }}<a href="mailto:{{ . }}">Email ↗</a>{{ end }}
       </div>
     </div>

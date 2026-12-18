@@ -37,6 +37,7 @@
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
   </div>
+  {{ if eq .Section "posts" }}{{ partial "csdn-card.html" . }}{{ end }}
   <div class="post-list">
     {{ range .Pages }}
     <a class="post-row" href="{{ .RelPermalink }}">
