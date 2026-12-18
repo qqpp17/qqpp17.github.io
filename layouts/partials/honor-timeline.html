@@ -1,6 +1,7 @@
 {{- $items := .items -}}
 <ol class="honor-timeline">
   {{ range $items }}
+  {{ $title := .title }}
   <li class="honor-item" data-level="{{ .level }}">
     <div class="honor-date">{{ .date }}</div>
     <div class="honor-body">
@@ -15,6 +16,12 @@
         {{ with .team }}<span>获奖单位：{{ . }}</span>{{ end }}
         {{ with .issuer }}<span>颁奖单位：{{ . }}</span>{{ end }}
       </div>
+      {{ with .img }}
+      <div class="honor-thumb">
+        <img src="{{ . | relURL }}" alt="{{ $title }} 证书" loading="lazy" data-lightbox="{{ $title }}">
+        <span class="hint">点击查看证书 ↗</span>
+      </div>
+      {{ end }}
     </div>
   </li>
   {{ end }}

@@ -5,6 +5,21 @@
   type: "个人"
   title: "第九届传智杯程序设计挑战赛 B 组省赛三等奖"
   issuer: "传智杯大赛组委会"
+  img: "/img/honors/chuanzhi-cup.png"
+
+- date: "2026.10"
+  level: "院级"
+  type: "个人"
+  title: "网络空间安全学院 优秀学生干部"
+  issuer: "广州软件学院网络空间安全学院"
+  img: "/img/honors/college-officer-excellent.jpg"
+
+- date: "2026.10"
+  level: "院级"
+  type: "个人"
+  title: "网络空间安全学院 2025-2026 学年第二学期学风建设 班级学习标兵"
+  issuer: "广州软件学院网络空间安全学院"
+  img: "/img/honors/class-study-model.jpg"
 
 - date: "2026.08"
   level: "省级"
@@ -20,18 +35,21 @@
   title: "广州软件学院“学思践悟习思想、勤学善思向未来”主题教育活动班级 三等奖"
   team: "25 级专本网络工程 3 班"
   issuer: "中共广州软件学院委员会"
+  img: "/img/honors/class-theme-third.jpg"
 
 - date: "2026.07.06"
   level: "校级"
   type: "个人"
   title: "广州软件学院“学思践悟习思想、勤学善思向未来”主题教育活动 学习标兵"
   issuer: "中共广州软件学院委员会"
+  img: "/img/honors/study-model.jpg"
 
 - date: "2026.07.05"
   level: "院级"
   type: "个人"
   title: "软件与人工智能学院 & 网络空间安全学院青年马克思主义者培养工程培训班结业评定 优秀"
   issuer: "共青团广州软件学院网络空间安全学院委员会"
+  img: "/img/honors/qingma-excellent.jpg"
 
 - date: "2026.06"
   level: "校级"
@@ -40,6 +58,7 @@
   project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
   team: "菁草灵穴·智颐阁团队"
   issuer: "广州软件学院（科技学术节）"
+  img: "/img/honors/software-design-first.jpg"
 
 - date: "2026.06"
   level: "院级"
@@ -48,6 +67,16 @@
   project: "智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地"
   team: "智护银龄团队"
   issuer: "广州软件学院电子信息与控制工程学院"
+  img: "/img/honors/xinguang-zhihuyinling.jpg"
+
+- date: "2026.06"
+  level: "院级"
+  type: "集体"
+  title: "2025-2026 学年省级科创立项、学科竞赛成果优异，被评为 芯光优秀奖"
+  project: "灵境智控——基于 OpenHarmony 和星闪通信的智能家居系统"
+  team: "灵境智控团队"
+  issuer: "广州软件学院电子信息与控制工程学院"
+  img: "/img/honors/xinguang-lingjing.jpg"
 
 - date: "2026.05.20"
   level: "校级"
@@ -56,12 +85,14 @@
   project: "两分钟原则，告别拖延"
   team: "《两分钟原则，告别拖延》团队"
   issuer: "广州软件学院"
+  img: "/img/honors/shortvideo-second.jpg"
 
 - date: "2026.05.08"
   level: "省级"
   type: "个人"
   title: "第十七届蓝桥杯全国大学生软件和信息技术大赛软件赛 Web 应用开发大学组广东赛区 二等奖"
   issuer: "蓝桥杯大赛组织委员会"
+  img: "/img/honors/lanqiao-second.png"
 
 - date: "2026.05"
   level: "省级"
@@ -70,6 +101,7 @@
   project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
   team: "菁草灵穴·智颐阁团队"
   issuer: "广东省计算机学会、海峡两岸暨港澳地区大学生计算机创新作品赛组织委员会"
+  img: "/img/honors/strait-cup-excellent.png"
 
 - date: "2026.05"
   level: "院级"
@@ -77,12 +109,14 @@
   title: "网络空间安全学院“学思践悟习思想、勤学善思向未来”主题教育活动 一等奖"
   team: "25 级专本网络工程 3 班"
   issuer: "广州软件学院网络空间安全学院"
+  img: "/img/honors/college-theme-first.jpg"
 
 - date: "2026.05"
   level: "院级"
   type: "个人"
   title: "网络空间安全学院主题教育活动 先进个人"
   issuer: "广州软件学院网络空间安全学院"
+  img: "/img/honors/theme-advanced-individual.jpg"
 
 - date: "2026.04.29"
   level: "院级"
@@ -91,6 +125,7 @@
   project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
   team: "菁草灵穴·智颐阁团队"
   issuer: "中共广州软件学院软件与人工智能学院委员会"
+  img: "/img/honors/3s-second.jpg"
 
 - date: "2026.04.28"
   level: "省级"
@@ -100,6 +135,7 @@
   team: "智护银龄团队"
   issuer: "广东省（省级科创立项）"
   note: "立项类成果 · 项目编号 pdjh2026ak278"
+  img: "/img/honors/climb-key-approval.jpg"
 
 - date: "2026"
   level: "校级"
@@ -108,6 +144,7 @@
   project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
   team: "菁草灵穴·智颐阁团队"
   issuer: "广州软件学院"
+  img: "/img/honors/ciic-school-jingcao.jpg"
 
 - date: "2026"
   level: "校级"
@@ -116,6 +153,7 @@
   project: "颐康智衣——适老化智能养老监护服装引领者"
   team: "颐康智衣团队"
   issuer: "广州软件学院"
+  img: "/img/honors/ciic-school-yikang.jpg"
 
 - date: "2026"
   level: "校级"
@@ -125,6 +163,7 @@
   team: "项目团队（成员含潘华珍）"
   issuer: "广州软件学院"
   note: "立项类成果 · 项目编号 DCXM2026101"
+  img: "/img/honors/dcxm-approval.jpg"
 
 - date: "2026.01.25"
   level: "校级"
@@ -132,12 +171,14 @@
   title: "广州软件学院校赛 ACM 冬季赛 银奖"
   team: "flag 团队"
   issuer: "广州软件学院 ACM 算法编程协会"
+  img: "/img/honors/acm-winter-silver.jpg"
 
 - date: "2025.12.12"
   level: "院级"
   type: "个人"
   title: "网络空间安全学院心灵牧场 2025-2026 学年第一学期工作表现突出，荣获 优秀干事"
   issuer: "网络空间安全学院心灵牧场"
+  img: "/img/honors/xinling-muchang-excellent.jpg"
 
 - date: "2025.12.02"
   level: "院级"
@@ -145,6 +186,7 @@
   title: "网络空间安全学院第十八届“网络之锋”新生辩论赛 季军"
   team: "25 级网络工程 3 班"
   issuer: "广州软件学院网络空间安全学院"
+  img: "/img/honors/debate-third.jpg"
 
 - date: "2025.12"
   level: "市级/区级"
@@ -153,12 +195,14 @@
   project: "菁草灵穴·智颐阁"
   team: "菁草灵穴·智颐阁团队"
   issuer: "杭州市余杭区委人才工作领导小组办公室"
+  img: "/img/honors/ai-hangzhou-top100.jpg"
 
 - date: "2025.11.25"
   level: "院级"
   type: "个人"
   title: "团员教育评议 优秀"
   issuer: "共青团广州软件学院网络空间安全学院委员会"
+  img: "/img/honors/league-member-excellent.png"
 
 - date: "2025.11"
   level: "院级"
@@ -167,6 +211,16 @@
   project: "智护银龄——适老化智能服装先锋"
   team: "智护银龄——适老化智能服装先锋团队"
   issuer: "广州软件学院电子信息与控制工程学院"
+  img: "/img/honors/college-cup-first.jpg"
+
+- date: "2025.11"
+  level: "院级"
+  type: "集体"
+  title: "电子信息与控制工程学院第十九届“挑战杯”广东大学生课外学术科技作品竞赛院赛 三等奖"
+  project: "颐康智防"
+  team: "颐康智防团队"
+  issuer: "广州软件学院电子信息与控制工程学院"
+  img: "/img/honors/yikang-zhifang-third.jpg"
 
 - date: "2025.11"
   level: "院级"
@@ -175,3 +229,4 @@
   project: "菁草灵穴·智颐阁"
   team: "菁草灵穴·智颐阁团队"
   issuer: "广州软件学院软件与人工智能学院"
+  img: "/img/honors/college-selection-excellent.jpg"
