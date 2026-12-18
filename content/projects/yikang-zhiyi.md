@@ -5,7 +5,7 @@ summary: "面向乡村老人防跌倒防护场景的智能可穿戴项目：融�
 tags: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk", "uni-app", "MQTT", "FastAPI"]
 role: "核心开发 · 智能体编排与 RAG"
 period: "2025.10 — 至今"
-repo: "https://github.com/Gamesome666/fulvshou"
+repo: "https://github.com/qqpp17/healthy"
 featured: true
 weight: 1
 draft: false
@@ -41,4 +41,4 @@ draft: false
 - 获第十五届“挑战杯”广东大学生创业计划竞赛铜奖
 - 入选“攀登计划”省重点项目
 - 参与 ICR 论文撰写（非第一作者）
-- 项目代码已开源：[Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou)
+- 项目代码已开源：[qqpp17/healthy](https://github.com/qqpp17/healthy)（上游团队仓库：[Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou)）
