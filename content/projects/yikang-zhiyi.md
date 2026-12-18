@@ -2,10 +2,10 @@
 title: "颐康智衣 · 老人防跌倒智能体"
 date: 2025-10-01T12:00:00+08:00
 summary: "面向乡村老人防跌倒防护场景的智能可穿戴项目：融合动态姿态识别、方言语音、健康知识问答与告警建议，核心开发。"
-tags: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk"]
+tags: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk", "uni-app", "MQTT", "FastAPI"]
 role: "核心开发 · 智能体编排与 RAG"
 period: "2025.10 — 至今"
-repo: "https://github.com/qqpp17"
+repo: "https://github.com/Gamesome666/fulvshou"
 featured: true
 weight: 1
 draft: false
@@ -27,9 +27,18 @@ draft: false
 - **RAG 知识库**：基于通义千问（DashScope）、DashScope Embedding 与本地 FAISS，完成文档解析清洗、分块向量化、检索重排与效果评估
 - **多模态协同**：把姿态识别结果、语音输入与知识库检索统一到同一条对话链路中
 
+## 工程架构（代码已开源）
+
+- **前端**：uni-app + Vue 3 跨平台应用（H5 / 微信小程序），六个业务页面（首页、数据、详情、设备、用户、登录）+ SCSS 样式，全局状态管理与统一悬浮 AI 入口
+- **后端**：Node.js + Express，订阅 MQTT 设备数据后通过 WebSocket 实时推送前端，提供数据/设备/用户等 REST 接口；未接硬件时自动进入模拟数据模式便于联调
+- **AI 服务**：Python + FastAPI，内置「小花」健康助手——方言词库 + 物品养生库 JSONL 知识文件、BM25 检索、工具注册表与外部 MCP 客户端
+- **决策链**：助手回答按「目标澄清 → 约束盘点 → 路径设计 → 执行取证 → 交叉校验 → 结论交付」六阶段决策链逐条 SSE 推送，思考过程可折叠查看；密钥集中在 `.env`，离线时仍可跑完整链路与自检脚本
+- **硬件链路**：可穿戴设备 → MQTT Broker → 后端订阅 → WebSocket/SSE → 前端展示
+
 ## 成果
 
 - 已完成真实设备制作，配套小程序准备上线
 - 获第十五届“挑战杯”广东大学生创业计划竞赛铜奖
 - 入选“攀登计划”省重点项目
 - 参与 ICR 论文撰写（非第一作者）
+- 项目代码已开源：[Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou)
