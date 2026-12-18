@@ -4,9 +4,9 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Journey</div>
-      <h2>{{ .Title }}</h2>
+      <h2 data-i18n="exp.title">{{ .Title }}</h2>
     </div>
-    <p>{{ .Description }}</p>
+    <p data-i18n="exp.desc">{{ .Description }}</p>
   </div>
 </section>
 
@@ -15,9 +15,9 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Education</div>
-      <h2>教育背景</h2>
+      <h2 data-i18n="exp.edu.title">教育背景</h2>
     </div>
-    <p>从专科到本科，两段都以专业前 1% 的成绩完成。</p>
+    <p data-i18n="exp.edu.desc">从专科到本科，两段都以专业前 1% 的成绩完成。</p>
   </div>
   {{ partial "timeline.html" (dict "items" $edu "showKind" false) }}
 </section>
@@ -27,9 +27,9 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Internship</div>
-      <h2>实习经历</h2>
+      <h2 data-i18n="exp.intern.title">实习经历</h2>
     </div>
-    <p>在真实产品里做全栈开发，打通前端、后端与 AI 推理链路。</p>
+    <p data-i18n="exp.intern.desc">在真实产品里做全栈开发，打通前端、后端与 AI 推理链路。</p>
   </div>
   {{ partial "timeline.html" (dict "items" $intern "showKind" false) }}
 </section>
@@ -39,9 +39,9 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Work</div>
-      <h2>工作经历</h2>
+      <h2 data-i18n="exp.work.title">工作经历</h2>
     </div>
-    <p>WebGL / WebGIS 方向的前端开发与性能优化。</p>
+    <p data-i18n="exp.work.desc">WebGL / WebGIS 方向的前端开发与性能优化。</p>
   </div>
   {{ partial "timeline.html" (dict "items" $work "showKind" false) }}
 </section>
@@ -50,13 +50,13 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Honors</div>
-      <h2>荣誉奖项</h2>
+      <h2 data-i18n="exp.honors.title">荣誉奖项</h2>
     </div>
-    <p>竞赛与项目实践中的阶段性成果。</p>
+    <p data-i18n="exp.honors.desc">竞赛与项目实践中的阶段性成果。</p>
   </div>
   {{ partial "honor-timeline.html" (dict "items" (where hugo.Data.honors "level" "in" (slice "省级" "市级/区级"))) }}
   <div style="margin-top:28px">
-    <a class="more" href="{{ "/honors/" | relURL }}" style="font-size:13px;color:#fff;border-bottom:1px solid var(--accent);padding-bottom:4px">查看全部 {{ len hugo.Data.honors }} 项荣誉 →</a>
+    <a class="more" href="{{ "/honors/" | relURL }}" style="font-size:13px;color:var(--fg);border-bottom:1px solid var(--accent);padding-bottom:4px" data-i18n="exp.honors.all" data-i18n-vars="n:{{ len hugo.Data.honors }}">查看全部 {{ len hugo.Data.honors }} 项荣誉 →</a>
   </div>
 </section>
 
@@ -64,13 +64,13 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Skills</div>
-      <h2>专业技能</h2>
+      <h2 data-i18n="exp.skills.title">专业技能</h2>
     </div>
-    <p>课程学习与项目实践中积累的工具箱，仍在持续扩充。</p>
+    <p data-i18n="exp.skills.desc">课程学习与项目实践中积累的工具箱，仍在持续扩充。</p>
   </div>
   <div class="about-grid">
     <div>
-      <h3>能力清单</h3>
+      <h3 data-i18n="exp.skills.list">能力清单</h3>
       {{ range hugo.Data.skills }}
       <div class="skill-group">
         <div class="label">{{ .label }}</div>
@@ -79,12 +79,12 @@
       {{ end }}
     </div>
     <div id="contact">
-      <h3>联系我</h3>
-      <p>欢迎交流技术、项目合作或实习机会。通常会在 1-2 天内回复。</p>
+      <h3 data-i18n="exp.contact.title">联系我</h3>
+      <p data-i18n="exp.contact.desc">欢迎交流技术、项目合作或实习机会。通常会在 1-2 天内回复。</p>
       <div class="contact-row">
         {{ with site.Params.email }}<a class="btn-line" href="mailto:{{ . }}">Email ↗</a>{{ end }}
         {{ with site.Params.github }}<a class="btn-line" href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
-        <a class="btn-line" href="{{ "/projects/" | relURL }}">查看项目 →</a>
+        <a class="btn-line" href="{{ "/projects/" | relURL }}" data-i18n="exp.contact.more">查看项目 →</a>
       </div>
     </div>
   </div>

@@ -6,9 +6,9 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Selected Work</div>
-      <h2>全部项目</h2>
+      <h2 data-i18n="projects.list.title">全部项目</h2>
     </div>
-    <p>{{ .Description | default "个人作品与课程项目合集：从想法到上线的完整实践。" }}</p>
+    <p data-i18n="projects.list.desc">{{ .Description | default "个人作品与课程项目合集：从想法到上线的完整实践。" }}</p>
   </div>
   <div class="cell-grid">
     {{ range sort .Pages "Weight" }}
@@ -22,7 +22,7 @@
       <div class="meta">
         <span>{{ .Params.role }}</span>
         <span>{{ .Params.period }}</span>
-        <span class="go">查看详情 →</span>
+        <span class="go" data-i18n="projects.more">查看详情 →</span>
       </div>
     </a>
     {{ end }}
@@ -34,7 +34,7 @@
 <div class="page-wrap">
   <div class="page-head">
     <div class="eyebrow">{{ if eq .Section "posts" }}Writing{{ else }}Archive{{ end }}</div>
-    <h1>{{ .Title }}</h1>
+    <h1 data-i18n="{{ if eq .Section "posts" }}posts.title{{ else }}projects.title{{ end }}">{{ .Title }}</h1>
     {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
   </div>
   {{ if eq .Section "posts" }}{{ partial "csdn-card.html" . }}{{ end }}
@@ -48,7 +48,7 @@
       </div>
     </a>
     {{ else }}
-    <div class="empty">这里还没有内容，敬请期待。</div>
+    <div class="empty" data-i18n="list.empty">这里还没有内容，敬请期待。</div>
     {{ end }}
   </div>
 </div>

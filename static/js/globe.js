@@ -77,22 +77,33 @@
   requestAnimationFrame(frame);
 
   // 文字模糊揭示
-  var blurWord = document.getElementById('blurWord');
-  var revealBtn = document.getElementById('revealBtn');
-  if (!blurWord || !revealBtn) return;
   var revealed = false;
-  var label = revealBtn.querySelector('.label');
 
-  function reveal() {
+  function bindHero() {
+    var blurWord = document.getElementById('blurWord');
+    var revealBtn = document.getElementById('revealBtn');
+    if (!blurWord || !revealBtn) return;
+    var label = revealBtn.querySelector('.label');
+
     if (revealed) {
-      window.location.href = revealBtn.getAttribute('data-href') || '/projects/';
-      return;
+      blurWord.classList.add('revealed');
+      if (label) label.textContent = revealBtn.getAttribute('data-revealed-text') || '查看我的项目';
     }
-    revealed = true;
-    blurWord.classList.add('revealed');
-    if (label) label.textContent = revealBtn.getAttribute('data-revealed-text') || '查看我的项目';
+
+    function reveal() {
+      if (revealed) {
+        window.location.href = revealBtn.getAttribute('data-href') || '/projects/';
+        return;
+      }
+      revealed = true;
+      blurWord.classList.add('revealed');
+      if (label) label.textContent = revealBtn.getAttribute('data-revealed-text') || '查看我的项目';
+    }
+
+    revealBtn.addEventListener('click', reveal);
+    blurWord.addEventListener('click', reveal);
   }
 
-  revealBtn.addEventListener('click', reveal);
-  blurWord.addEventListener('click', reveal);
+  window.__rebindHero = bindHero;
+  bindHero();
 })();

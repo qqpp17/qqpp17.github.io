@@ -1,4 +1,4 @@
-{{ define "main" }}
+﻿{{ define "main" }}
 
 {{ $all := hugo.Data.honors }}
 {{ $prov := where $all "level" "省级" }}
@@ -10,25 +10,25 @@
   <div class="section-head">
     <div>
       <div class="eyebrow">Honors</div>
-      <h2>{{ .Title }}</h2>
+      <h2 data-i18n="honors.title">{{ .Title }}</h2>
     </div>
-    <p>{{ .Description }}</p>
+    <p data-i18n="honors.desc">{{ .Description }}</p>
   </div>
 
   <div class="honor-stats">
-    <div class="stat"><div class="num">{{ len $all }}</div><div class="label">全部</div></div>
-    <div class="stat"><div class="num">{{ len $prov }}</div><div class="label">省级</div></div>
-    <div class="stat"><div class="num">{{ len $city }}</div><div class="label">市级 / 区级</div></div>
-    <div class="stat"><div class="num">{{ len $school }}</div><div class="label">校级</div></div>
-    <div class="stat"><div class="num">{{ len $college }}</div><div class="label">院级</div></div>
+    <div class="stat"><div class="num">{{ len $all }}</div><div class="label" data-i18n="honors.all">全部</div></div>
+    <div class="stat"><div class="num">{{ len $prov }}</div><div class="label" data-i18n="honors.prov">省级</div></div>
+    <div class="stat"><div class="num">{{ len $city }}</div><div class="label" data-i18n="honors.city">市级 / 区级</div></div>
+    <div class="stat"><div class="num">{{ len $school }}</div><div class="label" data-i18n="honors.school">校级</div></div>
+    <div class="stat"><div class="num">{{ len $college }}</div><div class="label" data-i18n="honors.college">院级</div></div>
   </div>
 
   <div class="honor-filter" role="tablist" aria-label="按级别筛选">
-    <button class="filter-btn active" data-filter="all">全部 <span>{{ len $all }}</span></button>
-    <button class="filter-btn" data-filter="省级">省级 <span>{{ len $prov }}</span></button>
-    <button class="filter-btn" data-filter="市级/区级">市级 / 区级 <span>{{ len $city }}</span></button>
-    <button class="filter-btn" data-filter="校级">校级 <span>{{ len $school }}</span></button>
-    <button class="filter-btn" data-filter="院级">院级 <span>{{ len $college }}</span></button>
+    <button class="filter-btn active" data-filter="all"><span class="lbl" data-i18n="honors.all">全部</span> <span>{{ len $all }}</span></button>
+    <button class="filter-btn" data-filter="省级"><span class="lbl" data-i18n="honors.prov">省级</span> <span>{{ len $prov }}</span></button>
+    <button class="filter-btn" data-filter="市级/区级"><span class="lbl" data-i18n="honors.city">市级 / 区级</span> <span>{{ len $city }}</span></button>
+    <button class="filter-btn" data-filter="校级"><span class="lbl" data-i18n="honors.school">校级</span> <span>{{ len $school }}</span></button>
+    <button class="filter-btn" data-filter="院级"><span class="lbl" data-i18n="honors.college">院级</span> <span>{{ len $college }}</span></button>
   </div>
 
   {{ partial "honor-timeline.html" (dict "items" $all) }}
