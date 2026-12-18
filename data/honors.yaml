@@ -1,11 +1,11 @@
-# 荣誉奖项（荣誉页 / 经历页 / 首页共用）
+﻿# 荣誉奖项（荣誉页 / 经历页 / 首页共用）
 # 按获奖时间倒序排列。level: 省级 / 市级/区级 / 校级 / 院级；type: 集体 / 个人
 - date: "2026.11"
   level: "省级"
   type: "个人"
   title: "第九届传智杯程序设计挑战赛 B 组省赛三等奖"
   issuer: "传智杯大赛组委会"
-  img: "/img/honors/chuanzhi-cup.png"
+  img: "/img/honors/chuanzhi-cup.jpg"
 
 - date: "2026.10"
   level: "院级"
@@ -92,7 +92,7 @@
   type: "个人"
   title: "第十七届蓝桥杯全国大学生软件和信息技术大赛软件赛 Web 应用开发大学组广东赛区 二等奖"
   issuer: "蓝桥杯大赛组织委员会"
-  img: "/img/honors/lanqiao-second.png"
+  img: "/img/honors/lanqiao-second.jpg"
 
 - date: "2026.05"
   level: "省级"
@@ -101,7 +101,7 @@
   project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
   team: "菁草灵穴·智颐阁团队"
   issuer: "广东省计算机学会、海峡两岸暨港澳地区大学生计算机创新作品赛组织委员会"
-  img: "/img/honors/strait-cup-excellent.png"
+  img: "/img/honors/strait-cup-excellent.jpg"
 
 - date: "2026.05"
   level: "院级"
@@ -202,7 +202,7 @@
   type: "个人"
   title: "团员教育评议 优秀"
   issuer: "共青团广州软件学院网络空间安全学院委员会"
-  img: "/img/honors/league-member-excellent.png"
+  img: "/img/honors/league-member-excellent.jpg"
 
 - date: "2025.11"
   level: "院级"
