@@ -1,7 +1,7 @@
----
+﻿---
 title: "个人简介"
 date: 2026-08-13T10:00:00+08:00
-draft: false
+draft: true
 ---
 
 ## 潘华珍

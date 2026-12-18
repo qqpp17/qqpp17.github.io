@@ -1,0 +1,63 @@
+﻿{{ define "main" }}
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Journey</div>
+      <h2>{{ .Title }}</h2>
+    </div>
+    <p>{{ .Description }}</p>
+  </div>
+  <div class="timeline">
+    {{ range hugo.Data.experience }}
+    <div class="tl-row">
+      <div class="period">{{ .period }}</div>
+      <div>
+        <h3>{{ .title }}<span class="kind">{{ .kind }}</span></h3>
+        <div class="org">{{ .org }}</div>
+        <p>{{ .summary }}</p>
+        {{ with .points }}
+        <ul class="points">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{ end }}
+        {{ with .tags }}
+        <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Skills</div>
+      <h2>专业技能</h2>
+    </div>
+    <p>课程学习与项目实践中积累的工具箱，仍在持续扩充。</p>
+  </div>
+  <div class="about-grid">
+    <div>
+      <h3>能力清单</h3>
+      {{ range hugo.Data.skills }}
+      <div class="skill-group">
+        <div class="label">{{ .label }}</div>
+        <div class="items">{{ range .items }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      </div>
+      {{ end }}
+    </div>
+    <div id="contact">
+      <h3>联系我</h3>
+      <p>欢迎交流技术、项目合作或实习机会。通常会在 1-2 天内回复。</p>
+      <div class="contact-row">
+        {{ with site.Params.email }}<a class="btn-line" href="mailto:{{ . }}">Email ↗</a>{{ end }}
+        {{ with site.Params.github }}<a class="btn-line" href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+        <a class="btn-line" href="{{ "/projects/" | relURL }}">查看项目 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

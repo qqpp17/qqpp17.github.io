@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ site.Title }} · 个人主页与作品集{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{{ site.Params.favicon | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="{{ "css/enlighten.css" | relURL }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="{{ "/" | relURL }}">PAN<span>.</span>HZ</a>
+    <div class="nav-links">
+      <a href="{{ "/" | relURL }}" {{ if .IsHome }}class="active"{{ end }}>首页</a>
+      <a href="{{ "/projects/" | relURL }}" {{ if hasPrefix .RelPermalink "/projects" }}class="active"{{ end }}>项目</a>
+      <a href="{{ "/experience/" | relURL }}" {{ if hasPrefix .RelPermalink "/experience" }}class="active"{{ end }}>经历</a>
+      <a href="{{ "/posts/" | relURL }}" {{ if hasPrefix .RelPermalink "/posts" }}class="active"{{ end }}>文章</a>
+      <a href="{{ "/about/" | relURL }}" {{ if hasPrefix .RelPermalink "/about" }}class="active"{{ end }}>关于</a>
+    </div>
+    <a class="nav-cta" href="{{ "/about/#contact" | relURL }}">联系我</a>
+  </nav>
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="{{ "/" | relURL }}">PAN<span>.</span>HZ</a>
+        <p class="blurb">{{ site.Params.description }}</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ "/projects/" | relURL }}">项目</a>
+        <a href="{{ "/experience/" | relURL }}">经历</a>
+        <a href="{{ "/posts/" | relURL }}">文章</a>
+        <a href="{{ "/about/" | relURL }}">关于</a>
+        {{ with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+        {{ with site.Params.email }}<a href="mailto:{{ . }}">Email ↗</a>{{ end }}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now.Year }} {{ site.Params.author }} · {{ site.Params.motto }}</span>
+      <span>Built with Hugo · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  {{ if .IsHome }}
+  <script src="{{ "js/land-points.js" | relURL }}"></script>
+  <script src="{{ "js/globe.js" | relURL }}"></script>
+  {{ end }}
+</body>
+</html>

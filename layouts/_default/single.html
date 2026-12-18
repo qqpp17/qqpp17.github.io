@@ -1,0 +1,42 @@
+﻿{{ define "main" }}
+
+{{ if eq .Section "projects" }}
+
+<div class="detail-wrap">
+  <header class="project-hero">
+    <a class="back" href="{{ "/projects/" | relURL }}">← 返回项目列表</a>
+    <h1>{{ .Title }}</h1>
+    {{ with .RawSummary }}<p class="summary">{{ . }}</p>{{ end }}
+    <div class="meta-grid">
+      {{ with .Params.role }}<div><div class="k">角色</div><div class="v">{{ . }}</div></div>{{ end }}
+      {{ with .Params.period }}<div><div class="k">周期</div><div class="v">{{ . }}</div></div>{{ end }}
+      {{ with .Params.tags }}<div><div class="k">技术栈</div><div class="v">{{ delimit . " · " }}</div></div>{{ end }}
+      {{ with .Params.link }}<div><div class="k">线上地址</div><div class="v"><a href="{{ . }}" target="_blank" rel="noopener" style="color:var(--accent)">{{ . }} ↗</a></div></div>{{ end }}
+      {{ with .Params.repo }}<div><div class="k">代码仓库</div><div class="v"><a href="{{ . }}" target="_blank" rel="noopener" style="color:var(--accent)">{{ . }} ↗</a></div></div>{{ end }}
+    </div>
+  </header>
+  <article class="detail-body prose">
+    {{ .Content }}
+  </article>
+</div>
+
+{{ else }}
+
+<div class="page-wrap">
+  <header class="page-head">
+    <div class="eyebrow">{{ if eq .Section "posts" }}Writing{{ else }}Page{{ end }}</div>
+    <h1>{{ .Title }}</h1>
+    <div class="meta">
+      {{ if eq .Section "posts" }}<span>{{ .Date.Format "2006.01.02" }}</span>{{ end }}
+      {{ with .Params.tags }}<span>{{ delimit . " / " }}</span>{{ end }}
+      {{ if eq .Section "posts" }}<span>{{ .ReadingTime }} 分钟阅读</span>{{ end }}
+    </div>
+  </header>
+  <article class="prose">
+    {{ .Content }}
+  </article>
+</div>
+
+{{ end }}
+
+{{ end }}

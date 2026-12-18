@@ -1,72 +1,91 @@
-{{ define "main"}}
+﻿{{ define "main" }}
 
-<!-- 个人简介 Hero 区 (简约风格) -->
-<section class="dream-hero max-w-[72ch] mx-auto px-4 mt-6 mb-8 text-center">
-  <div class="hero-card p-5 md:p-7">
-    <!-- 头像 + 名字 -->
-    <div class="flex items-center justify-center gap-4 mb-4">
-      <div class="hero-avatar w-[56px] h-[56px] rounded-full overflow-hidden shrink-0">
-        <img src="{{ site.Params.avatar | relURL }}" alt="{{ site.Params.author }}" class="w-full h-full object-cover" />
-      </div>
-      <div class="text-left">
-        <h1 class="text-xl md:text-2xl font-bold mb-0.5 leading-tight">
-          {{ site.Params.author }}
-        </h1>
-        <p class="text-base-content/50 text-sm">{{ site.Params.motto }}</p>
-      </div>
+<section class="hero">
+  <div class="tag">Portfolio · {{ now.Year }}</div>
+  <h1 class="title">用代码记录成长，<br>把想法做成 <span class="blur" id="blurWord">真实的作品</span></h1>
+  <p class="subtitle">{{ site.Params.author }}的个人主页 · 计算机科学与技术专业本科生。<br>这里展示我的项目实践、成长经历与技术文章。</p>
+  <button class="cta" id="revealBtn" data-href="{{ "/projects/" | relURL }}" data-revealed-text="查看我的项目">
+    <span class="label">揭晓关键词</span><span class="arrow">→</span>
+  </button>
+  <div class="globe"><canvas id="globe"></canvas></div>
+  <div class="hint">点击按钮或模糊文字 · 揭晓这句标语</div>
+</section>
+
+{{ $projects := sort (where site.RegularPages "Section" "projects") "Weight" }}
+<section class="section" id="projects">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">01 / Selected Work</div>
+      <h2>精选项目</h2>
     </div>
-
-    <!-- 标签 -->
-    <div class="flex flex-wrap justify-center gap-1.5 my-3">
-      <span class="badge badge-lg">前端开发</span>
-      <span class="badge badge-lg">Hugo 博客</span>
-      <span class="badge badge-lg">多彩设计</span>
-      <span class="badge badge-lg">终身学习</span>
-    </div>
-
-    <!-- 社交按钮 -->
-    <div class="flex flex-wrap justify-center gap-2 mt-3">
-      {{ range hugo.Data.socials.socials }}
-      <a href="{{ .href }}" target="{{ .target }}" title="{{ .title }}"
-         class="btn btn-sm rounded-full">
-        <ion-icon name="{{ .icon }}"></ion-icon>
-        <span class="hidden sm:inline">{{ .title }}</span>
-      </a>
+    <p>从课程设计到个人练习，每一个项目都完整走过了从想法、实现到上线的过程。</p>
+    <a class="more" href="{{ "/projects/" | relURL }}">全部项目 →</a>
+  </div>
+  <div class="cell-grid">
+    {{ range first 3 $projects }}
+    <a class="cell" href="{{ .RelPermalink }}">
+      <div class="num">{{ printf "%02d" .Weight }}</div>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .RawSummary }}</p>
+      {{ with .Params.tags }}
+      <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
       {{ end }}
-    </div>
-
-    <!-- 滚动提示 -->
-    <div class="mt-4 text-xs opacity-30">
-      <ion-icon name="chevron-down-outline"></ion-icon>
-    </div>
+      <div class="meta">
+        <span>{{ .Params.period }}</span>
+        <span class="go">查看详情 →</span>
+      </div>
+    </a>
+    {{ end }}
   </div>
 </section>
 
-<!-- 分隔线 -->
-<div class="max-w-[72ch] mx-auto px-4 mb-6">
-  <div class="divider text-xs">最新文章</div>
-</div>
-
-{{ $paginator := .Paginate (where site.RegularPages "Type" "posts") }}
-
-<div class="dream-grid opacity-0">
-  {{ range $paginator.Pages }}
-  <div class="w-full md:w-1/2 lg:w-1/3 xl:w-1/4 p-4 dream-column">
-    {{ .Render "summary" }}
+<section class="section" id="experience">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">02 / Journey</div>
+      <h2>经历概览</h2>
+    </div>
+    <p>教育背景、实习、社团与竞赛：一条持续向前的时间线。</p>
+    <a class="more" href="{{ "/experience/" | relURL }}">完整经历 →</a>
   </div>
-  {{ end }}
-</div>
+  <div class="timeline">
+    {{ range hugo.Data.experience }}
+    <div class="tl-row">
+      <div class="period">{{ .period }}</div>
+      <div>
+        <h3>{{ .title }}<span class="kind">{{ .kind }}</span></h3>
+        <div class="org">{{ .org }}</div>
+        <p>{{ .summary }}</p>
+        {{ with .tags }}
+        <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
 
-{{ if gt $paginator.TotalPages 1 }}
-<div class="flex justify-center mt-8">
-  {{ partial "paginator.html" (dict "paginator" $paginator) }}
-</div>
-{{ end }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+<section class="section" id="posts">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">03 / Writing</div>
+      <h2>最新文章</h2>
+    </div>
+    <p>学习笔记、技术分享与日常思考。</p>
+    <a class="more" href="{{ "/posts/" | relURL }}">全部文章 →</a>
+  </div>
+  <div class="post-list">
+    {{ range first 4 $posts }}
+    <a class="post-row" href="{{ .RelPermalink }}">
+      <div class="date">{{ .Date.Format "2006.01.02" }}</div>
+      <div>
+        <h3>{{ .Title }} <span>→</span></h3>
+        {{ with .Description }}<div class="desc">{{ . }}</div>{{ end }}
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
 
-{{ end }}
-
-{{ define "js" }}
-{{ if site.Params.Experimental.jsDate }}
-  {{ partial "luxon.html" . }}
-{{ end }}
 {{ end }}

@@ -1,0 +1,31 @@
+---
+title: "个人博客与作品集站点"
+date: 2026-12-18T12:00:00+08:00
+summary: "基于 Hugo + GitHub Pages 搭建的个人主页，原生 Canvas 实现点阵旋转地球首屏，零前端框架与构建链。"
+tags: ["Hugo", "GitHub Pages", "Canvas", "原生 JS"]
+role: "独立开发"
+period: "2026.08 — 至今"
+link: "https://qqpp17.github.io"
+repo: "https://github.com/qqpp17"
+featured: true
+weight: 1
+draft: false
+---
+
+## 项目背景
+
+希望有一个属于自己的长期主页，用来展示个人经历、课程项目与技术文章，同时作为前端练习的载体：不依赖 React/Vue 等框架，也不引入 npm 构建链，全部用原生 HTML / CSS / JavaScript 实现，保证 GitHub Pages 可以直接托管。
+
+## 技术方案
+
+- 使用 Hugo 生成静态站点，自定义模板与设计系统，不修改主题源码
+- 首屏点阵地球：用约 6000 个陆地点构成世界地图轮廓，转成球面单位向量后在 Canvas 中逐帧旋转，只绘制朝向观察者的点，亮度随深度递增
+- 文字模糊揭示：主标题关键词初始带 11px 模糊，点击按钮或词语后以 2.2s 缓动过渡到清晰
+- 设计系统：纯黑背景、电蓝强调色、1px 细线分区、760px 移动端断点
+- 通过 GitHub Actions 推送即自动构建并部署到 Pages
+
+## 个人收获
+
+- 理解了球面坐标到二维投影的变换过程，以及 Canvas 的 DPR 适配与性能取舍
+- 学会用 CSS 变量与栅格把一套视觉语言复用到全站多个页面
+- 养成小步提交、自动部署、线上验收的开发习惯

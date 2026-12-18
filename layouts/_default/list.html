@@ -1,0 +1,57 @@
+﻿{{ define "main" }}
+
+{{ if eq .Section "projects" }}
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Selected Work</div>
+      <h2>全部项目</h2>
+    </div>
+    <p>{{ .Description | default "个人作品与课程项目合集：从想法到上线的完整实践。" }}</p>
+  </div>
+  <div class="cell-grid">
+    {{ range sort .Pages "Weight" }}
+    <a class="cell" href="{{ .RelPermalink }}">
+      <div class="num">{{ printf "%02d" .Weight }}</div>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .RawSummary }}</p>
+      {{ with .Params.tags }}
+      <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+      <div class="meta">
+        <span>{{ .Params.role }}</span>
+        <span>{{ .Params.period }}</span>
+        <span class="go">查看详情 →</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+{{ else }}
+
+<div class="page-wrap">
+  <div class="page-head">
+    <div class="eyebrow">{{ if eq .Section "posts" }}Writing{{ else }}Archive{{ end }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
+  </div>
+  <div class="post-list">
+    {{ range .Pages }}
+    <a class="post-row" href="{{ .RelPermalink }}">
+      <div class="date">{{ .Date.Format "2006.01.02" }}</div>
+      <div>
+        <h3>{{ .Title }} <span>→</span></h3>
+        {{ with .Description }}<div class="desc">{{ . }}</div>{{ end }}
+      </div>
+    </a>
+    {{ else }}
+    <div class="empty">这里还没有内容，敬请期待。</div>
+    {{ end }}
+  </div>
+</div>
+
+{{ end }}
+
+{{ end }}
