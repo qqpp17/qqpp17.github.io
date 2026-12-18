@@ -302,6 +302,16 @@ img { max-width: 100%; display: block; }
 /* ---------- 经历时间线 ---------- */
 
 .timeline { border-top: 1px solid var(--line); }
+.tl-group-label {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-family: var(--mono);
+  padding: 22px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.tl-group .timeline { border-top: 0; }
 .tl-row {
   display: grid;
   grid-template-columns: 220px 1fr;

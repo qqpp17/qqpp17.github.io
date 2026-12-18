@@ -48,20 +48,17 @@
     <p>教育背景、实习与工作经历、荣誉奖项：一条持续向前的时间线。</p>
     <a class="more" href="{{ "/experience/" | relURL }}">完整经历 →</a>
   </div>
-  <div class="timeline">
-    {{ range hugo.Data.experience }}
-    <div class="tl-row">
-      <div class="period">{{ .period }}</div>
-      <div>
-        <h3>{{ .title }}<span class="kind">{{ .kind }}</span></h3>
-        <div class="org">{{ .org }}</div>
-        <p>{{ .summary }}</p>
-        {{ with .tags }}
-        <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
-        {{ end }}
-      </div>
-    </div>
-    {{ end }}
+  <div class="tl-group">
+    <div class="tl-group-label">教育背景</div>
+    {{ partial "timeline.html" (dict "items" (where hugo.Data.experience "kind" "教育") "showKind" false) }}
+  </div>
+  <div class="tl-group">
+    <div class="tl-group-label">实习经历</div>
+    {{ partial "timeline.html" (dict "items" (where hugo.Data.experience "kind" "实习") "showKind" false) }}
+  </div>
+  <div class="tl-group">
+    <div class="tl-group-label">工作经历</div>
+    {{ partial "timeline.html" (dict "items" (where hugo.Data.experience "kind" "工作") "showKind" false) }}
   </div>
 </section>
 

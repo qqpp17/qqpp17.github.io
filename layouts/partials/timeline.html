@@ -1,0 +1,22 @@
+{{- $items := .items -}}
+{{- $showKind := .showKind -}}
+<div class="timeline">
+  {{ range $items }}
+  <div class="tl-row">
+    <div class="period">{{ .period }}</div>
+    <div>
+      <h3>{{ .title }}{{ if $showKind }}{{ with .kind }}<span class="kind">{{ . }}</span>{{ end }}{{ end }}</h3>
+      <div class="org">{{ .org }}</div>
+      <p>{{ .summary }}</p>
+      {{ with .points }}
+      <ul class="points">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{ end }}
+      {{ with .tags }}
+      <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</div>

@@ -1,4 +1,4 @@
-﻿{{ define "main" }}
+{{ define "main" }}
 
 <section class="section">
   <div class="section-head">
@@ -8,29 +8,45 @@
     </div>
     <p>{{ .Description }}</p>
   </div>
-  <div class="timeline">
-    {{ range hugo.Data.experience }}
-    <div class="tl-row">
-      <div class="period">{{ .period }}</div>
-      <div>
-        <h3>{{ .title }}<span class="kind">{{ .kind }}</span></h3>
-        <div class="org">{{ .org }}</div>
-        <p>{{ .summary }}</p>
-        {{ with .points }}
-        <ul class="points">
-          {{ range . }}<li>{{ . }}</li>{{ end }}
-        </ul>
-        {{ end }}
-        {{ with .tags }}
-        <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
-        {{ end }}
-      </div>
-    </div>
-    {{ end }}
-  </div>
 </section>
 
-<section class="section">
+{{ $edu := where hugo.Data.experience "kind" "教育" }}
+<section class="section" id="education">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Education</div>
+      <h2>教育背景</h2>
+    </div>
+    <p>从专科到本科，两段都以专业前 1% 的成绩完成。</p>
+  </div>
+  {{ partial "timeline.html" (dict "items" $edu "showKind" false) }}
+</section>
+
+{{ $intern := where hugo.Data.experience "kind" "实习" }}
+<section class="section" id="internship">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Internship</div>
+      <h2>实习经历</h2>
+    </div>
+    <p>在真实产品里做全栈开发，打通前端、后端与 AI 推理链路。</p>
+  </div>
+  {{ partial "timeline.html" (dict "items" $intern "showKind" false) }}
+</section>
+
+{{ $work := where hugo.Data.experience "kind" "工作" }}
+<section class="section" id="work">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Work</div>
+      <h2>工作经历</h2>
+    </div>
+    <p>WebGL / WebGIS 方向的前端开发与性能优化。</p>
+  </div>
+  {{ partial "timeline.html" (dict "items" $work "showKind" false) }}
+</section>
+
+<section class="section" id="honors">
   <div class="section-head">
     <div>
       <div class="eyebrow">Honors</div>
@@ -48,7 +64,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="skills">
   <div class="section-head">
     <div>
       <div class="eyebrow">Skills</div>
