@@ -33,6 +33,24 @@
 <section class="section">
   <div class="section-head">
     <div>
+      <div class="eyebrow">Honors</div>
+      <h2>荣誉奖项</h2>
+    </div>
+    <p>竞赛与项目实践中的阶段性成果。</p>
+  </div>
+  <div class="post-list">
+    {{ range hugo.Data.honors }}
+    <div class="post-row">
+      <div class="date">{{ .date }}</div>
+      <div><h3>{{ .title }}</h3></div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
       <div class="eyebrow">Skills</div>
       <h2>专业技能</h2>
     </div>

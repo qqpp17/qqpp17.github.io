@@ -1,11 +1,9 @@
 # 专业技能分组
 - label: "编程语言"
-  items: ["Python", "JavaScript", "Java", "C/C++", "SQL"]
+  items: ["Python（熟练）", "Go", "Java", "HTML / CSS"]
 - label: "前端开发"
-  items: ["HTML / CSS", "React", "Vue", "Tailwind CSS"]
-- label: "后端开发"
-  items: ["Node.js", "Spring Boot", "Flask"]
-- label: "工具与平台"
-  items: ["Git", "Docker", "Linux", "MySQL", "MongoDB"]
-- label: "其他"
-  items: ["数据可视化", "机器学习基础", "技术写作"]
+  items: ["Vue（熟练）", "Three.js", "Cesium"]
+- label: "AI 应用"
+  items: ["RAG 开发", "DeepAgent", "MCP", "DashScope", "FAISS", "Paraformer-v2", "Vosk"]
+- label: "证书与语言"
+  items: ["CET-4（已通过）", "CET-6（考试中）"]
