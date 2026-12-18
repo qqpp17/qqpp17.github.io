@@ -62,11 +62,26 @@
   </div>
 </section>
 
+{{ $honors := hugo.Data.honors }}
+{{ $top := where $honors "level" "省级" }}
+{{ $featured := where $honors "level" "in" (slice "省级" "市级/区级") }}
+<section class="section" id="honors">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">03 / Honors</div>
+      <h2>荣誉奖项</h2>
+    </div>
+    <p>2025—2026 学年共 {{ len $honors }} 项获奖与立项，其中省级 {{ len $top }} 项。</p>
+    <a class="more" href="{{ "/honors/" | relURL }}">全部 {{ len $honors }} 项 →</a>
+  </div>
+  {{ partial "honor-timeline.html" (dict "items" $featured) }}
+</section>
+
 {{ $posts := where site.RegularPages "Section" "posts" }}
 <section class="section" id="posts">
   <div class="section-head">
     <div>
-      <div class="eyebrow">03 / Writing</div>
+      <div class="eyebrow">04 / Writing</div>
       <h2>最新文章</h2>
     </div>
     <p>学习笔记、技术分享与日常思考。</p>

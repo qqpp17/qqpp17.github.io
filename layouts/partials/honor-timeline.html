@@ -1,0 +1,21 @@
+{{- $items := .items -}}
+<ol class="honor-timeline">
+  {{ range $items }}
+  <li class="honor-item" data-level="{{ .level }}">
+    <div class="honor-date">{{ .date }}</div>
+    <div class="honor-body">
+      <div class="honor-meta">
+        <span class="lvl">{{ .level }}</span>
+        {{ with .type }}<span class="type">{{ . }}</span>{{ end }}
+        {{ with .note }}<span class="note">{{ . }}</span>{{ end }}
+      </div>
+      <h3>{{ .title }}</h3>
+      {{ with .project }}<div class="honor-project">《{{ . }}》</div>{{ end }}
+      <div class="honor-issuer">
+        {{ with .team }}<span>获奖单位：{{ . }}</span>{{ end }}
+        {{ with .issuer }}<span>颁奖单位：{{ . }}</span>{{ end }}
+      </div>
+    </div>
+  </li>
+  {{ end }}
+</ol>

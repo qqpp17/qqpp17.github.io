@@ -358,6 +358,148 @@ img { max-width: 100%; display: block; }
 }
 .tl-row .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
 
+/* ---------- 荣誉时间线 ---------- */
+
+.honor-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.honor-stats .stat {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 24px 20px;
+}
+.honor-stats .num {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.honor-stats .stat:first-child .num { color: var(--accent); }
+.honor-stats .label {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.honor-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.filter-btn span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+  margin-left: 6px;
+}
+.filter-btn:hover { border-color: var(--accent); color: #fff; }
+.filter-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+.filter-btn.active span { color: rgba(255, 255, 255, 0.75); }
+
+.honor-timeline {
+  list-style: none;
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.honor-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  padding: 30px 0 32px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.honor-item.hidden { display: none; }
+
+.honor-date {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  padding-top: 3px;
+  position: relative;
+}
+.honor-date::before {
+  content: "";
+  position: absolute;
+  right: -15px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #000;
+  border: 1px solid var(--accent);
+}
+.honor-body { position: relative; padding-left: 4px; }
+
+.honor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.honor-meta .lvl {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.honor-item[data-level="省级"] .lvl {
+  border-color: var(--accent);
+  color: #fff;
+  background: rgba(36, 71, 255, 0.16);
+}
+.honor-meta .type,
+.honor-meta .note {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  font-family: var(--mono);
+}
+
+.honor-body h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  max-width: 780px;
+}
+.honor-project {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #c9c9cd;
+  line-height: 1.6;
+}
+.honor-issuer {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
 /* ---------- 文章列表 ---------- */
 
 .post-list { border-top: 1px solid var(--line); }
@@ -602,6 +744,12 @@ img { max-width: 100%; display: block; }
   .cell { min-height: 0; padding: 26px 22px 30px; }
   .cell .num { margin-bottom: 36px; }
   .tl-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+  .honor-stats { grid-template-columns: repeat(2, 1fr); }
+  .honor-item { grid-template-columns: 1fr; gap: 10px; padding: 24px 0 26px; }
+  .honor-date::before { display: none; }
+  .honor-body h3 { font-size: 16.5px; }
+  .honor-filter { gap: 6px; }
+  .filter-btn { padding: 7px 12px; font-size: 12.5px; }
   .post-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
   .post-row .date { order: 2; }
   .page-wrap { padding: 52px 16px 90px; }

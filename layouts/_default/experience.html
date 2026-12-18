@@ -54,13 +54,9 @@
     </div>
     <p>竞赛与项目实践中的阶段性成果。</p>
   </div>
-  <div class="post-list">
-    {{ range hugo.Data.honors }}
-    <div class="post-row">
-      <div class="date">{{ .date }}</div>
-      <div><h3>{{ .title }}</h3></div>
-    </div>
-    {{ end }}
+  {{ partial "honor-timeline.html" (dict "items" (where hugo.Data.honors "level" "in" (slice "省级" "市级/区级"))) }}
+  <div style="margin-top:28px">
+    <a class="more" href="{{ "/honors/" | relURL }}" style="font-size:13px;color:#fff;border-bottom:1px solid var(--accent);padding-bottom:4px">查看全部 {{ len hugo.Data.honors }} 项荣誉 →</a>
   </div>
 </section>
 

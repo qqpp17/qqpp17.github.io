@@ -1,0 +1,54 @@
+{{ define "main" }}
+
+{{ $all := hugo.Data.honors }}
+{{ $prov := where $all "level" "省级" }}
+{{ $city := where $all "level" "市级/区级" }}
+{{ $school := where $all "level" "校级" }}
+{{ $college := where $all "level" "院级" }}
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Honors</div>
+      <h2>{{ .Title }}</h2>
+    </div>
+    <p>{{ .Description }}</p>
+  </div>
+
+  <div class="honor-stats">
+    <div class="stat"><div class="num">{{ len $all }}</div><div class="label">全部</div></div>
+    <div class="stat"><div class="num">{{ len $prov }}</div><div class="label">省级</div></div>
+    <div class="stat"><div class="num">{{ len $city }}</div><div class="label">市级 / 区级</div></div>
+    <div class="stat"><div class="num">{{ len $school }}</div><div class="label">校级</div></div>
+    <div class="stat"><div class="num">{{ len $college }}</div><div class="label">院级</div></div>
+  </div>
+
+  <div class="honor-filter" role="tablist" aria-label="按级别筛选">
+    <button class="filter-btn active" data-filter="all">全部 <span>{{ len $all }}</span></button>
+    <button class="filter-btn" data-filter="省级">省级 <span>{{ len $prov }}</span></button>
+    <button class="filter-btn" data-filter="市级/区级">市级 / 区级 <span>{{ len $city }}</span></button>
+    <button class="filter-btn" data-filter="校级">校级 <span>{{ len $school }}</span></button>
+    <button class="filter-btn" data-filter="院级">院级 <span>{{ len $college }}</span></button>
+  </div>
+
+  {{ partial "honor-timeline.html" (dict "items" $all) }}
+</section>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('.honor-item');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+      items.forEach(function (it) {
+        var show = f === 'all' || it.getAttribute('data-level') === f;
+        it.classList.toggle('hidden', !show);
+      });
+    });
+  });
+})();
+</script>
+
+{{ end }}
