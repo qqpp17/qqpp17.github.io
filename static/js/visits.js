@@ -43,30 +43,13 @@
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  function animate(el, target, duration) {
+  function flipSet(el, target) {
     if (!el) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !duration) { el.textContent = fmt(target); return; }
-    var start = null;
-    var finished = false;
-    function finish() {
-      if (finished) return;
-      finished = true;
-      el.textContent = fmt(target);
-      el.classList.add('vnum-done');
-    }
-    function step(ts) {
-      if (finished) return;
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / duration);
-      var eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt(Math.round(target * eased));
-      if (p < 1) requestAnimationFrame(step);
-      else finish();
-    }
-    requestAnimationFrame(step);
-    // 保险：rAF 被节流时也能落定最终值
-    setTimeout(finish, duration + 300);
+    if (!window.FlipNumber) { el.classList.remove('flipnum'); el.textContent = fmt(target); return; }
+    if (!el.__flip) el.__flip = new window.FlipNumber(el, { stagger: 70, duration: 640 });
+    el.__flip.set(0);          // 先归零
+    void el.offsetWidth;        // 强制回流，确保从 0 翻到目标值
+    requestAnimationFrame(function () { el.__flip.set(target); });
   }
 
   var sheepApi = null;
@@ -112,8 +95,8 @@
     var nums = bar.querySelectorAll('.vnum-uv');
     var pvs = bar.querySelectorAll('.vnum-pv');
     var go = function () {
-      nums.forEach(function (el) { animate(el, uv, 1500); });
-      pvs.forEach(function (el) { animate(el, pv, 1700); });
+      nums.forEach(function (el) { flipSet(el, uv); });
+      pvs.forEach(function (el) { flipSet(el, pv); });
       bar.classList.add('is-live');
       initSheep();
     };

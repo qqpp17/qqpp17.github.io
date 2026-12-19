@@ -1149,6 +1149,86 @@ img { max-width: 100%; display: block; }
   .visit-sheep { display: none; }
 }
 
+/* ---------- 翻页数字（记分牌 split-flap） ---------- */
+:root {
+  --flap-h: 30px;
+  --flap-w: 21px;
+  --flap-fs: 22px;
+  --flap-split: rgba(0, 0, 0, 0.42);
+  --flap-face: var(--surface-3);
+  --flap-face-2: var(--surface-2);
+}
+html[data-theme="light"] { --flap-split: rgba(20, 20, 40, 0.16); }
+.vnum.flipnum {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  font-size: 0;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+.flipnum .flap {
+  position: relative;
+  width: var(--flap-w);
+  height: var(--flap-h);
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--flap-face);
+  box-shadow: inset 0 0 0 1px var(--line), 0 2px 5px rgba(0, 0, 0, 0.28);
+  perspective: 320px;
+}
+.flipnum .flap-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  will-change: transform;
+  transition: transform 0.62s cubic-bezier(0.16, 0.84, 0.28, 1.02);
+}
+.flipnum .flap-digit {
+  display: block;
+  height: var(--flap-h);
+  line-height: var(--flap-h);
+  text-align: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: var(--flap-fs);
+  color: var(--accent);
+  background: linear-gradient(180deg, var(--flap-face) 0%, var(--flap-face) 49%, var(--flap-face-2) 51%, var(--flap-face-2) 100%);
+}
+.flipnum .flap-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: var(--flap-split);
+  z-index: 3;
+}
+.flipnum .flap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+.flipnum .flap-sep {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: var(--flap-fs);
+  line-height: var(--flap-h);
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  :root { --flap-h: 24px; --flap-w: 17px; --flap-fs: 18px; }
+}
+
 /* ---------- 空状态 / 分页 ---------- */
 .empty { border: 1px solid var(--line); padding: 60px 30px; text-align: center; color: var(--muted); font-size: 14px; }
 
