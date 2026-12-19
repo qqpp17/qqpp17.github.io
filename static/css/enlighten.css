@@ -19,6 +19,11 @@
   --surface-2: #0b0b0d;
   --surface-3: #101013;
   --code-fg: #a9b8ff;
+  --code-com: #6a6a72;
+  --code-key: #c678dd;
+  --code-str: #98c379;
+  --code-num: #d19a66;
+  --code-fn: #61afef;
   --nav-bg: rgba(0, 0, 0, 0.82);
   --overlay: rgba(0, 0, 0, 0.9);
   --overlay-soft: rgba(0, 0, 0, 0.6);
@@ -45,6 +50,11 @@ html[data-theme="light"] {
   --surface-2: #f3f3f7;
   --surface-3: #f4f4f8;
   --code-fg: #1b2a8a;
+  --code-com: #8a8a92;
+  --code-key: #7c3aed;
+  --code-str: #2f7d32;
+  --code-num: #b76e10;
+  --code-fn: #1b6fd1;
   --nav-bg: rgba(255, 255, 255, 0.86);
   --overlay: rgba(250, 250, 252, 0.95);
   --overlay-soft: rgba(255, 255, 255, 0.8);
@@ -928,6 +938,21 @@ img { max-width: 100%; display: block; }
   line-height: 1.65;
 }
 .prose pre code { background: none; border: 0; padding: 0; color: var(--fg-prose); }
+/* ---------- 代码高亮（chroma class 模式，跟随明暗主题） ---------- */
+.prose .highlight { background: transparent; }
+.prose pre.chroma { background: var(--surface-2); color: var(--fg-prose); }
+.prose pre.chroma code { color: var(--fg-prose); }
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: var(--code-com); font-style: italic; }
+.chroma .k, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .kc { color: var(--code-key); }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: var(--code-str); }
+.chroma .m, .chroma .mi, .chroma .mf, .chroma .mh, .chroma .mo, .chroma .il { color: var(--code-num); }
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .no, .chroma .nb, .chroma .bp, .chroma .ni { color: var(--code-fn); }
+.chroma .nt, .chroma .na, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi { color: var(--accent); }
+.chroma .o, .chroma .ow, .chroma .p, .chroma .punct { color: var(--muted); }
+.chroma .l, .chroma .ld { color: var(--code-str); }
+.chroma .n, .chroma .nx, .chroma .py { color: var(--fg-prose); }
+.chroma .err { color: #e06c75; }
+.chroma .hl { background: rgba(36, 71, 255, 0.14); }
 .prose img { border: 1px solid var(--line); margin: 1.4em 0; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 14px; }
