@@ -198,6 +198,13 @@
     if (txt != null) n.textContent = txt;
     return n;
   }
+  function avatarImg(cls, big) {
+    var i = el('img', cls);
+    i.src = '/img/' + (big ? 'huahua.png' : 'huahua-160.png');
+    i.alt = '花花';
+    i.loading = 'lazy';
+    return i;
+  }
 
   var root, panel, body, launcher, launcherIco, input, form, suggest, greetingMsg, headTitle, headSub, opened = false;
 
@@ -210,7 +217,9 @@
     launcher.type = 'button';
     launcher.id = 'hhLauncher';
     launcher.setAttribute('aria-label', STR[lang()].title);
-    launcherIco = el('span', 'hh-launcher-ico', '🌸');
+    launcherIco = el('span', 'hh-launcher-ico');
+    launcherIco.appendChild(avatarImg('hh-launcher-img'));
+    launcherIco.appendChild(el('span', 'hh-launcher-x', '✕'));
     launcher.appendChild(launcherIco);
 
     panel = el('section', 'hh-panel');
@@ -219,7 +228,7 @@
     panel.setAttribute('aria-label', STR[lang()].title);
 
     var head = el('header', 'hh-head');
-    head.appendChild(el('span', 'hh-avatar', '🌸'));
+    head.appendChild(avatarImg('hh-avatar'));
     var titleBox = el('div', 'hh-title');
     headTitle = el('b', null, STR[lang()].title);
     headSub = el('small', null, STR[lang()].sub);
@@ -236,7 +245,7 @@
 
     // 招呼语 + 建议卡片（看山式空状态）
     greetingMsg = el('div', 'hh-msg hh-bot');
-    greetingMsg.appendChild(el('span', 'hh-bubble-ico', '🌸'));
+    greetingMsg.appendChild(avatarImg('hh-bubble-ico'));
     greetingMsg.appendChild(el('div', 'hh-bubble', STR[lang()].greeting));
     body.appendChild(greetingMsg);
     suggest = el('div', 'hh-suggest');
@@ -299,7 +308,7 @@
 
   function addMsg(role, text) {
     var m = el('div', 'hh-msg hh-' + role);
-    if (role === 'bot') m.appendChild(el('span', 'hh-bubble-ico', '🌸'));
+    if (role === 'bot') m.appendChild(avatarImg('hh-bubble-ico'));
     m.appendChild(el('div', 'hh-bubble', text));
     body.appendChild(m);
     body.scrollTop = body.scrollHeight;
@@ -308,7 +317,7 @@
 
   function showTyping() {
     var m = el('div', 'hh-msg hh-bot hh-typing');
-    m.appendChild(el('span', 'hh-bubble-ico', '🌸'));
+    m.appendChild(avatarImg('hh-bubble-ico'));
     var b = el('div', 'hh-bubble');
     b.appendChild(el('i')); b.appendChild(el('i')); b.appendChild(el('i'));
     m.appendChild(b);
@@ -331,7 +340,6 @@
   function open() {
     if (!root) return;
     root.classList.add('hh-open');
-    launcherIco.textContent = '✕';
     panel.setAttribute('aria-hidden', 'false');
     opened = true;
     setTimeout(function () { try { input.focus(); } catch (e) {} }, reduceMotion() ? 0 : 260);
@@ -339,7 +347,6 @@
   function hide() {
     if (!root) return;
     root.classList.remove('hh-open');
-    launcherIco.textContent = '🌸';
     panel.setAttribute('aria-hidden', 'true');
     opened = false;
   }

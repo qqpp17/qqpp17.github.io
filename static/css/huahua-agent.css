@@ -27,7 +27,35 @@
   z-index: 2;
 }
 .hh-launcher:hover { transform: translateY(-3px) scale(1.06); }
-.hh-launcher-ico { line-height: 1; transition: transform 0.28s ease; }
+.hh-launcher-ico {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: transform 0.28s ease;
+}
+.hh-launcher-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  border-radius: 50%;
+  display: block;
+}
+.hh-launcher-x {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(10, 10, 14, 0.6);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+}
+.hh-open .hh-launcher-x { display: grid; }
 .hh-open .hh-launcher { animation: none; }
 .hh-open .hh-launcher .hh-launcher-ico { transform: rotate(90deg); }
 @keyframes hhPulse {
@@ -68,11 +96,14 @@
   background: linear-gradient(180deg, var(--surface-2, #17171b), var(--surface, #111114));
 }
 .hh-avatar {
-  width: 34px; height: 34px; flex: none;
-  display: grid; place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #5a76ff, var(--accent, #2447ff));
-  font-size: 18px;
+  object-fit: cover;
+  object-position: 50% 32%;
+  border: 1px solid var(--line, #262629);
+  background: var(--surface-2, #17171b);
 }
 .hh-title { display: flex; flex-direction: column; line-height: 1.25; }
 .hh-title b { font-size: 15px; color: var(--fg, #fff); }
@@ -100,11 +131,14 @@
 .hh-msg { display: flex; gap: 8px; max-width: 100%; }
 .hh-msg.hh-me { justify-content: flex-end; }
 .hh-bubble-ico {
-  width: 26px; height: 26px; flex: none;
-  display: grid; place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
   border-radius: 50%;
-  background: var(--accent, #2447ff);
-  font-size: 14px;
+  object-fit: cover;
+  object-position: 50% 32%;
+  border: 1px solid var(--line, #262629);
+  background: var(--surface-2, #17171b);
   margin-top: 2px;
 }
 .hh-bubble {
