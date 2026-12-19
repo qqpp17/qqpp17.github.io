@@ -10,6 +10,30 @@
   </div>
 </section>
 
+<section class="section profile-sec">
+  <div class="profile-card">
+    <div class="profile-photo">
+      <img src="{{ "/img/profile.jpg" | relURL }}" alt="Huaizhen Pan" loading="lazy">
+    </div>
+    <div class="profile-info">
+      <div class="eyebrow">Profile</div>
+      <h3 class="profile-name"><span class="l-zh">潘华珍</span><span class="l-en">Huaizhen Pan</span></h3>
+      <p class="profile-role"><span class="l-zh">网络工程本科生 · AI 应用开发方向 · 现居深圳</span><span class="l-en">Network Engineering undergraduate · AI application development · Based in Shenzhen</span></p>
+      <p class="profile-bio"><span class="l-zh">从专科到本科，两段学业都排在专业前 1%；做过 WebGIS 前端、AI 全栈实习，也把技术落成颐康智衣、写通知助手等真实项目。喜欢把想法做成能解决真实问题的产品。</span><span class="l-en">Top 1% in both my associate and bachelor's programs; a WebGIS frontend engineer and AI full-stack intern who shipped real projects like Yikang Zhiyi and the Notice Writer. I love turning ideas into products that solve real problems.</span></p>
+      <div class="profile-tags">
+        <span class="tag-chip">RAG / Agent</span>
+        <span class="tag-chip">Python</span>
+        <span class="tag-chip">Vue</span>
+        <span class="tag-chip">Three.js / Cesium</span>
+      </div>
+      <div class="contact-row">
+        {{ with site.Params.email }}<a class="btn-line" href="mailto:{{ . }}">Email ↗</a>{{ end }}
+        {{ with site.Params.github }}<a class="btn-line" href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
 {{ $edu := where hugo.Data.experience "kind" "教育" }}
 <section class="section" id="education">
   <div class="section-head">
