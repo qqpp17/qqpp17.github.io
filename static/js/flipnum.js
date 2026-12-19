@@ -1,4 +1,4 @@
-/* 翻页数字（split-flap 记分牌效果），零依赖，主题感知 */
+/* 翻页数字（split-flap 记分牌），支持从 0 递增翻到目标值，前导零自动隐藏 */
 (function (global) {
   'use strict';
 
@@ -7,68 +7,75 @@
   }
 
   function FlipNumber(el, opts) {
-    this.el = el;
     opts = opts || {};
-    this.stagger = opts.stagger == null ? 60 : opts.stagger; // 每位错峰(ms)
-    this.duration = opts.duration == null ? 620 : opts.duration;
+    this.el = el;
+    this.duration = opts.duration == null ? 1500 : opts.duration;
     this.el.classList.add('flipnum');
     this.el.textContent = '';
     this.tiles = [];
-    this._built = -1;
+    this.len = 0;
+    this.raf = 0;
   }
 
-  FlipNumber.prototype._build = function (str) {
+  FlipNumber.prototype._build = function (len) {
     this.el.innerHTML = '';
     this.tiles = [];
-    for (var i = 0; i < str.length; i++) {
-      var ch = str.charAt(i);
-      if (ch >= '0' && ch <= '9') {
-        var flap = document.createElement('span');
-        flap.className = 'flap';
-        var strip = document.createElement('span');
-        strip.className = 'flap-strip';
-        for (var d = 0; d < 10; d++) {
-          var cell = document.createElement('span');
-          cell.className = 'flap-digit';
-          cell.textContent = d;
-          strip.appendChild(cell);
-        }
-        var line = document.createElement('span');
-        line.className = 'flap-line';
-        flap.appendChild(strip);
-        flap.appendChild(line);
-        this.el.appendChild(flap);
-        this.tiles.push({ digit: true, strip: strip, cur: 0 });
-      } else {
-        var sep = document.createElement('span');
-        sep.className = 'flap-sep';
-        sep.textContent = ch;
-        this.el.appendChild(sep);
-        this.tiles.push({ digit: false });
+    this.len = len;
+    for (var i = 0; i < len; i++) {
+      var flap = document.createElement('span');
+      flap.className = 'flap';
+      var strip = document.createElement('span');
+      strip.className = 'flap-strip';
+      for (var d = 0; d < 10; d++) {
+        var cell = document.createElement('span');
+        cell.className = 'flap-digit';
+        cell.textContent = d;
+        strip.appendChild(cell);
       }
+      var line = document.createElement('span');
+      line.className = 'flap-line';
+      flap.appendChild(strip);
+      flap.appendChild(line);
+      this.el.appendChild(flap);
+      this.tiles.push(strip);
     }
-    this._built = str.length;
   };
 
-  FlipNumber.prototype.set = function (n) {
-    var str = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    if (str.length !== this._built) this._build(str);
-    var reduce = reduceMotion();
-    var di = 0;
-    for (var i = 0; i < this.tiles.length; i++) {
-      var t = this.tiles[i];
-      if (!t.digit) continue;
-      var d = parseInt(str.charAt(i), 10);
-      if (reduce) {
-        t.strip.style.transition = 'none';
+  // str 为纯数字串，左补空格到 len 位；空格位隐藏（前导零）
+  FlipNumber.prototype._place = function (str) {
+    var s = str;
+    while (s.length < this.len) s = ' ' + s;
+    for (var i = 0; i < this.len; i++) {
+      var strip = this.tiles[i];
+      var ch = s.charAt(i);
+      if (ch === ' ') {
+        strip.classList.add('flap-off');
       } else {
-        t.strip.style.transitionDuration = this.duration + 'ms';
-        t.strip.style.transitionDelay = (this.tiles.length - 1 - i) * this.stagger + 'ms';
+        strip.classList.remove('flap-off');
+        strip.style.transform = 'translateY(-' + (parseInt(ch, 10) * 10) + '%)';
       }
-      t.strip.style.transform = 'translateY(-' + (d * 10) + '%)';
-      t.cur = d;
-      di++;
     }
+  };
+
+  FlipNumber.prototype.set = function (target, animate) {
+    target = Math.max(0, target | 0);
+    var finalStr = String(target);
+    this._build(finalStr.length);
+    var reduce = reduceMotion();
+    if (reduce || animate === false) { this._place(finalStr); return; }
+
+    var self = this, start = null, dur = this.duration;
+    global.cancelAnimationFrame(this.raf);
+    this._place('0');
+    function step(ts) {
+      if (start == null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic：先快后慢，像计数器减速归位
+      self._place(String(Math.round(target * eased)));
+      if (p < 1) self.raf = global.requestAnimationFrame(step);
+      else self._place(finalStr);
+    }
+    this.raf = global.requestAnimationFrame(step);
   };
 
   global.FlipNumber = FlipNumber;

@@ -46,10 +46,8 @@
   function flipSet(el, target) {
     if (!el) return;
     if (!window.FlipNumber) { el.classList.remove('flipnum'); el.textContent = fmt(target); return; }
-    if (!el.__flip) el.__flip = new window.FlipNumber(el, { stagger: 70, duration: 640 });
-    el.__flip.set(0);          // 先归零
-    void el.offsetWidth;        // 强制回流，确保从 0 翻到目标值
-    requestAnimationFrame(function () { el.__flip.set(target); });
+    if (!el.__flip) el.__flip = new window.FlipNumber(el, { duration: 1500 });
+    el.__flip.set(target, true); // 从 0 递增翻到目标值
   }
 
   var sheepApi = null;

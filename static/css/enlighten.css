@@ -1184,8 +1184,9 @@ html[data-theme="light"] { --flap-split: rgba(20, 20, 40, 0.16); }
   top: 0;
   width: 100%;
   will-change: transform;
-  transition: transform 0.62s cubic-bezier(0.16, 0.84, 0.28, 1.02);
+  transition: transform 0.16s cubic-bezier(0.22, 0.72, 0.3, 1), opacity 0.25s ease;
 }
+.flipnum .flap-strip.flap-off { opacity: 0; }
 .flipnum .flap-digit {
   display: block;
   height: var(--flap-h);
