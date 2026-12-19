@@ -205,6 +205,7 @@
 
     var btn = document.getElementById('langToggle');
     if (btn) btn.textContent = lang === 'en' ? '中' : 'EN';
+    updateSettingsUI();
 
     var revealBtn = document.getElementById('revealBtn');
     if (revealBtn) revealBtn.setAttribute('data-revealed-text', t(lang, 'home.ctaRevealed'));
@@ -223,6 +224,20 @@
       btn.textContent = theme === 'light' ? '☀' : '☾';
       btn.setAttribute('aria-label', theme === 'light' ? '切换到暗色主题' : '切换到明亮主题');
     }
+    updateSettingsUI();
+  }
+
+  function updateSettingsUI() {
+    var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    var lng = document.documentElement.getAttribute('data-lang') || 'zh';
+    var tseg = document.querySelector('.seg[data-set="theme"]');
+    if (tseg) tseg.querySelectorAll('.seg-opt').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-val') === theme);
+    });
+    var lseg = document.querySelector('.seg[data-set="lang"]');
+    if (lseg) lseg.querySelectorAll('.seg-opt').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-val') === lng);
+    });
   }
 
   function init() {
@@ -252,6 +267,28 @@
         applyLang(next);
       });
     }
+
+    var sBtn = document.getElementById('settingsBtn');
+    var sPop = document.getElementById('settingsPop');
+    function closePop() { if (sPop) sPop.hidden = true; if (sBtn) sBtn.setAttribute('aria-expanded', 'false'); }
+    function togglePop() { if (!sPop) return; var isOpen = sPop.hidden; sPop.hidden = !isOpen; if (sBtn) sBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); }
+    if (sBtn && sPop) {
+      sBtn.addEventListener('click', function (e) { e.stopPropagation(); togglePop(); });
+      sPop.addEventListener('click', function (e) { e.stopPropagation(); });
+      document.addEventListener('click', closePop);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    }
+    document.querySelectorAll('.seg').forEach(function (seg) {
+      seg.addEventListener('click', function (e) {
+        var opt = e.target.closest ? e.target.closest('.seg-opt') : null;
+        if (!opt) return;
+        var kind = seg.getAttribute('data-set');
+        var val = opt.getAttribute('data-val');
+        if (kind === 'theme') { localStorage.setItem('site-theme', val); applyTheme(val); }
+        else if (kind === 'lang') { localStorage.setItem('site-lang', val); applyLang(val); }
+      });
+    });
+    updateSettingsUI();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

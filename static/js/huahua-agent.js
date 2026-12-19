@@ -1,13 +1,13 @@
-/* 花花智能体 · 纯前端个人信息问答助手
- * - 每次刷新自动弹出，右下角浮动入口可再次打开
- * - 内置结构化知识库（真实简历资料），关键词意图匹配
+/* 花花智能体 · 纯前端个人信息问答助手（交互参考知乎「看山」）
+ * - 右下角圆形悬浮按钮，点击原地变形成 ✕，面板从该角弹性生长
+ * - 空状态给「你可能想问」建议卡片，开口后卡片让位给对话
+ * - 每次刷新自动弹出，内置结构化知识库 + 关键词意图匹配
  * - 中英双语、明暗主题自适应、不上传任何数据
- * - 预留 opts.endpoint：将来可挂接真实 LLM / RAG 后端
  */
 (function (global) {
   'use strict';
 
-  /* ---------- 知识库：keys 命中即返回对应答案 ---------- */
+  /* ---------- 知识库 ---------- */
   var KB = [
     {
       keys: ['花花', '智能体', '你是什么', '你是谁做的', '这个助手', 'what are you', 'huahua', 'who made you', 'this agent'],
@@ -26,8 +26,8 @@
     },
     {
       keys: ['你能', '能问', '可以问', '能做什么', 'help', 'what can you', '功能', '能回答'],
-      zh: '花花能回答关于华珍的：身份、教育背景、实习与工作、技术栈、项目、荣誉、联系方式、求职意向、所在城市、关注方向，以及这个博客本身。点下面的快捷问题，或直接输入你想了解的～',
-      en: 'Huahua can answer about Huaizhen\'s identity, education, internships & work, tech stack, projects, honors, contact, job intent, city, focus areas, and this blog itself. Tap a quick question below, or just type what you want to know.'
+      zh: '花花能回答关于华珍的：身份、教育背景、实习与工作、技术栈、项目、荣誉、联系方式、求职意向、所在城市、关注方向，以及这个博客本身。点上面的建议问题，或直接输入你想了解的～',
+      en: 'Huahua can answer about Huaizhen\'s identity, education, internships & work, tech stack, projects, honors, contact, job intent, city, focus areas, and this blog itself. Tap a suggested question above, or just type what you want to know.'
     },
     {
       keys: ['毕业', '应届', '什么时候毕业', '几年后', 'graduation', 'graduate'],
@@ -38,6 +38,26 @@
       keys: ['这个博客', '网站', '站点', '这个站', 'hugo', '怎么搭建', '怎么做的', 'this site', 'built with'],
       zh: '这个博客是华珍独立设计与开发的：Hugo 静态站点 + 自定义模板与设计系统，纯原生 HTML / CSS / JavaScript（无框架），首屏是 Canvas 点阵旋转地球，通过 GitHub Actions 自动构建并部署到 GitHub Pages。',
       en: 'This blog was designed and built by Huaizhen herself: a Hugo static site with custom templates and a design system, pure vanilla HTML / CSS / JavaScript (no framework), a Canvas dot-matrix rotating globe on the hero, auto-built and deployed to GitHub Pages via GitHub Actions.'
+    },
+    {
+      keys: ['教育', '学历', '学校', '专业', '本科', '专科', '排名', '课程', 'education', 'degree', 'university', 'major', 'rank'],
+      zh: '教育背景：\n· 本科 — 广州软件学院 · 网络工程（2025.09–2027.06），专业排名 4/261（前 1%）\n· 专科 — 广东南华工商职业学院 · 移动互联应用技术（2021.09–2024.06），专业排名 1/156（前 1%）\n主修：Agent 智能体构建、机器学习、Python 爬虫、Node.js、Web 应用开发、网络自动化部署。',
+      en: 'Education:\n· B.Eng. — Network Engineering, Guangzhou Software Institute (2025.09–2027.06), ranked 4/261 (top 1%)\n· Associate — Mobile Internet Application Technology, Guangdong Nanhua Vocational College (2021.09–2024.06), ranked 1/156 (top 1%)\nCore courses: Agent building, Machine Learning, Python scraping, Node.js, Web app development, Network automation.'
+    },
+    {
+      keys: ['实习', '泰迪', 'fastapi', 'intern', 'internship'],
+      zh: '实习经历：2026.07–2026.08 在广东泰迪科技做全栈开发实习生，基于 FastAPI 开发后端接口、用 Redis 缓存热点数据，参与 AI 提示词设计、记忆模块与多轮对话优化。',
+      en: 'Internship: Full-Stack Intern at Guangdong Taidi Technology (2026.07–2026.08) — built FastAPI backend APIs, cached hot data with Redis, and contributed to prompt design, memory modules and multi-turn dialogue tuning.'
+    },
+    {
+      keys: ['工作', '就业', '国科星图', 'webgl', 'webgis', 'cesium', 'work', 'job experience', 'engineer'],
+      zh: '工作经历：2024.06–2025.08 在国科星图（深圳）任 WebGL 前端开发工程师，负责 WebGIS 页面开发与多端适配、封装复用组件，并优化 Cesium 卡帧与 3D 模型（glb）、倾斜摄影的加载性能。',
+      en: 'Work: WebGL Frontend Engineer at Guoke Xingtu, Shenzhen (2024.06–2025.08) — WebGIS page development and multi-device adaptation, reusable component packaging, plus optimizing Cesium frame drops and loading of 3D models (glb) and oblique photogrammetry.'
+    },
+    {
+      keys: ['技术', '技能', '会什么', '技术栈', '语言', 'python', 'vue', 'java', 'three', 'skill', 'stack', 'tech'],
+      zh: '技术栈：\n· 编程语言 — Python（熟练）、Go、Java、HTML/CSS\n· 前端 — Vue（熟练）、Three.js、Cesium\n· AI 应用 — RAG、DeepAgent、MCP、DashScope、FAISS、Paraformer-v2、Vosk\n· 英语 — CET-4 已过，CET-6 备考中',
+      en: 'Tech stack:\n· Languages — Python (proficient), Go, Java, HTML/CSS\n· Frontend — Vue (proficient), Three.js, Cesium\n· AI — RAG, DeepAgent, MCP, DashScope, FAISS, Paraformer-v2, Vosk\n· English — CET-4 passed, CET-6 in progress'
     },
     {
       keys: ['颐康智衣', '养老', '监护服', '适老', '智能服'],
@@ -55,29 +75,9 @@
       en: 'Won a provincial bronze award at the 15th "Challenge Cup" Guangdong College Students Entrepreneurship Plan Competition, for the project "Zhihu Yuling — dynamic-posture-recognition smart protective clothing for the rural elderly".'
     },
     {
-      keys: ['链接', '地址', '主页', 'github 链接', 'csdn 链接', 'github 地址', 'csdn 地址', 'url', 'homepage', '网址'],
-      zh: '· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584\n· 邮箱 — nanhua2021@126.com',
-      en: '· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584\n· Email — nanhua2021@126.com'
-    },
-    {
-      keys: ['教育', '学历', '学校', '专业', '本科', '专科', '排名', '课程', 'education', 'degree', 'university', 'major', 'rank'],
-      zh: '教育背景：\n· 本科 — 广州软件学院 · 网络工程（2025.09–2027.06），专业排名 4/261（前 1%）\n· 专科 — 广东南华工商职业学院 · 移动互联应用技术（2021.09–2024.06），专业排名 1/156（前 1%）\n主修：Agent 智能体构建、机器学习、Python 爬虫、Node.js、Web 应用开发、网络自动化部署。',
-      en: 'Education:\n· B.Eng. — Network Engineering, Guangzhou Software Institute (2025.09–2027.06), ranked 4/261 (top 1%)\n· Associate — Mobile Internet Application Technology, Guangdong Nanhua Vocational College (2021.09–2024.06), ranked 1/156 (top 1%)\nCore courses: Agent building, Machine Learning, Python scraping, Node.js, Web app development, Network automation.'
-    },
-    {
-      keys: ['实习', '泰迪', 'fastapi', 'intern', 'internship'],
-      zh: '实习经历：2026.07–2026.08 在广东泰迪科技做全栈开发实习生，基于 FastAPI 开发后端接口、用 Redis 缓存热点数据，参与 AI 提示词设计、记忆模块与多轮对话优化。',
-      en: 'Internship: Full-Stack Intern at Guangdong Taidi Technology (2026.07–2026.08) — built FastAPI backend APIs, cached hot data with Redis, and contributed to prompt design, memory modules and multi-turn dialogue tuning.'
-    },
-    {
-      keys: ['工作', '就业', '经历', '国科星图', 'webgl', 'webgis', 'cesium', 'work', 'job experience', 'engineer'],
-      zh: '工作经历：2024.06–2025.08 在国科星图（深圳）任 WebGL 前端开发工程师，负责 WebGIS 页面开发与多端适配、封装复用组件，并优化 Cesium 卡帧与 3D 模型（glb）、倾斜摄影的加载性能。',
-      en: 'Work: WebGL Frontend Engineer at Guoke Xingtu, Shenzhen (2024.06–2025.08) — WebGIS page development and multi-device adaptation, reusable component packaging, plus optimizing Cesium frame drops and loading of 3D models (glb) and oblique photogrammetry.'
-    },
-    {
-      keys: ['技术', '技能', '会什么', '技术栈', '语言', 'python', 'vue', 'java', 'go', 'three', 'skill', 'stack', 'tech'],
-      zh: '技术栈：\n· 编程语言 — Python（熟练）、Go、Java、HTML/CSS\n· 前端 — Vue（熟练）、Three.js、Cesium\n· AI 应用 — RAG、DeepAgent、MCP、DashScope、FAISS、Paraformer-v2、Vosk\n· 英语 — CET-4 已过，CET-6 备考中',
-      en: 'Tech stack:\n· Languages — Python (proficient), Go, Java, HTML/CSS\n· Frontend — Vue (proficient), Three.js, Cesium\n· AI — RAG, DeepAgent, MCP, DashScope, FAISS, Paraformer-v2, Vosk\n· English — CET-4 passed, CET-6 in progress'
+      keys: ['项目', '作品', '做过', '颐康', '通知', 'healthy', 'project', 'portfolio'],
+      zh: '代表项目：颐康智衣（适老化智能养老监护服装，已开源）、颐康智防、中草药识别（MindSpore）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客。完整介绍在「项目」页。',
+      en: 'Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing, open-sourced), Yikang Zhifang, Chinese-herb recognition (MindSpore), Notice Writer (an AI Skill), and this Enlighten-style personal blog. Details live on the Projects page.'
     },
     {
       keys: ['写通知', '通知助手', 'notice writer', '通知模板'],
@@ -85,14 +85,14 @@
       en: 'The "Notice Writer" is a standalone AI Skill Huaizhen built: feed it event info and it drafts structured class / college notices, asks back when info is missing (never invents), supports both icon-tag and formal paragraph formats, and is downloadable for WorkBuddy.'
     },
     {
-      keys: ['项目', '作品', '做过', '颐康', '中草药', '通知', 'healthy', 'project', 'portfolio'],
-      zh: '代表项目：颐康智衣（适老化智能养老监护服装，已开源）、颐康智防、中草药识别（MindSpore）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客。完整介绍在「项目」页。',
-      en: 'Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing, open-sourced), Yikang Zhifang, Chinese-herb recognition (MindSpore), Notice Writer (an AI Skill), and this Enlighten-style personal blog. Details live on the Projects page.'
-    },
-    {
-      keys: ['荣誉', '获奖', '奖项', '挑战杯', '传智杯', '奖', 'honor', 'award', 'prize'],
+      keys: ['荣誉', '获奖', '奖项', '传智杯', '奖', 'honor', 'award', 'prize'],
       zh: '荣誉奖项共 28 项，例如：第九届传智杯程序设计挑战赛省赛三等奖、第十五届「挑战杯」广东创业计划竞赛省赛铜奖、网络空间安全学院优秀学生干部、班级学习标兵等。完整时间线在「经历 / 荣誉」页。',
       en: '28 honors in total, e.g. 9th Chuanzhi Cup Programming Challenge (provincial, 3rd prize), 15th "Challenge Cup" Guangdong Entrepreneurship Plan (provincial, bronze), Outstanding Student Cadre of the School of Cyberspace Security, Class Study Model, and more. Full timeline on the Experience / Honors page.'
+    },
+    {
+      keys: ['链接', '地址', '主页', 'github 链接', 'csdn 链接', 'github 地址', 'csdn 地址', 'url', 'homepage', '网址'],
+      zh: '· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584\n· 邮箱 — nanhua2021@126.com',
+      en: '· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584\n· Email — nanhua2021@126.com'
     },
     {
       keys: ['联系', '邮箱', 'email', 'github', 'csdn', '微信', '怎么找', 'contact'],
@@ -100,17 +100,17 @@
       en: 'Contact:\n· Email — nanhua2021@126.com\n· GitHub — @qqpp17\n· CSDN — 3,900+ followers, 710k+ views'
     },
     {
-      keys: ['求职', '意向', '到岗', '找工作', '应届', 'job intent', 'looking for', 'hire'],
+      keys: ['求职', '意向', '到岗', '找工作', 'job intent', 'looking for', 'hire'],
       zh: '求职意向：AI 应用开发方向，坐标深圳，一个月内可到岗。',
       en: 'Job intent: AI application development, based in Shenzhen, available within one month.'
     },
     {
-      keys: ['城市', '在哪', '所在地', '地址', '深圳', 'city', 'location', 'based'],
+      keys: ['城市', '在哪', '所在地', '深圳', 'city', 'location', 'based'],
       zh: '华珍目前在深圳。',
       en: 'Huaizhen is currently based in Shenzhen.'
     },
     {
-      keys: ['csdn', '博客', '自媒体', '粉丝', '访问量', '写作', 'blog', 'follower'],
+      keys: ['自媒体', '粉丝', '访问量', '写作', 'csdn', 'follower'],
       zh: '华珍在 CSDN 持续分享技术实践，账号粉丝 3900+、访问量 711,140+。这个站点本身也是她独立设计与开发的作品。',
       en: 'Huaizhen keeps publishing technical posts on CSDN (3,900+ followers, 711,140+ views). This very site is also a work she designed and built herself.'
     },
@@ -137,8 +137,8 @@
   ];
 
   var FALLBACK = {
-    zh: '这个我暂时没记下 😅 目前花花能回答关于华珍的：身份、教育背景、实习与工作、技术栈、项目、荣誉、联系方式、求职意向、所在城市、关注方向。换个说法，或点下面的快捷问题试试～',
-    en: 'I don\'t have that one yet 😅 Right now I can answer about Huaizhen\'s: identity, education, internships & work, tech stack, projects, honors, contact, job intent, city, and focus areas. Try rephrasing, or tap a quick question below.'
+    zh: '这个我暂时没记下 😅 目前花花能回答关于华珍的：身份、教育背景、实习与工作、技术栈、项目、荣誉、联系方式、求职意向、所在城市、关注方向。换个说法，或点上面的建议问题试试～',
+    en: 'I don\'t have that one yet 😅 Right now I can answer about Huaizhen\'s: identity, education, internships & work, tech stack, projects, honors, contact, job intent, city, and focus areas. Try rephrasing, or tap a suggested question above.'
   };
 
   var STR = {
@@ -148,9 +148,9 @@
       placeholder: '输入你的问题…',
       send: '发送',
       close: '关闭',
-      launcher: '花花',
+      suggestTitle: '你可能想问',
       greeting: '你好呀，我是花花 🌸\n想了解华珍什么，直接问我就好～',
-      chips: ['你是谁？', '教育背景', '技术栈', '代表项目', '荣誉奖项', '联系方式', '求职意向']
+      chips: ['你是谁？', '教育背景', '技术栈', '代表项目', '荣誉奖项', '联系方式', '求职意向', '这个博客']
     },
     en: {
       title: 'Huahua Agent',
@@ -158,9 +158,9 @@
       placeholder: 'Type a question…',
       send: 'Send',
       close: 'Close',
-      launcher: 'Huahua',
+      suggestTitle: 'You might ask',
       greeting: 'Hi, I\'m Huahua 🌸\nWant to know something about Huaizhen? Just ask.',
-      chips: ['Who is she?', 'Education', 'Tech stack', 'Projects', 'Honors', 'Contact', 'Job intent']
+      chips: ['Who is she?', 'Education', 'Tech stack', 'Projects', 'Honors', 'Contact', 'Job intent', 'This blog']
     }
   };
 
@@ -185,16 +185,13 @@
     return hit[lang] || hit.zh;
   }
 
-  /* ---------- 构建 UI ---------- */
+  /* ---------- 工具 ---------- */
   function lang() {
     return (document.documentElement.getAttribute('data-lang') === 'en') ? 'en' : 'zh';
   }
   function reduceMotion() {
     return global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
-
-  var root, panel, body, chipsWrap, input, form, launcher, headTitle, headSub, opened = false, greeted = false;
-
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -202,6 +199,9 @@
     return n;
   }
 
+  var root, panel, body, launcher, launcherIco, input, form, suggest, greetingMsg, headTitle, headSub, opened = false;
+
+  /* ---------- 构建 UI ---------- */
   function build() {
     root = el('div', 'hh');
     root.id = 'hhAgent';
@@ -209,8 +209,9 @@
     launcher = el('button', 'hh-launcher');
     launcher.type = 'button';
     launcher.id = 'hhLauncher';
-    launcher.appendChild(el('span', 'hh-launcher-ico', '🌸'));
-    launcher.appendChild(el('span', 'hh-launcher-txt', STR[lang()].launcher));
+    launcher.setAttribute('aria-label', STR[lang()].title);
+    launcherIco = el('span', 'hh-launcher-ico', '🌸');
+    launcher.appendChild(launcherIco);
 
     panel = el('section', 'hh-panel');
     panel.id = 'hhPanel';
@@ -227,41 +228,43 @@
     head.appendChild(titleBox);
     var close = el('button', 'hh-close', '✕');
     close.type = 'button';
-    close.id = 'hhClose';
     close.setAttribute('aria-label', STR[lang()].close);
     head.appendChild(close);
 
     body = el('div', 'hh-body');
     body.id = 'hhBody';
 
-    chipsWrap = el('div', 'hh-chips');
-    chipsWrap.id = 'hhChips';
+    // 招呼语 + 建议卡片（看山式空状态）
+    greetingMsg = el('div', 'hh-msg hh-bot');
+    greetingMsg.appendChild(el('span', 'hh-bubble-ico', '🌸'));
+    greetingMsg.appendChild(el('div', 'hh-bubble', STR[lang()].greeting));
+    body.appendChild(greetingMsg);
+    suggest = el('div', 'hh-suggest');
+    body.appendChild(suggest);
+    renderSuggest();
 
     form = el('form', 'hh-input');
-    form.id = 'hhForm';
+    var inp = el('div', 'hh-inputbox');
     input = el('input', 'hh-text');
     input.type = 'text';
-    input.id = 'hhText';
     input.autocomplete = 'off';
     input.placeholder = STR[lang()].placeholder;
     var send = el('button', 'hh-send', '➤');
     send.type = 'submit';
     send.setAttribute('aria-label', STR[lang()].send);
-    form.appendChild(input);
-    form.appendChild(send);
+    inp.appendChild(input);
+    inp.appendChild(send);
+    form.appendChild(inp);
 
     panel.appendChild(head);
     panel.appendChild(body);
-    panel.appendChild(chipsWrap);
     panel.appendChild(form);
-    root.appendChild(launcher);
     root.appendChild(panel);
+    root.appendChild(launcher);
     document.body.appendChild(root);
 
-    renderChips();
-
     close.addEventListener('click', hide);
-    launcher.addEventListener('click', function () { toggle(); });
+    launcher.addEventListener('click', toggle);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = input.value.trim();
@@ -271,24 +274,27 @@
     });
   }
 
-  function renderChips() {
+  function renderSuggest() {
     var L = lang();
-    chipsWrap.innerHTML = '';
+    suggest.innerHTML = '';
+    suggest.appendChild(el('div', 'hh-suggest-t', STR[L].suggestTitle));
+    var list = el('div', 'hh-suggest-list');
     STR[L].chips.forEach(function (c) {
-      var b = el('button', 'hh-chip', c);
+      var b = el('button', 'hh-card', c);
       b.type = 'button';
       b.addEventListener('click', function () { ask(c); });
-      chipsWrap.appendChild(b);
+      list.appendChild(b);
     });
+    suggest.appendChild(list);
   }
 
   function refreshChrome() {
     var L = lang();
     headTitle.textContent = STR[L].title;
     headSub.textContent = STR[L].sub;
-    launcher.querySelector('.hh-launcher-txt').textContent = STR[L].launcher;
     input.placeholder = STR[L].placeholder;
-    renderChips();
+    greetingMsg.querySelector('.hh-bubble').textContent = STR[L].greeting;
+    renderSuggest();
   }
 
   function addMsg(role, text) {
@@ -312,27 +318,28 @@
   }
 
   function ask(q) {
-    var L = lang();
+    if (suggest && suggest.parentNode) suggest.parentNode.removeChild(suggest);
     addMsg('me', q);
     var typing = showTyping();
-    var delay = reduceMotion() ? 0 : 480;
+    var delay = reduceMotion() ? 0 : 460;
     setTimeout(function () {
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
-      addMsg('bot', answer(q, L));
+      addMsg('bot', answer(q, lang()));
     }, delay);
   }
 
   function open() {
     if (!root) return;
     root.classList.add('hh-open');
+    launcherIco.textContent = '✕';
     panel.setAttribute('aria-hidden', 'false');
     opened = true;
-    if (!greeted) { greeted = true; addMsg('bot', STR[lang()].greeting); }
     setTimeout(function () { try { input.focus(); } catch (e) {} }, reduceMotion() ? 0 : 260);
   }
   function hide() {
     if (!root) return;
     root.classList.remove('hh-open');
+    launcherIco.textContent = '🌸';
     panel.setAttribute('aria-hidden', 'true');
     opened = false;
   }
@@ -341,9 +348,7 @@
   function start() {
     if (document.getElementById('hhAgent')) return;
     build();
-    // 每次刷新自动弹出（不持久化关闭状态）
-    setTimeout(open, reduceMotion() ? 0 : 700);
-    // 语言切换时刷新界面文案
+    setTimeout(open, reduceMotion() ? 0 : 700); // 每次刷新自动弹出
     if ('MutationObserver' in global) {
       new MutationObserver(refreshChrome).observe(document.documentElement, {
         attributes: true, attributeFilter: ['data-lang']

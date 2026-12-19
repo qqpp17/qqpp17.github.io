@@ -35,8 +35,26 @@
       <a href="{{ "/about/" | relURL }}" {{ if hasPrefix .RelPermalink "/about" }}class="active"{{ end }} data-i18n="nav.about">关于</a>
     </div>
     <div class="nav-tools">
-      <button type="button" class="tool-btn" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
-      <button type="button" class="tool-btn" id="langToggle" aria-label="切换中英文" title="切换中英文">EN</button>
+      <div class="settings" id="settings">
+        <button type="button" class="tool-btn settings-btn" id="settingsBtn" aria-label="外观设置" aria-haspopup="true" aria-expanded="false" title="外观设置">⚙</button>
+        <div class="settings-pop" id="settingsPop" role="menu" hidden>
+          <div class="set-row">
+            <span class="set-label"><span class="l-zh">主题</span><span class="l-en">Theme</span></span>
+            <div class="seg" data-set="theme">
+              <button type="button" class="seg-opt" data-val="dark">☾ <span class="l-zh">暗色</span><span class="l-en">Dark</span></button>
+              <button type="button" class="seg-opt" data-val="light">☀ <span class="l-zh">明亮</span><span class="l-en">Light</span></button>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-label"><span class="l-zh">语言</span><span class="l-en">Language</span></span>
+            <div class="seg" data-set="lang">
+              <button type="button" class="seg-opt" data-val="zh">中文</button>
+              <button type="button" class="seg-opt" data-val="en">EN</button>
+            </div>
+          </div>
+          <p class="set-note"><span class="l-zh">设置保存在本浏览器，下次自动沿用。</span><span class="l-en">Saved in this browser and reused next visit.</span></p>
+        </div>
+      </div>
     </div>
     <a class="nav-cta" href="{{ "/about/#contact" | relURL }}" data-i18n="nav.cta">联系我</a>
   </nav>

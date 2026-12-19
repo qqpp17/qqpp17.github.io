@@ -1,58 +1,62 @@
-/* ---------- 花花智能体（浮动问答） ---------- */
+/* ---------- 花花智能体（浮动问答，交互参考知乎「看山」） ---------- */
 :root {
   --hh-w: 360px;
   --hh-h: min(560px, 82vh);
 }
-.hh { position: fixed; inset: auto 0 0 auto; z-index: 90; font-family: inherit; }
+.hh { position: fixed; inset: 0; z-index: 90; font-family: inherit; pointer-events: none; }
 
-/* 浮动入口 */
+/* 圆形悬浮按钮（FAB） */
 .hh-launcher {
   position: fixed;
   right: 22px;
   bottom: 22px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 16px 11px 13px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
   border: none;
-  border-radius: 999px;
-  background: var(--accent, #2447ff);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #5a76ff, var(--accent, #2447ff));
   color: #fff;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 24px;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(36, 71, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  pointer-events: auto;
+  box-shadow: 0 10px 28px rgba(36, 71, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1.1), box-shadow 0.25s ease;
   animation: hhPulse 2.8s ease-in-out infinite;
+  z-index: 2;
 }
-.hh-launcher:hover { transform: translateY(-2px); }
-.hh-launcher-ico { font-size: 18px; line-height: 1; }
-.hh-open .hh-launcher { opacity: 0; pointer-events: none; transform: scale(0.6); }
+.hh-launcher:hover { transform: translateY(-3px) scale(1.06); }
+.hh-launcher-ico { line-height: 1; transition: transform 0.28s ease; }
+.hh-open .hh-launcher { animation: none; }
+.hh-open .hh-launcher .hh-launcher-ico { transform: rotate(90deg); }
 @keyframes hhPulse {
-  0%, 100% { box-shadow: 0 10px 30px rgba(36, 71, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.3); }
-  50% { box-shadow: 0 10px 34px rgba(36, 71, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3); }
+  0%, 100% { box-shadow: 0 10px 28px rgba(36, 71, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 12px 34px rgba(36, 71, 255, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3); }
 }
 
-/* 面板 */
+/* 面板：从右下角弹性生长 */
 .hh-panel {
   position: fixed;
   right: 22px;
-  bottom: 22px;
+  bottom: 90px;
   width: var(--hh-w);
   height: var(--hh-h);
   display: flex;
   flex-direction: column;
   background: var(--surface, #111114);
   border: 1px solid var(--line, #262629);
-  border-radius: 16px;
+  border-radius: 18px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   overflow: hidden;
+  pointer-events: auto;
+  transform-origin: bottom right;
   opacity: 0;
-  transform: translateY(24px) scale(0.98);
-  pointer-events: none;
-  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: scale(0.5);
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.15), opacity 0.2s ease, visibility 0.3s;
 }
-.hh-open .hh-panel { opacity: 1; transform: none; pointer-events: auto; }
+.hh-open .hh-panel { opacity: 1; transform: scale(1); visibility: visible; }
 
 /* 头部 */
 .hh-head {
@@ -67,7 +71,7 @@
   width: 34px; height: 34px; flex: none;
   display: grid; place-items: center;
   border-radius: 50%;
-  background: var(--accent, #2447ff);
+  background: radial-gradient(circle at 32% 28%, #5a76ff, var(--accent, #2447ff));
   font-size: 18px;
 }
 .hh-title { display: flex; flex-direction: column; line-height: 1.25; }
@@ -137,72 +141,88 @@
   30% { transform: translateY(-4px); opacity: 1; }
 }
 
-/* 快捷问题 */
-.hh-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 14px 4px;
-}
-.hh-chip {
-  border: 1px solid var(--line, #262629);
-  background: transparent;
-  color: var(--accent, #2447ff);
+/* 建议卡片（空状态） */
+.hh-suggest { margin-top: 2px; }
+.hh-suggest-t {
   font-size: 12px;
-  padding: 5px 10px;
-  border-radius: 999px;
+  color: var(--muted, #9a9a9f);
+  margin: 2px 2px 8px;
+}
+.hh-suggest-list { display: flex; flex-direction: column; gap: 8px; }
+.hh-card {
+  text-align: left;
+  border: 1px solid var(--line, #262629);
+  background: var(--surface-2, #17171b);
+  color: var(--fg, #eaeaea);
+  padding: 10px 12px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.hh-chip:hover { background: var(--surface-2, #17171b); border-color: var(--accent, #2447ff); }
-
-/* 输入行 */
-.hh-input {
+  font-size: 13px;
   display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 10px 14px 14px;
-  border-top: 1px solid var(--line, #262629);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
+.hh-card::before {
+  content: "›";
+  color: var(--accent, #2447ff);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+}
+.hh-card:hover { border-color: var(--accent, #2447ff); background: var(--surface-3, #202024); transform: translateX(3px); }
+
+/* 输入行（胶囊） */
+.hh-input { padding: 10px 14px 14px; border-top: 1px solid var(--line, #262629); }
+.hh-inputbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2, #17171b);
+  border: 1px solid var(--line, #262629);
+  border-radius: 999px;
+  padding: 4px 4px 4px 14px;
+  transition: border-color 0.15s ease;
+}
+.hh-inputbox:focus-within { border-color: var(--accent, #2447ff); }
 .hh-text {
   flex: 1;
   min-width: 0;
-  background: var(--surface-2, #17171b);
-  border: 1px solid var(--line, #262629);
-  border-radius: 10px;
-  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  padding: 8px 0;
   color: var(--fg, #fff);
   font-size: 13.5px;
   outline: none;
-  transition: border-color 0.15s ease;
 }
-.hh-text:focus { border-color: var(--accent, #2447ff); }
 .hh-text::placeholder { color: var(--muted, #9a9a9f); }
 .hh-send {
-  width: 40px; flex: none;
-  border: none; border-radius: 10px;
+  width: 36px; height: 36px; flex: none;
+  border: none; border-radius: 50%;
   background: var(--accent, #2447ff);
   color: #fff;
   font-size: 15px;
   cursor: pointer;
   transition: filter 0.15s ease;
 }
-.hh-send:hover { filter: brightness(1.1); }
+.hh-send:hover { filter: brightness(1.12); }
 
 /* 明亮主题微调 */
 html[data-theme="light"] .hh-panel { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); }
 html[data-theme="light"] .hh-bot .hh-bubble { color: #1b1b1f; }
+html[data-theme="light"] .hh-card { color: #1b1b1f; }
 
 /* 移动端 */
 @media (max-width: 760px) {
   :root { --hh-w: calc(100vw - 24px); --hh-h: min(78vh, 560px); }
-  .hh-panel { right: 12px; bottom: 12px; }
-  .hh-launcher { right: 14px; bottom: 14px; padding: 12px; }
-  .hh-launcher-txt { display: none; }
-  .hh-bubble { max-width: 76vw; }
+  .hh-panel { right: 12px; bottom: 80px; }
+  .hh-launcher { right: 14px; bottom: 14px; width: 52px; height: 52px; font-size: 22px; }
+  .hh-bubble { max-width: 78vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hh-launcher { animation: none; }
-  .hh-panel, .hh-launcher { transition: opacity 0.12s ease; }
+  .hh-panel, .hh-launcher, .hh-launcher-ico { transition: opacity 0.12s ease; }
+  .hh-open .hh-launcher .hh-launcher-ico { transform: none; }
   .hh-typing .hh-bubble i { animation: none; }
 }
