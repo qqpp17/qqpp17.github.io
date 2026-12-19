@@ -20,9 +20,44 @@
       en: 'Hi there, I\'m Huahua 🌸, Huaizhen\'s personal Q&A assistant. Ask me anything: who she is, education, internships & work, tech stack, projects, honors, contact, job intent…'
     },
     {
-      keys: ['你是谁', '自我介绍', '介绍一下', '潘华珍', '华珍', 'who are you', 'about her', 'huaizhen', 'pan'],
+      keys: ['你是谁', '自我介绍', '介绍一下', '潘华珍', '华珍', '名字', '姓名', '叫什么', 'who are you', 'about her', 'huaizhen', 'name', 'pan'],
       zh: '华珍（潘华珍 / Huaizhen Pan）是广州软件学院网络工程专业的本科生，方向是 AI 应用开发，常驻深圳，也担任班长。',
       en: 'Huaizhen Pan is a Network Engineering undergraduate at Guangzhou Software Institute, focused on AI application development, based in Shenzhen, and serves as class monitor.'
+    },
+    {
+      keys: ['你能', '能问', '可以问', '能做什么', 'help', 'what can you', '功能', '能回答'],
+      zh: '花花能回答关于华珍的：身份、教育背景、实习与工作、技术栈、项目、荣誉、联系方式、求职意向、所在城市、关注方向，以及这个博客本身。点下面的快捷问题，或直接输入你想了解的～',
+      en: 'Huahua can answer about Huaizhen\'s identity, education, internships & work, tech stack, projects, honors, contact, job intent, city, focus areas, and this blog itself. Tap a quick question below, or just type what you want to know.'
+    },
+    {
+      keys: ['毕业', '应届', '什么时候毕业', '几年后', 'graduation', 'graduate'],
+      zh: '华珍目前本科在读（网络工程），预计 2027.06 从广州软件学院毕业；专科已于 2024.06 毕业。',
+      en: 'Huaizhen is currently an undergraduate (Network Engineering), expected to graduate from Guangzhou Software Institute in 2027.06; she finished her associate degree in 2024.06.'
+    },
+    {
+      keys: ['这个博客', '网站', '站点', '这个站', 'hugo', '怎么搭建', '怎么做的', 'this site', 'built with'],
+      zh: '这个博客是华珍独立设计与开发的：Hugo 静态站点 + 自定义模板与设计系统，纯原生 HTML / CSS / JavaScript（无框架），首屏是 Canvas 点阵旋转地球，通过 GitHub Actions 自动构建并部署到 GitHub Pages。',
+      en: 'This blog was designed and built by Huaizhen herself: a Hugo static site with custom templates and a design system, pure vanilla HTML / CSS / JavaScript (no framework), a Canvas dot-matrix rotating globe on the hero, auto-built and deployed to GitHub Pages via GitHub Actions.'
+    },
+    {
+      keys: ['颐康智衣', '养老', '监护服', '适老', '智能服'],
+      zh: '「颐康智衣」是面向乡村老人的适老化智能养老监护服装项目，华珍负责智能体编排与 RAG 知识库建设，配套小程序准备上线，相关代码已开源（healthy 仓库）。',
+      en: '"Yikang Zhiyi" is an age-friendly smart monitoring clothing project for rural elderly. Huaizhen handled agent orchestration and the RAG knowledge base, with a companion mini-program preparing to launch; the code is open-sourced (the healthy repo).'
+    },
+    {
+      keys: ['中草药', '中药', 'mindspore', 'herb'],
+      zh: '「中草药识别」是基于 MindSpore 的图像识别项目，用于识别中草药种类。',
+      en: 'The herb-recognition project is an image-classification app built on MindSpore to identify Chinese medicinal herbs.'
+    },
+    {
+      keys: ['挑战杯', '智护银龄', '创业计划', 'challenge cup'],
+      zh: '第十五届「挑战杯」广东大学生创业计划竞赛获省赛铜奖，项目为「智护银龄——基于动态姿态识别的乡村老年智能防护衣」。',
+      en: 'Won a provincial bronze award at the 15th "Challenge Cup" Guangdong College Students Entrepreneurship Plan Competition, for the project "Zhihu Yuling — dynamic-posture-recognition smart protective clothing for the rural elderly".'
+    },
+    {
+      keys: ['链接', '地址', '主页', 'github 链接', 'csdn 链接', 'github 地址', 'csdn 地址', 'url', 'homepage', '网址'],
+      zh: '· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584\n· 邮箱 — nanhua2021@126.com',
+      en: '· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584\n· Email — nanhua2021@126.com'
     },
     {
       keys: ['教育', '学历', '学校', '专业', '本科', '专科', '排名', '课程', 'education', 'degree', 'university', 'major', 'rank'],
