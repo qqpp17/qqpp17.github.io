@@ -29,8 +29,7 @@
     <div class="nav-links">
       <a href="{{ "/" | relURL }}" {{ if .IsHome }}class="active"{{ end }} data-i18n="nav.home">首页</a>
       <a href="{{ "/projects/" | relURL }}" {{ if hasPrefix .RelPermalink "/projects" }}class="active"{{ end }} data-i18n="nav.projects">项目</a>
-      <a href="{{ "/experience/" | relURL }}" {{ if hasPrefix .RelPermalink "/experience" }}class="active"{{ end }} data-i18n="nav.experience">经历</a>
-      <a href="{{ "/honors/" | relURL }}" {{ if hasPrefix .RelPermalink "/honors" }}class="active"{{ end }} data-i18n="nav.honors">荣誉</a>
+      <a href="{{ "/experience/" | relURL }}" {{ if or (hasPrefix .RelPermalink "/experience") (hasPrefix .RelPermalink "/honors") }}class="active"{{ end }} data-i18n="nav.experience">经历</a>
       <a href="{{ "/posts/" | relURL }}" {{ if hasPrefix .RelPermalink "/posts" }}class="active"{{ end }} data-i18n="nav.posts">文章</a>
       <a href="{{ "/about/" | relURL }}" {{ if hasPrefix .RelPermalink "/about" }}class="active"{{ end }} data-i18n="nav.about">关于</a>
     </div>
