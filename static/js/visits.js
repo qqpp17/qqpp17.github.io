@@ -69,6 +69,44 @@
     setTimeout(finish, duration + 300);
   }
 
+  var sheepApi = null;
+  function sheepColors() {
+    var cs = getComputedStyle(document.documentElement);
+    function v(n, d) { var x = cs.getPropertyValue(n).trim(); return x || d; }
+    return {
+      body: v('--sheep-body', '#fdfaf2'),
+      line: v('--sheep-line', 'rgba(0,0,0,0)'),
+      leg: v('--sheep-leg', '#3a3a3a'),
+      face: v('--sheep-face', '#3a3a3a'),
+      eye: v('--sheep-eye', '#ffffff')
+    };
+  }
+  function initSheep() {
+    var band = document.getElementById('visitSheep');
+    if (!band || !window.SheepFlock) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sheepApi = window.SheepFlock.mount(band, {
+      colors: sheepColors(),
+      maxSheep: band.clientWidth > 720 ? 8 : 5
+    });
+    if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!sheepApi) return;
+          if (en.isIntersecting) sheepApi.start(); else sheepApi.pause();
+        });
+      }, { threshold: 0.1 });
+      vio.observe(band);
+    } else {
+      sheepApi.start();
+    }
+    // 主题切换时即时重染羊群配色
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function () { if (sheepApi) sheepApi.recolor(sheepColors()); });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
+
   function reveal(uv, pv) {
     bar.classList.remove('is-loading');
     var nums = bar.querySelectorAll('.vnum-uv');
@@ -77,6 +115,7 @@
       nums.forEach(function (el) { animate(el, uv, 1500); });
       pvs.forEach(function (el) { animate(el, pv, 1700); });
       bar.classList.add('is-live');
+      initSheep();
     };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {

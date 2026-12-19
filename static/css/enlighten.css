@@ -24,6 +24,12 @@
   --code-str: #98c379;
   --code-num: #d19a66;
   --code-fn: #61afef;
+  --sheep-body: #fdfaf2;
+  --sheep-line: rgba(0,0,0,0);
+  --sheep-leg: #3a3a3a;
+  --sheep-face: #3a3a3a;
+  --sheep-eye: #ffffff;
+  --sheep-ground: #17171c;
   --nav-bg: rgba(0, 0, 0, 0.82);
   --overlay: rgba(0, 0, 0, 0.9);
   --overlay-soft: rgba(0, 0, 0, 0.6);
@@ -55,6 +61,12 @@ html[data-theme="light"] {
   --code-str: #2f7d32;
   --code-num: #b76e10;
   --code-fn: #1b6fd1;
+  --sheep-body: #ffffff;
+  --sheep-line: #cfcfd9;
+  --sheep-leg: #55555f;
+  --sheep-face: #55555f;
+  --sheep-eye: #ffffff;
+  --sheep-ground: #eef0f6;
   --nav-bg: rgba(255, 255, 255, 0.86);
   --overlay: rgba(250, 250, 252, 0.95);
   --overlay-soft: rgba(255, 255, 255, 0.8);
@@ -1038,19 +1050,50 @@ img { max-width: 100%; display: block; }
   flex-wrap: wrap;
 }
 
-/* ---------- 访客计数器 ---------- */
+/* ---------- 访客计数器（数羊草地） ---------- */
 .footer-visits {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 10px 24px 22px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
   color: var(--muted);
   font-size: 12.5px;
   letter-spacing: 0.01em;
 }
 .footer-visits[hidden] { display: none !important; }
+.visit-sheep {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 80% at 50% 120%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
+    var(--surface);
+  border: 1px solid var(--line);
+}
+.visit-sheep.dragging { cursor: grabbing; }
+.visit-sheep::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sheep-ground), transparent);
+}
+.visit-sheep .sheep {
+  position: absolute;
+  left: 0; top: 0;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+.visit-sheep .sheep svg { display: block; width: 100%; height: 100%; }
+.visit-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vhint { color: var(--dim); font-size: 11.5px; margin-left: auto; }
 .footer-visits .vdot {
   width: 6px;
   height: 6px;
@@ -1103,6 +1146,7 @@ img { max-width: 100%; display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .footer-visits .vdot, .footer-visits .vnum.vnum-done, .footer-visits.is-live .vtext, .footer-visits.is-loading .vnum { animation: none; }
+  .visit-sheep { display: none; }
 }
 
 /* ---------- 空状态 / 分页 ---------- */
@@ -1145,7 +1189,9 @@ img { max-width: 100%; display: block; }
   .about-grid > div { padding: 28px 20px; }
   .detail-wrap { padding: 0 16px 90px; }
   .footer-inner { padding: 34px 16px 24px; }
-  .footer-visits { padding: 14px 16px; }
+  .footer-visits { padding: 12px 16px 20px; }
+  .visit-sheep { height: 90px; }
+  .vhint { display: none; }
   .footer-bottom { padding: 16px 16px 26px; }
 }
 

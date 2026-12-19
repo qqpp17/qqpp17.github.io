@@ -67,11 +67,16 @@
       <span>Built with Hugo · Hosted on GitHub Pages</span>
     </div>
     <div class="footer-visits" id="visitBar" data-ns="qqpp17githubio" hidden>
-      <span class="vdot" aria-hidden="true"></span>
-      <span class="vtext">
-        <span class="l-zh">已有 <b class="vnum vnum-uv">0</b> 位访客到访本站 · 累计浏览 <b class="vnum vnum-pv">0</b> 次</span>
-        <span class="l-en"><b class="vnum vnum-uv">0</b> visitors so far · <b class="vnum vnum-pv">0</b> page views</span>
-      </span>
+      <div class="visit-sheep" id="visitSheep" aria-hidden="true"></div>
+      <div class="visit-line">
+        <span class="vdot" aria-hidden="true"></span>
+        <span class="vtext">
+          <span class="l-zh">数羊计访客 · 已有 <b class="vnum vnum-uv">0</b> 位访客到访本站，累计浏览 <b class="vnum vnum-pv">0</b> 次</span>
+          <span class="l-en">Counting sheep · <b class="vnum vnum-uv">0</b> visitors so far, <b class="vnum vnum-pv">0</b> page views</span>
+        </span>
+        <span class="vhint l-zh">拖一拖小羊 🐑</span>
+        <span class="vhint l-en">Drag a sheep 🐑</span>
+      </div>
     </div>
   </footer>
 
@@ -81,6 +86,7 @@
   {{ end }}
   <script src="{{ "js/lightbox.js" | relURL }}"></script>
   <script src="{{ "js/site-tools.js" | relURL }}"></script>
+  <script src="{{ "js/sheep-flock.js" | relURL }}"></script>
   <script src="{{ "js/visits.js" | relURL }}" defer></script>
 </body>
 </html>
