@@ -150,7 +150,7 @@
       close: '关闭',
       suggestTitle: '你可能想问',
       greeting: '你好呀，我是花花 🌸\n想了解华珍什么，直接问我就好～',
-      chips: ['你是谁？', '教育背景', '技术栈', '代表项目', '荣誉奖项', '联系方式', '求职意向', '这个博客']
+      chips: ['你是谁？', '代表项目', '联系方式']
     },
     en: {
       title: 'Huahua Agent',
@@ -160,7 +160,7 @@
       close: 'Close',
       suggestTitle: 'You might ask',
       greeting: 'Hi, I\'m Huahua 🌸\nWant to know something about Huaizhen? Just ask.',
-      chips: ['Who is she?', 'Education', 'Tech stack', 'Projects', 'Honors', 'Contact', 'Job intent', 'This blog']
+      chips: ['Who is she?', 'Projects', 'Contact']
     }
   };
 
