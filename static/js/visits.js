@@ -2,22 +2,35 @@
   var bar = document.getElementById('visitBar');
   if (!bar) return;
 
+  // data-api 可指向自建服务（如 Cloudflare Worker），默认用免密钥的 abacus
+  var API = (bar.getAttribute('data-api') || 'https://abacus.jasoncameron.dev').replace(/\/+$/, '');
   var NS = bar.getAttribute('data-ns') || 'qqpp17githubio';
   var K_UV = 'site-visitors';
   var K_PV = 'site-pageviews';
-  var API = 'https://abacus.jasoncameron.dev';
 
-  function get(key) {
-    return fetch(API + '/get/' + NS + '/' + key, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+  function request(path) {
+    return fetch(API + path, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('bad status ' + r.status); return r.json(); })
       .then(function (d) { return Number(d.value || 0); });
   }
 
-  function hit(key) {
-    return fetch(API + '/hit/' + NS + '/' + key, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
-      .then(function (d) { return Number(d.value || 0); });
+  // 失败自动重试一次（应对偶发网络抖动 / 冷启动）
+  function withRetry(path, attempts) {
+    attempts = attempts || 2;
+    return request(path).catch(function (err) {
+      if (attempts <= 1) throw err;
+      return new Promise(function (resolve) { setTimeout(resolve, 450); })
+        .then(function () { return request(path); });
+    });
   }
+
+  function get(key) { return withRetry('/get/' + NS + '/' + key); }
+  function hit(key) { return withRetry('/hit/' + NS + '/' + key); }
+
+  // 加载态：先显示脉动的占位符，避免闪 0 或整块突然消失
+  bar.hidden = false;
+  bar.classList.add('is-loading');
+  bar.querySelectorAll('.vnum').forEach(function (el) { el.textContent = '···'; });
 
   // 每位访客只计一次（本地记住），每次加载都计浏览量
   var seen = false;
@@ -56,8 +69,8 @@
     setTimeout(finish, duration + 300);
   }
 
-  function run(uv, pv) {
-    bar.hidden = false;
+  function reveal(uv, pv) {
+    bar.classList.remove('is-loading');
     var nums = bar.querySelectorAll('.vnum-uv');
     var pvs = bar.querySelectorAll('.vnum-pv');
     var go = function () {
@@ -78,11 +91,11 @@
   }
 
   Promise.all([uvPromise, pvPromise]).then(function (res) {
-    var uv = res[0], pv = res[1];
-    if (!uv && !pv) return;
-    run(uv || pv, pv || uv);
+    var uv = res[0] || 0, pv = res[1] || 0;
+    if (!uv && !pv) { bar.hidden = true; return; }
+    reveal(uv || pv, pv || uv);
   }).catch(function () {
-    // 统计服务不可用时安静隐藏，不影响页面
+    // 重试后仍不可用：安静收起，不影响页面
     bar.hidden = true;
   });
 })();
