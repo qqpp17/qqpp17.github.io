@@ -3,12 +3,17 @@ title: "校园信息聚合小工具"
 date: 2025-10-15T12:00:00+08:00
 summary: "个人练手项目：把分散的课程通知、竞赛信息与讲座预告聚合到一个页面，支持关键词订阅。"
 tags: ["Node.js", "爬虫", "SQLite", "个人项目"]
+tags_en: ["Node.js", "Scraping", "SQLite", "Side project"]
 role: "独立开发"
 period: "2025.09 — 2025.10"
 repo: "https://github.com/qqpp17"
 featured: false
 weight: 4
 draft: false
+title_en: "Campus Info Aggregator"
+summary_en: "Side project: aggregates scattered course notices, competition news and lecture previews into one page with keyword subscriptions."
+role_en: "Solo developer"
+period_en: "2025.09 — 2025.10"
 ---
 
 ## 项目背景

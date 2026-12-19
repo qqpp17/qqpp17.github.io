@@ -3,12 +3,17 @@ title: "城市交通数据可视化大屏"
 date: 2024-12-10T12:00:00+08:00
 summary: "数据可视化挑战赛作品：清洗百万级出行数据，用 ECharts 构建可交互的城市交通运行大屏。"
 tags: ["Python", "Pandas", "ECharts", "数据可视化"]
+tags_en: ["Python", "Pandas", "ECharts", "Data visualisation"]
 role: "数据处理与前端可视化"
 period: "2024.09 — 2024.12"
 repo: "https://github.com/qqpp17"
 featured: true
 weight: 3
 draft: false
+title_en: "Urban Traffic Data Visualisation Dashboard"
+summary_en: "Data-viz contest entry: cleaned millions of trip records and built an interactive traffic dashboard with ECharts."
+role_en: "Data processing & frontend visualisation"
+period_en: "2024.09 — 2024.12"
 ---
 
 ## 项目背景

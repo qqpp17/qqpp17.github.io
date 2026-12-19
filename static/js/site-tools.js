@@ -211,6 +211,9 @@
 
     // 首页模糊词重新绑定（innerHTML 被替换后事件丢失）
     if (typeof window.__rebindHero === 'function') window.__rebindHero();
+
+    // 通知助手 demo 的界面标签跟随语言
+    if (typeof window.__noticeDemoLang === 'function') window.__noticeDemoLang();
   }
 
   function applyTheme(theme) {

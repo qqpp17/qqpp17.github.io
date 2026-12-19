@@ -3,12 +3,17 @@ title: "颐康智衣 · 老人防跌倒智能体"
 date: 2025-10-01T12:00:00+08:00
 summary: "面向乡村老人防跌倒防护场景的智能可穿戴项目：融合动态姿态识别、方言语音、健康知识问答与告警建议，核心开发。"
 tags: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk", "uni-app", "MQTT", "FastAPI"]
+tags_en: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk", "uni-app", "MQTT", "FastAPI"]
 role: "核心开发 · 智能体编排与 RAG"
 period: "2025.10 — 至今"
 repo: "https://github.com/qqpp17/healthy"
 featured: true
 weight: 1
 draft: false
+title_en: "Yikang Zhiyi — Fall-Detection Agent for the Elderly"
+summary_en: "Wearable project for rural elderly fall prevention: dynamic posture recognition, dialect speech, health Q&A and alert advice. Core developer."
+role_en: "Core developer · Agent orchestration & RAG"
+period_en: "2025.10 — present"
 ---
 
 ## 项目背景

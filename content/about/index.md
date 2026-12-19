@@ -1,5 +1,7 @@
 ---
 title: "关于我"
+title_en: "About"
+description_en: "Huaizhen Pan · Network Engineering undergraduate, AI application development, based in Shenzhen."
 description: "潘华珍 · 网络工程专业本科生，AI 应用开发方向，常驻深圳。"
 date: 2026-08-13T10:00:00+08:00
 draft: false

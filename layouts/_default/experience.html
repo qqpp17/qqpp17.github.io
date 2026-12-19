@@ -73,8 +73,9 @@
       <h3 data-i18n="exp.skills.list">能力清单</h3>
       {{ range hugo.Data.skills }}
       <div class="skill-group">
-        <div class="label">{{ .label }}</div>
-        <div class="items">{{ range .items }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+        <div class="label"><span class="l-zh">{{ .label }}</span><span class="l-en">{{ or .label_en .label }}</span></div>
+        <div class="items l-zh">{{ range .items }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+        <div class="items l-en">{{ range (or .items_en .items) }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
       </div>
       {{ end }}
     </div>

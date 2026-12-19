@@ -1,233 +1,298 @@
-﻿# 荣誉奖项（荣誉页 / 经历页 / 首页共用）
+# 荣誉奖项（荣誉页 / 经历页 / 首页共用）
 # 按获奖时间倒序排列。level: 省级 / 市级/区级 / 校级 / 院级；type: 集体 / 个人
-- date: "2026.11"
-  level: "省级"
-  type: "个人"
-  title: "第九届传智杯程序设计挑战赛 B 组省赛三等奖"
-  issuer: "传智杯大赛组委会"
-  img: "/img/honors/chuanzhi-cup.jpg"
-
-- date: "2026.10"
-  level: "院级"
-  type: "个人"
-  title: "网络空间安全学院 优秀学生干部"
-  issuer: "广州软件学院网络空间安全学院"
-  img: "/img/honors/college-officer-excellent.jpg"
-
-- date: "2026.10"
-  level: "院级"
-  type: "个人"
-  title: "网络空间安全学院 2025-2026 学年第二学期学风建设 班级学习标兵"
-  issuer: "广州软件学院网络空间安全学院"
-  img: "/img/honors/class-study-model.jpg"
-
-- date: "2026.08"
-  level: "省级"
-  type: "集体"
-  title: "第十五届“挑战杯”广东大学生创业计划竞赛 铜奖"
-  project: "智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地"
-  team: "智护银龄团队（广州软件学院）"
-  issuer: "共青团广东省委员会、广东省教育厅、广东省科学技术厅等"
-  img: "/img/honors/prov-cup-bronze.jpg"
-
-- date: "2026.07.06"
-  level: "校级"
-  type: "集体"
-  title: "广州软件学院“学思践悟习思想、勤学善思向未来”主题教育活动班级 三等奖"
-  team: "25 级专本网络工程 3 班"
-  issuer: "中共广州软件学院委员会"
-  img: "/img/honors/class-theme-third.jpg"
-
-- date: "2026.07.06"
-  level: "校级"
-  type: "个人"
-  title: "广州软件学院“学思践悟习思想、勤学善思向未来”主题教育活动 学习标兵"
-  issuer: "中共广州软件学院委员会"
-  img: "/img/honors/study-model.jpg"
-
-- date: "2026.07.05"
-  level: "院级"
-  type: "个人"
-  title: "软件与人工智能学院 & 网络空间安全学院青年马克思主义者培养工程培训班结业评定 优秀"
-  issuer: "共青团广州软件学院网络空间安全学院委员会"
-  img: "/img/honors/qingma-excellent.jpg"
-
-- date: "2026.06"
-  level: "校级"
-  type: "集体"
-  title: "第十八届“挑战杯”广东大学生课外学术科技作品竞赛之 2026 年软件设计大赛（成品组）一等奖"
-  project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
-  team: "菁草灵穴·智颐阁团队"
-  issuer: "广州软件学院（科技学术节）"
-  img: "/img/honors/software-design-first.jpg"
-
-- date: "2026.06"
-  level: "院级"
-  type: "集体"
-  title: "2025-2026 学年省级科创立项、学科竞赛成果优异，被评为 芯光卓越奖"
-  project: "智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地"
-  team: "智护银龄团队"
-  issuer: "广州软件学院电子信息与控制工程学院"
-  img: "/img/honors/xinguang-zhihuyinling.jpg"
-
-- date: "2026.06"
-  level: "院级"
-  type: "集体"
-  title: "2025-2026 学年省级科创立项、学科竞赛成果优异，被评为 芯光优秀奖"
-  project: "灵境智控——基于 OpenHarmony 和星闪通信的智能家居系统"
-  team: "灵境智控团队"
-  issuer: "广州软件学院电子信息与控制工程学院"
-  img: "/img/honors/xinguang-lingjing.jpg"
-
-- date: "2026.05.20"
-  level: "校级"
-  type: "集体"
-  title: "广州软件学院“微光润心 健康同行”心理健康知识科普短视频评比 二等奖"
-  project: "两分钟原则，告别拖延"
-  team: "《两分钟原则，告别拖延》团队"
-  issuer: "广州软件学院"
-  img: "/img/honors/shortvideo-second.jpg"
-
-- date: "2026.05.08"
-  level: "省级"
-  type: "个人"
-  title: "第十七届蓝桥杯全国大学生软件和信息技术大赛软件赛 Web 应用开发大学组广东赛区 二等奖"
-  issuer: "蓝桥杯大赛组织委员会"
-  img: "/img/honors/lanqiao-second.jpg"
-
-- date: "2026.05"
-  level: "省级"
-  type: "集体"
-  title: "2026 年（第二十一届）海峡两岸暨港澳地区大学生计算机创新作品赛广东省赛 优秀奖"
-  project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
-  team: "菁草灵穴·智颐阁团队"
-  issuer: "广东省计算机学会、海峡两岸暨港澳地区大学生计算机创新作品赛组织委员会"
-  img: "/img/honors/strait-cup-excellent.jpg"
-
-- date: "2026.05"
-  level: "院级"
-  type: "集体"
-  title: "网络空间安全学院“学思践悟习思想、勤学善思向未来”主题教育活动 一等奖"
-  team: "25 级专本网络工程 3 班"
-  issuer: "广州软件学院网络空间安全学院"
-  img: "/img/honors/college-theme-first.jpg"
-
-- date: "2026.05"
-  level: "院级"
-  type: "个人"
-  title: "网络空间安全学院主题教育活动 先进个人"
-  issuer: "广州软件学院网络空间安全学院"
-  img: "/img/honors/theme-advanced-individual.jpg"
-
-- date: "2026.04.29"
-  level: "院级"
-  type: "集体"
-  title: "软件与人工智能学院第五期大学生科研训练计划（3S）结项 二等奖"
-  project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
-  team: "菁草灵穴·智颐阁团队"
-  issuer: "中共广州软件学院软件与人工智能学院委员会"
-  img: "/img/honors/3s-second.jpg"
-
-- date: "2026.04.28"
-  level: "省级"
-  type: "集体"
-  title: "广东省大学生科技创新培育专项资金（“攀登计划”）重点项目立项"
-  project: "智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地"
-  team: "智护银龄团队"
-  issuer: "广东省（省级科创立项）"
-  note: "立项类成果 · 项目编号 pdjh2026ak278"
-  img: "/img/honors/climb-key-approval.jpg"
-
-- date: "2026"
-  level: "校级"
-  type: "集体"
-  title: "中国国际大学生创新大赛（2026）广州软件学院校赛高教主赛道选拔 优秀奖"
-  project: "菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台"
-  team: "菁草灵穴·智颐阁团队"
-  issuer: "广州软件学院"
-  img: "/img/honors/ciic-school-jingcao.jpg"
-
-- date: "2026"
-  level: "校级"
-  type: "集体"
-  title: "中国国际大学生创新大赛（2026）广州软件学院校赛高教主赛道选拔 优秀奖"
-  project: "颐康智衣——适老化智能养老监护服装引领者"
-  team: "颐康智衣团队"
-  issuer: "广州软件学院"
-  img: "/img/honors/ciic-school-yikang.jpg"
-
-- date: "2026"
-  level: "校级"
-  type: "集体"
-  title: "2026 年校级大学生创新创业训练计划项目 立项"
-  project: "随行守护——多模态感知的乡村老人出行伴侣"
-  team: "项目团队（成员含潘华珍）"
-  issuer: "广州软件学院"
-  note: "立项类成果 · 项目编号 DCXM2026101"
-  img: "/img/honors/dcxm-approval.jpg"
-
-- date: "2026.01.25"
-  level: "校级"
-  type: "集体"
-  title: "广州软件学院校赛 ACM 冬季赛 银奖"
-  team: "flag 团队"
-  issuer: "广州软件学院 ACM 算法编程协会"
-  img: "/img/honors/acm-winter-silver.jpg"
-
-- date: "2025.12.12"
-  level: "院级"
-  type: "个人"
-  title: "网络空间安全学院心灵牧场 2025-2026 学年第一学期工作表现突出，荣获 优秀干事"
-  issuer: "网络空间安全学院心灵牧场"
-  img: "/img/honors/xinling-muchang-excellent.jpg"
-
-- date: "2025.12.02"
-  level: "院级"
-  type: "集体"
-  title: "网络空间安全学院第十八届“网络之锋”新生辩论赛 季军"
-  team: "25 级网络工程 3 班"
-  issuer: "广州软件学院网络空间安全学院"
-  img: "/img/honors/debate-third.jpg"
-
-- date: "2025.12"
-  level: "市级/区级"
-  type: "集体"
-  title: "2025“AI 杭州 码动未来”AI 模型智能体创新大赛 入围 TOP100"
-  project: "菁草灵穴·智颐阁"
-  team: "菁草灵穴·智颐阁团队"
-  issuer: "杭州市余杭区委人才工作领导小组办公室"
-  img: "/img/honors/ai-hangzhou-top100.jpg"
-
-- date: "2025.11.25"
-  level: "院级"
-  type: "个人"
-  title: "团员教育评议 优秀"
-  issuer: "共青团广州软件学院网络空间安全学院委员会"
-  img: "/img/honors/league-member-excellent.jpg"
-
-- date: "2025.11"
-  level: "院级"
-  type: "集体"
-  title: "电子信息与控制工程学院第十五届“挑战杯”广东大学生创业计划竞赛 一等奖"
-  project: "智护银龄——适老化智能服装先锋"
-  team: "智护银龄——适老化智能服装先锋团队"
-  issuer: "广州软件学院电子信息与控制工程学院"
-  img: "/img/honors/college-cup-first.jpg"
-
-- date: "2025.11"
-  level: "院级"
-  type: "集体"
-  title: "电子信息与控制工程学院第十九届“挑战杯”广东大学生课外学术科技作品竞赛院赛 三等奖"
-  project: "颐康智防"
-  team: "颐康智防团队"
-  issuer: "广州软件学院电子信息与控制工程学院"
-  img: "/img/honors/yikang-zhifang-third.jpg"
-
-- date: "2025.11"
-  level: "院级"
-  type: "集体"
-  title: "软件与人工智能学院第十五届“挑战杯”广东大学生创业计划竞赛院内选拔赛决赛 优秀奖"
-  project: "菁草灵穴·智颐阁"
-  team: "菁草灵穴·智颐阁团队"
-  issuer: "广州软件学院软件与人工智能学院"
-  img: "/img/honors/college-selection-excellent.jpg"
+- date: '2026.11'
+  level: 省级
+  type: 个人
+  title: 第九届传智杯程序设计挑战赛 B 组省赛三等奖
+  issuer: 传智杯大赛组委会
+  img: /img/honors/chuanzhi-cup.jpg
+  title_en: 9th Chuanzhi Cup Programming Challenge (Group B), Guangdong Provincial Contest — Third Prize
+  issuer_en: Chuanzhi Cup Organizing Committee
+- date: '2026.10'
+  level: 院级
+  type: 个人
+  title: 网络空间安全学院 优秀学生干部
+  issuer: 广州软件学院网络空间安全学院
+  img: /img/honors/college-officer-excellent.jpg
+  title_en: School of Cyberspace Security — Outstanding Student Cadre
+  issuer_en: School of Cyberspace Security, Guangzhou Software Institute
+- date: '2026.10'
+  level: 院级
+  type: 个人
+  title: 网络空间安全学院 2025-2026 学年第二学期学风建设 班级学习标兵
+  issuer: 广州软件学院网络空间安全学院
+  img: /img/honors/class-study-model.jpg
+  title_en: 2025-2026 Second Semester Academic Atmosphere Building — Class Study Model
+  issuer_en: School of Cyberspace Security, Guangzhou Software Institute
+- date: '2026.08'
+  level: 省级
+  type: 集体
+  title: 第十五届“挑战杯”广东大学生创业计划竞赛 铜奖
+  project: 智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地
+  team: 智护银龄团队（广州软件学院）
+  issuer: 共青团广东省委员会、广东省教育厅、广东省科学技术厅等
+  img: /img/honors/prov-cup-bronze.jpg
+  title_en: 15th “Challenge Cup” Guangdong College Students Entrepreneurship Plan Competition — Bronze Award
+  project_en: Zhihu Yuling — Dynamic-Posture-Recognition Smart Protective Clothing for the Rural Elderly
+  team_en: Zhihu Yuling Team (Guangzhou Software Institute)
+  issuer_en: Communist Youth League Guangdong Committee, Guangdong Department of Education, Guangdong Department of Science and Technology, et al.
+- date: 2026.07.06
+  level: 校级
+  type: 集体
+  title: 广州软件学院“学思践悟习思想、勤学善思向未来”主题教育活动班级 三等奖
+  team: 25 级专本网络工程 3 班
+  issuer: 中共广州软件学院委员会
+  img: /img/honors/class-theme-third.jpg
+  title_en: Guangzhou Software Institute Themed Education Activity (Class) — Third Prize
+  team_en: Class 3, 2025 Network Engineering (Top-up)
+  issuer_en: CPC Committee of Guangzhou Software Institute
+- date: 2026.07.06
+  level: 校级
+  type: 个人
+  title: 广州软件学院“学思践悟习思想、勤学善思向未来”主题教育活动 学习标兵
+  issuer: 中共广州软件学院委员会
+  img: /img/honors/study-model.jpg
+  title_en: Guangzhou Software Institute Themed Education Activity — Study Model
+  issuer_en: CPC Committee of Guangzhou Software Institute
+- date: 2026.07.05
+  level: 院级
+  type: 个人
+  title: 软件与人工智能学院 & 网络空间安全学院青年马克思主义者培养工程培训班结业评定 优秀
+  issuer: 共青团广州软件学院网络空间安全学院委员会
+  img: /img/honors/qingma-excellent.jpg
+  title_en: Young Marxist Training Program (School of Software & AI + School of Cyberspace Security) — Excellent Graduate
+  issuer_en: Youth League Committee, School of Cyberspace Security, Guangzhou Software Institute
+- date: '2026.06'
+  level: 校级
+  type: 集体
+  title: 第十八届“挑战杯”广东大学生课外学术科技作品竞赛之 2026 年软件设计大赛（成品组）一等奖
+  project: 菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台
+  team: 菁草灵穴·智颐阁团队
+  issuer: 广州软件学院（科技学术节）
+  img: /img/honors/software-design-first.jpg
+  title_en: 18th “Challenge Cup” — 2026 Software Design Contest (Product Track) — First Prize
+  project_en: Jingcao Lingxue · Zhiyige — TCM AI Smart Healthcare Platform
+  team_en: Jingcao Lingxue · Zhiyige Team
+  issuer_en: Guangzhou Software Institute (Science & Technology Festival)
+- date: '2026.06'
+  level: 院级
+  type: 集体
+  title: 2025-2026 学年省级科创立项、学科竞赛成果优异，被评为 芯光卓越奖
+  project: 智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地
+  team: 智护银龄团队
+  issuer: 广州软件学院电子信息与控制工程学院
+  img: /img/honors/xinguang-zhihuyinling.jpg
+  title_en: '2025-2026 Academic Year — Outstanding Provincial Research Projects & Competition Achievements: Xinguang Excellence Award'
+  project_en: Zhihu Yuling — Dynamic-Posture-Recognition Smart Protective Clothing for the Rural Elderly
+  team_en: Zhihu Yuling Team
+  issuer_en: School of Electronic Information & Control Engineering, Guangzhou Software Institute
+- date: '2026.06'
+  level: 院级
+  type: 集体
+  title: 2025-2026 学年省级科创立项、学科竞赛成果优异，被评为 芯光优秀奖
+  project: 灵境智控——基于 OpenHarmony 和星闪通信的智能家居系统
+  team: 灵境智控团队
+  issuer: 广州软件学院电子信息与控制工程学院
+  img: /img/honors/xinguang-lingjing.jpg
+  title_en: '2025-2026 Academic Year — Outstanding Provincial Research Projects & Competition Achievements: Xinguang Merit Award'
+  project_en: Lingjing Zhikong — Smart Home System based on OpenHarmony and SparkLink
+  team_en: Lingjing Zhikong Team
+  issuer_en: School of Electronic Information & Control Engineering, Guangzhou Software Institute
+- date: 2026.05.20
+  level: 校级
+  type: 集体
+  title: 广州软件学院“微光润心 健康同行”心理健康知识科普短视频评比 二等奖
+  project: 两分钟原则，告别拖延
+  team: 《两分钟原则，告别拖延》团队
+  issuer: 广州软件学院
+  img: /img/honors/shortvideo-second.jpg
+  title_en: Mental Health Science Short Video Contest — Second Prize
+  project_en: Two-Minute Rule, Saying Goodbye to Procrastination
+  team_en: “Two-Minute Rule, Saying Goodbye to Procrastination” Team
+  issuer_en: Guangzhou Software Institute
+- date: 2026.05.08
+  level: 省级
+  type: 个人
+  title: 第十七届蓝桥杯全国大学生软件和信息技术大赛软件赛 Web 应用开发大学组广东赛区 二等奖
+  issuer: 蓝桥杯大赛组织委员会
+  img: /img/honors/lanqiao-second.jpg
+  title_en: 17th Lanqiao Cup National Software & IT Competition — Web Application Development (University Group), Guangdong Division — Second Prize
+  issuer_en: Lanqiao Cup Organizing Committee
+- date: '2026.05'
+  level: 省级
+  type: 集体
+  title: 2026 年（第二十一届）海峡两岸暨港澳地区大学生计算机创新作品赛广东省赛 优秀奖
+  project: 菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台
+  team: 菁草灵穴·智颐阁团队
+  issuer: 广东省计算机学会、海峡两岸暨港澳地区大学生计算机创新作品赛组织委员会
+  img: /img/honors/strait-cup-excellent.jpg
+  title_en: 2026 (21st) Cross-Strait, Hong Kong & Macao College Students Computer Innovation Works Competition, Guangdong — Merit Award
+  project_en: Jingcao Lingxue · Zhiyige — TCM AI Smart Healthcare Platform
+  team_en: Jingcao Lingxue · Zhiyige Team
+  issuer_en: Guangdong Computer Federation; Organizing Committee of the Cross-Strait, HK & Macao Computer Innovation Works Competition
+- date: '2026.05'
+  level: 院级
+  type: 集体
+  title: 网络空间安全学院“学思践悟习思想、勤学善思向未来”主题教育活动 一等奖
+  team: 25 级专本网络工程 3 班
+  issuer: 广州软件学院网络空间安全学院
+  img: /img/honors/college-theme-first.jpg
+  title_en: School of Cyberspace Security Themed Education Activity — First Prize
+  team_en: Class 3, 2025 Network Engineering (Top-up)
+  issuer_en: School of Cyberspace Security, Guangzhou Software Institute
+- date: '2026.05'
+  level: 院级
+  type: 个人
+  title: 网络空间安全学院主题教育活动 先进个人
+  issuer: 广州软件学院网络空间安全学院
+  img: /img/honors/theme-advanced-individual.jpg
+  title_en: School of Cyberspace Security Themed Education Activity — Advanced Individual
+  issuer_en: School of Cyberspace Security, Guangzhou Software Institute
+- date: 2026.04.29
+  level: 院级
+  type: 集体
+  title: 软件与人工智能学院第五期大学生科研训练计划（3S）结项 二等奖
+  project: 菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台
+  team: 菁草灵穴·智颐阁团队
+  issuer: 中共广州软件学院软件与人工智能学院委员会
+  img: /img/honors/3s-second.jpg
+  title_en: School of Software & AI — 5th Student Research Training Program (3S) Completion — Second Prize
+  project_en: Jingcao Lingxue · Zhiyige — TCM AI Smart Healthcare Platform
+  team_en: Jingcao Lingxue · Zhiyige Team
+  issuer_en: CPC Committee, School of Software & Artificial Intelligence, Guangzhou Software Institute
+- date: 2026.04.28
+  level: 省级
+  type: 集体
+  title: 广东省大学生科技创新培育专项资金（“攀登计划”）重点项目立项
+  project: 智护银龄——基于动态姿态识别的乡村老年智能防护衣研发与落地
+  team: 智护银龄团队
+  issuer: 广东省（省级科创立项）
+  note: 立项类成果 · 项目编号 pdjh2026ak278
+  img: /img/honors/climb-key-approval.jpg
+  title_en: Guangdong College Students Sci-Tech Innovation Cultivation Fund (“Climb Plan”) — Key Project
+  project_en: Zhihu Yuling — Dynamic-Posture-Recognition Smart Protective Clothing for the Rural Elderly
+  team_en: Zhihu Yuling Team
+  issuer_en: Guangdong Province (provincial-level research grant)
+  note_en: Project grant · No. pdjh2026ak278
+- date: '2026'
+  level: 校级
+  type: 集体
+  title: 中国国际大学生创新大赛（2026）广州软件学院校赛高教主赛道选拔 优秀奖
+  project: 菁草灵穴·智颐阁——中医药 AI 智能大健康医疗服务平台
+  team: 菁草灵穴·智颐阁团队
+  issuer: 广州软件学院
+  img: /img/honors/ciic-school-jingcao.jpg
+  title_en: China International College Students Innovation Competition (2026), University Selection (Main Track) — Merit Award
+  project_en: Jingcao Lingxue · Zhiyige — TCM AI Smart Healthcare Platform
+  team_en: Jingcao Lingxue · Zhiyige Team
+  issuer_en: Guangzhou Software Institute
+- date: '2026'
+  level: 校级
+  type: 集体
+  title: 中国国际大学生创新大赛（2026）广州软件学院校赛高教主赛道选拔 优秀奖
+  project: 颐康智衣——适老化智能养老监护服装引领者
+  team: 颐康智衣团队
+  issuer: 广州软件学院
+  img: /img/honors/ciic-school-yikang.jpg
+  title_en: China International College Students Innovation Competition (2026), University Selection (Main Track) — Merit Award
+  project_en: Yikang Zhiyi — Smart Elderly-Care Monitoring Clothing
+  team_en: Yikang Zhiyi Team
+  issuer_en: Guangzhou Software Institute
+- date: '2026'
+  level: 校级
+  type: 集体
+  title: 2026 年校级大学生创新创业训练计划项目 立项
+  project: 随行守护——多模态感知的乡村老人出行伴侣
+  team: 项目团队（成员含潘华珍）
+  issuer: 广州软件学院
+  note: 立项类成果 · 项目编号 DCXM2026101
+  img: /img/honors/dcxm-approval.jpg
+  title_en: 2026 University-Level Innovation & Entrepreneurship Training Program — Project Approval
+  project_en: Suixing Shuhu — Multimodal Travel Companion for the Rural Elderly
+  team_en: 'Project team (member: Huaizhen Pan)'
+  issuer_en: Guangzhou Software Institute
+  note_en: Project grant · No. DCXM2026101
+- date: 2026.01.25
+  level: 校级
+  type: 集体
+  title: 广州软件学院校赛 ACM 冬季赛 银奖
+  team: flag 团队
+  issuer: 广州软件学院 ACM 算法编程协会
+  img: /img/honors/acm-winter-silver.jpg
+  title_en: Guangzhou Software Institute ACM Winter Contest — Silver Award
+  team_en: Team flag
+  issuer_en: ACM Algorithm Programming Association, Guangzhou Software Institute
+- date: 2025.12.12
+  level: 院级
+  type: 个人
+  title: 网络空间安全学院心灵牧场 2025-2026 学年第一学期工作表现突出，荣获 优秀干事
+  issuer: 网络空间安全学院心灵牧场
+  img: /img/honors/xinling-muchang-excellent.jpg
+  title_en: School of Cyberspace Security “Xinling Ranch” — Outstanding Officer (First Semester, 2025-2026)
+  issuer_en: Xinling Ranch, School of Cyberspace Security
+- date: 2025.12.02
+  level: 院级
+  type: 集体
+  title: 网络空间安全学院第十八届“网络之锋”新生辩论赛 季军
+  team: 25 级网络工程 3 班
+  issuer: 广州软件学院网络空间安全学院
+  img: /img/honors/debate-third.jpg
+  title_en: School of Cyberspace Security 18th “Edge of Network” Freshman Debate Competition — Third Place
+  team_en: Class 3, 2025 Network Engineering
+  issuer_en: School of Cyberspace Security, Guangzhou Software Institute
+- date: '2025.12'
+  level: 市级/区级
+  type: 集体
+  title: 2025“AI 杭州 码动未来”AI 模型智能体创新大赛 入围 TOP100
+  project: 菁草灵穴·智颐阁
+  team: 菁草灵穴·智颐阁团队
+  issuer: 杭州市余杭区委人才工作领导小组办公室
+  img: /img/honors/ai-hangzhou-top100.jpg
+  title_en: 2025 “AI Hangzhou · Code the Future” AI Agent Innovation Competition — Top 100
+  project_en: Jingcao Lingxue · Zhiyige
+  team_en: Jingcao Lingxue · Zhiyige Team
+  issuer_en: Talent Work Leading Group Office, Yuhang District, Hangzhou
+- date: 2025.11.25
+  level: 院级
+  type: 个人
+  title: 团员教育评议 优秀
+  issuer: 共青团广州软件学院网络空间安全学院委员会
+  img: /img/honors/league-member-excellent.jpg
+  title_en: League Member Education Evaluation — Excellent
+  issuer_en: Youth League Committee, School of Cyberspace Security, Guangzhou Software Institute
+- date: '2025.11'
+  level: 院级
+  type: 集体
+  title: 电子信息与控制工程学院第十五届“挑战杯”广东大学生创业计划竞赛 一等奖
+  project: 智护银龄——适老化智能服装先锋
+  team: 智护银龄——适老化智能服装先锋团队
+  issuer: 广州软件学院电子信息与控制工程学院
+  img: /img/honors/college-cup-first.jpg
+  title_en: School of Electronic Information & Control Engineering — 15th “Challenge Cup” Entrepreneurship Plan Competition — First Prize
+  project_en: Zhihu Yuling — Smart Clothing Pioneer for the Elderly
+  team_en: Zhihu Yuling — Smart Clothing Pioneer Team
+  issuer_en: School of Electronic Information & Control Engineering, Guangzhou Software Institute
+- date: '2025.11'
+  level: 院级
+  type: 集体
+  title: 电子信息与控制工程学院第十九届“挑战杯”广东大学生课外学术科技作品竞赛院赛 三等奖
+  project: 颐康智防
+  team: 颐康智防团队
+  issuer: 广州软件学院电子信息与控制工程学院
+  img: /img/honors/yikang-zhifang-third.jpg
+  title_en: School of Electronic Information & Control Engineering — 19th “Challenge Cup” Extracurricular Academic Sci-Tech Works Competition — Third Prize
+  project_en: Yikang Zhifang
+  team_en: Yikang Zhifang Team
+  issuer_en: School of Electronic Information & Control Engineering, Guangzhou Software Institute
+- date: '2025.11'
+  level: 院级
+  type: 集体
+  title: 软件与人工智能学院第十五届“挑战杯”广东大学生创业计划竞赛院内选拔赛决赛 优秀奖
+  project: 菁草灵穴·智颐阁
+  team: 菁草灵穴·智颐阁团队
+  issuer: 广州软件学院软件与人工智能学院
+  img: /img/honors/college-selection-excellent.jpg
+  title_en: School of Software & AI — 15th “Challenge Cup” Entrepreneurship Plan Competition, Internal Selection Final — Merit Award
+  project_en: Jingcao Lingxue · Zhiyige
+  team_en: Jingcao Lingxue · Zhiyige Team
+  issuer_en: School of Software & Artificial Intelligence, Guangzhou Software Institute

@@ -14,14 +14,17 @@
     {{ range sort .Pages "Weight" }}
     <a class="cell" href="{{ .RelPermalink }}">
       <div class="num">{{ printf "%02d" .Weight }}</div>
-      <h3>{{ .Title }}</h3>
-      <p>{{ .RawSummary }}</p>
+      <h3><span class="l-zh">{{ .Title }}</span><span class="l-en">{{ or .Params.title_en .Title }}</span></h3>
+      <p><span class="l-zh">{{ .RawSummary }}</span><span class="l-en">{{ or .Params.summary_en .RawSummary }}</span></p>
       {{ with .Params.tags }}
-      <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      <div class="tags l-zh">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+      {{ with (or .Params.tags_en .Params.tags) }}
+      <div class="tags l-en">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
       {{ end }}
       <div class="meta">
-        <span>{{ .Params.role }}</span>
-        <span>{{ .Params.period }}</span>
+        <span><span class="l-zh">{{ .Params.role }}</span><span class="l-en">{{ or .Params.role_en .Params.role }}</span></span>
+        <span><span class="l-zh">{{ .Params.period }}</span><span class="l-en">{{ or .Params.period_en .Params.period }}</span></span>
         <span class="go" data-i18n="projects.more">查看详情 →</span>
       </div>
     </a>
@@ -43,8 +46,8 @@
     <a class="post-row" href="{{ .RelPermalink }}">
       <div class="date">{{ .Date.Format "2006.01.02" }}</div>
       <div>
-        <h3>{{ .Title }} <span>→</span></h3>
-        {{ with .Description }}<div class="desc">{{ . }}</div>{{ end }}
+        <h3><span class="l-zh">{{ .Title }}</span><span class="l-en">{{ or .Params.title_en .Title }}</span> <span>→</span></h3>
+        {{ with .Description }}<div class="desc"><span class="l-zh">{{ . }}</span><span class="l-en">{{ or $.Params.description_en . }}</span></div>{{ end }}
       </div>
     </a>
     {{ else }}

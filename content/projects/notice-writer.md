@@ -3,11 +3,16 @@ title: "写通知助手 · 校园通知 AI Skill"
 date: 2026-12-18T22:30:00+08:00
 summary: "给班长减负的自定义 Skill：输入活动信息，自动按固定结构写出班级 / 学院通知。缺信息会先反问、不编造，支持图标标签格式与正式段落格式，可直接下载安装到 WorkBuddy。"
 tags: ["AI Skill", "Prompt 工程", "WorkBuddy", "效率工具", "校园"]
+tags_en: ["AI Skill", "Prompt engineering", "WorkBuddy", "Productivity", "Campus"]
 role: "独立完成 · Skill 设计 / 规则编写 / 模板与文档"
 period: "2026.12"
 featured: true
 weight: 2
 draft: false
+title_en: "Notice Writer — Campus Notice AI Skill"
+summary_en: "A custom Skill that turns activity info into structured class or college notices. Asks when info is missing, never invents details. Downloadable and installable."
+role_en: "Solo · Skill design / rules / templates & docs"
+period_en: "2026.12"
 ---
 
 ## 项目背景

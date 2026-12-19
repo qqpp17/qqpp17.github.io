@@ -3,11 +3,16 @@ title: "中草药识别 · MindSpore 迁移学习与可视化推理平台"
 date: 2026-12-18T20:00:00+08:00
 summary: "基于 MindSpore + ResNet50 迁移学习的 20 类中草药图像识别系统：手写训练循环、Top-3 概率可视化与 Gradio 三页签交互界面，支持在线推理与一键训练。"
 tags: ["MindSpore", "ResNet50", "迁移学习", "Gradio", "Python", "深度学习"]
+tags_en: ["MindSpore", "ResNet50", "Transfer learning", "Gradio", "Computer vision"]
 role: "独立完成 · 模型训练与可视化平台"
 period: "2026.11 — 2026.12"
 featured: true
 weight: 2
 draft: false
+title_en: "Chinese Herb Recognition — MindSpore Transfer Learning & Visual Inference Platform"
+summary_en: "20-class herb image recognition with MindSpore + ResNet50 transfer learning: hand-written training loop, Top-3 visualisation and a Gradio three-tab interface."
+role_en: "Solo · Model training & visual platform"
+period_en: "2026.11 — 2026.12"
 ---
 
 ## 项目背景

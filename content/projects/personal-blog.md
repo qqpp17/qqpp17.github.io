@@ -3,6 +3,7 @@ title: "个人博客与作品集站点"
 date: 2026-12-18T12:00:00+08:00
 summary: "基于 Hugo + GitHub Pages 搭建的个人主页，原生 Canvas 实现点阵旋转地球首屏，零前端框架与构建链。"
 tags: ["Hugo", "GitHub Pages", "Canvas", "原生 JS"]
+tags_en: ["Hugo", "GitHub Pages", "Canvas", "Vanilla JS"]
 role: "独立开发"
 period: "2026.08 — 至今"
 link: "https://qqpp17.github.io"
@@ -10,6 +11,10 @@ repo: "https://github.com/qqpp17"
 featured: true
 weight: 1
 draft: false
+title_en: "Personal Blog & Portfolio Site"
+summary_en: "A personal site built with Hugo + GitHub Pages, with a hand-rolled Canvas dot-matrix globe on the hero — zero frontend framework, zero build chain."
+role_en: "Solo developer"
+period_en: "2026.08 — present"
 ---
 
 ## 项目背景

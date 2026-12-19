@@ -1,22 +1,33 @@
 ﻿{{ define "main" }}
 
+{{ $enBody := "" }}
+{{ with .File }}
+  {{ $cands := slice (printf "i18n_en/%s/%s.md" .Section .ContentBaseName) (printf "i18n_en/%s/index.md" .Section) (printf "i18n_en/%s.md" .ContentBaseName) }}
+  {{ range $cands }}{{ if and (not $enBody) (fileExists .) }}{{ $enBody = readFile . }}{{ end }}{{ end }}
+{{ end }}
+
 {{ if eq .Section "projects" }}
 
 <div class="detail-wrap">
   <header class="project-hero">
     <a class="back" href="{{ "/projects/" | relURL }}" data-i18n="detail.back">← 返回项目列表</a>
-    <h1>{{ .Title }}</h1>
-    {{ with .RawSummary }}<p class="summary">{{ . }}</p>{{ end }}
+    <h1><span class="l-zh">{{ .Title }}</span><span class="l-en">{{ or .Params.title_en .Title }}</span></h1>
+    {{ with .RawSummary }}<p class="summary"><span class="l-zh">{{ . }}</span><span class="l-en">{{ or $.Params.summary_en . }}</span></p>{{ end }}
     <div class="meta-grid">
-      {{ with .Params.role }}<div><div class="k" data-i18n="detail.role">角色</div><div class="v">{{ . }}</div></div>{{ end }}
-      {{ with .Params.period }}<div><div class="k" data-i18n="detail.period">周期</div><div class="v">{{ . }}</div></div>{{ end }}
-      {{ with .Params.tags }}<div><div class="k" data-i18n="detail.stack">技术栈</div><div class="v">{{ delimit . " · " }}</div></div>{{ end }}
+      {{ with .Params.role }}<div><div class="k" data-i18n="detail.role">角色</div><div class="v"><span class="l-zh">{{ . }}</span><span class="l-en">{{ or $.Params.role_en . }}</span></div></div>{{ end }}
+      {{ with .Params.period }}<div><div class="k" data-i18n="detail.period">周期</div><div class="v"><span class="l-zh">{{ . }}</span><span class="l-en">{{ or $.Params.period_en . }}</span></div></div>{{ end }}
+      {{ with .Params.tags }}<div><div class="k" data-i18n="detail.stack">技术栈</div><div class="v"><span class="l-zh">{{ delimit . " · " }}</span><span class="l-en">{{ delimit (or $.Params.tags_en .) " · " }}</span></div></div>{{ end }}
       {{ with .Params.link }}<div><div class="k" data-i18n="detail.link">线上地址</div><div class="v"><a href="{{ . }}" target="_blank" rel="noopener" style="color:var(--accent)">{{ . }} ↗</a></div></div>{{ end }}
       {{ with .Params.repo }}<div><div class="k" data-i18n="detail.repo">代码仓库</div><div class="v"><a href="{{ . }}" target="_blank" rel="noopener" style="color:var(--accent)">{{ . }} ↗</a></div></div>{{ end }}
     </div>
   </header>
   <article class="detail-body prose">
+    {{ if $enBody }}
+    <div class="l-zh">{{ .Content }}</div>
+    <div class="l-en">{{ $enBody | markdownify }}</div>
+    {{ else }}
     {{ .Content }}
+    {{ end }}
   </article>
 </div>
 
@@ -25,7 +36,7 @@
 <div class="page-wrap">
   <header class="page-head">
     <div class="eyebrow">{{ if eq .Section "posts" }}Writing{{ else }}Page{{ end }}</div>
-    <h1>{{ .Title }}</h1>
+    <h1><span class="l-zh">{{ .Title }}</span><span class="l-en">{{ or .Params.title_en .Title }}</span></h1>
     <div class="meta">
       {{ if eq .Section "posts" }}<span>{{ .Date.Format "2006.01.02" }}</span>{{ end }}
       {{ with .Params.tags }}<span>{{ delimit . " / " }}</span>{{ end }}
@@ -33,7 +44,12 @@
     </div>
   </header>
   <article class="prose">
+    {{ if $enBody }}
+    <div class="l-zh">{{ .Content }}</div>
+    <div class="l-en">{{ $enBody | markdownify }}</div>
+    {{ else }}
     {{ .Content }}
+    {{ end }}
   </article>
 </div>
 

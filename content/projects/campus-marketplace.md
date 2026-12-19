@@ -3,12 +3,17 @@ title: "校园二手交易平台"
 date: 2025-06-20T12:00:00+08:00
 summary: "课程设计项目：面向校内学生的二手物品发布与交易平台，支持商品检索、分类筛选与即时沟通。"
 tags: ["Vue", "Flask", "MySQL", "课程设计"]
+tags_en: ["Vue", "Flask", "MySQL", "Course project"]
 role: "全栈开发（3 人小组）"
 period: "2025.03 — 2025.06"
 repo: "https://github.com/qqpp17"
 featured: true
 weight: 2
 draft: false
+title_en: "Campus Second-Hand Marketplace"
+summary_en: "Course project: a second-hand marketplace for students with search, category filters and in-site messaging."
+role_en: "Full-stack developer (team of 3)"
+period_en: "2025.03 — 2025.06"
 ---
 
 ## 项目背景

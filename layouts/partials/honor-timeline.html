@@ -2,24 +2,40 @@
 <ol class="honor-timeline">
   {{ range $items }}
   {{ $title := .title }}
+  {{ $titleEn := or .title_en .title }}
+  {{ $note := .note }}
+  {{ $noteEn := or .note_en .note }}
+  {{ $proj := .project }}
+  {{ $projEn := or .project_en .project }}
+  {{ $team := .team }}
+  {{ $teamEn := or .team_en .team }}
+  {{ $issuer := .issuer }}
+  {{ $issuerEn := or .issuer_en .issuer }}
   <li class="honor-item" data-level="{{ .level }}">
     <div class="honor-date">{{ .date }}</div>
     <div class="honor-body">
       <div class="honor-meta">
         <span class="lvl">{{ .level }}</span>
         {{ with .type }}<span class="type">{{ . }}</span>{{ end }}
-        {{ with .note }}<span class="note">{{ . }}</span>{{ end }}
+        {{ with $note }}<span class="note l-zh">{{ . }}</span>{{ end }}
+        {{ with $noteEn }}<span class="note l-en">{{ . }}</span>{{ end }}
       </div>
-      <h3>{{ .title }}</h3>
-      {{ with .project }}<div class="honor-project">《{{ . }}》</div>{{ end }}
+      <h3>
+        <span class="l-zh">{{ $title }}</span><span class="l-en">{{ $titleEn }}</span>
+      </h3>
+      {{ with $proj }}<div class="honor-project l-zh">《{{ . }}》</div>{{ end }}
+      {{ with $projEn }}<div class="honor-project l-en">“{{ . }}”</div>{{ end }}
       <div class="honor-issuer">
-        {{ with .team }}<span><span data-i18n="honors.team">获奖单位：</span>{{ . }}</span>{{ end }}
-        {{ with .issuer }}<span><span data-i18n="honors.issuer">颁奖单位：</span>{{ . }}</span>{{ end }}
+        {{ with $team }}<span class="l-zh">获奖单位：{{ . }}</span>{{ end }}
+        {{ with $teamEn }}<span class="l-en">Team: {{ . }}</span>{{ end }}
+        {{ with $issuer }}<span class="l-zh">颁奖单位：{{ . }}</span>{{ end }}
+        {{ with $issuerEn }}<span class="l-en">Issuer: {{ . }}</span>{{ end }}
       </div>
       {{ with .img }}
       <div class="honor-thumb">
-        <img src="{{ . | relURL }}" alt="{{ $title }} 证书" loading="lazy" data-lightbox="{{ $title }}">
-        <span class="hint" data-i18n="honors.view">点击查看证书 ↗</span>
+        <img src="{{ . | relURL }}" alt="{{ $titleEn }} certificate" loading="lazy" data-lightbox="{{ $titleEn }}">
+        <span class="hint l-zh">点击查看证书 ↗</span>
+        <span class="hint l-en">Click to view certificate ↗</span>
       </div>
       {{ end }}
     </div>

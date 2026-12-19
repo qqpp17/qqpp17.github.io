@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,7 +49,7 @@
     <div class="footer-inner">
       <div>
         <a class="logo" href="{{ "/" | relURL }}">PAN<span>.</span>HZ</a>
-        <p class="blurb">{{ site.Params.description }}</p>
+        <p class="blurb"><span class="l-zh">{{ site.Params.description }}</span><span class="l-en">{{ site.Params.description_en | default site.Params.description }}</span></p>
       </div>
       <div class="footer-links">
         <a href="{{ "/projects/" | relURL }}" data-i18n="footer.projects">项目</a>
@@ -63,7 +63,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {{ now.Year }} {{ site.Params.author }} · {{ site.Params.motto }}</span>
+      <span><span class="l-zh">© {{ now.Year }} {{ site.Params.author }} · {{ site.Params.motto }}</span><span class="l-en">© {{ now.Year }} {{ site.Params.author_en | default site.Params.author }} · {{ site.Params.motto_en | default site.Params.motto }}</span></span>
       <span>Built with Hugo · Hosted on GitHub Pages</span>
     </div>
   </footer>

@@ -1,5 +1,7 @@
 ---
 title: "欢迎来到我的博客"
+title_en: "Welcome to my blog"
+description_en: "Huaizhen Pan's personal site: study notes, technical sharing and project practice."
 date: 2026-08-12T14:00:00+08:00
 draft: false
 description: "这是潘华珍的个人站点：记录学习笔记、技术分享与项目实践。"

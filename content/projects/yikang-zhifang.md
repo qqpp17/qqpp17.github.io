@@ -3,12 +3,17 @@ title: "颐康智防 · 老年人安全防护智能体"
 date: 2025-11-20T12:00:00+08:00
 summary: "面向老年人群安全防护场景的智能项目，与「颐康」系列同源，参与作品设计与实现，获第十九届“挑战杯”课外学术科技作品竞赛院赛三等奖。"
 tags: ["智能硬件", "姿态识别", "老年人关怀", "挑战杯"]
+tags_en: ["Smart hardware", "Posture recognition", "Elderly care", "Challenge Cup"]
 role: "团队成员 · 方案设计与实现"
 period: "2025.09 — 2025.11"
 repo: ""
 featured: true
 weight: 2
 draft: false
+title_en: "Yikang Zhifang — Safety Agent for the Elderly"
+summary_en: "An elder-safety project in the Yikang family; contributed to solution design and implementation. Third Prize, 19th Challenge Cup college round."
+role_en: "Team member · Solution design & implementation"
+period_en: "2025.09 — 2025.11"
 ---
 
 ## 项目背景

@@ -2,39 +2,70 @@
 # 按开始时间倒序排列，修改后保存即可自动生效
 - period: "2026.07 — 2026.08"
   kind: "实习"
+  kind_en: "Internship"
   title: "全栈开发实习生"
+  title_en: "Full-Stack Development Intern"
   org: "广东泰迪科技有限公司"
+  org_en: "Guangdong Taidi Technology Co., Ltd."
   summary: "参与 AI 识别类产品的全栈开发，打通前端交互、后端服务与 AI 推理链路。"
+  summary_en: "Full-stack development for AI recognition products, connecting frontend interaction, backend services and AI inference pipelines."
   points:
     - "基于 FastAPI 开发后端接口与业务逻辑，支撑前端拍照上传及 AI 识别工作流"
     - "使用 Redis 缓存高频数据，优化接口响应链路"
     - "参与 AI 提示词设计、记忆模块与角色定位优化，提升多轮对话稳定性"
     - "参与前后端联调与线上问题排查，稳定迭代更新项目代码版本"
+  points_en:
+    - "Built backend APIs and business logic with FastAPI, supporting photo-upload and AI recognition workflows"
+    - "Used Redis to cache hot data and optimize API response paths"
+    - "Contributed to prompt design, memory modules and persona tuning to stabilize multi-turn conversations"
+    - "Worked on frontend-backend integration and production troubleshooting; kept releases iterating steadily"
   tags: ["FastAPI", "Redis", "Prompt 设计", "多轮对话"]
+  tags_en: ["FastAPI", "Redis", "Prompt design", "Multi-turn dialogue"]
 
 - period: "2025.09 — 2027.06"
   kind: "教育"
+  kind_en: "Education"
   title: "网络工程 · 本科在读"
+  title_en: "Network Engineering · B.Eng. (in progress)"
   org: "广州软件学院"
+  org_en: "Guangzhou Software Institute"
   summary: "专业排名 4/261（前 1%）。"
+  summary_en: "Ranked 4/261 in the major (top 1%)."
   points:
     - "主修课程：Agent 智能体构建、机器学习、Python 网络爬虫、Node.js 实战、Web 应用开发项目实训、网络自动化部署"
+  points_en:
+    - "Core courses: Agent building, Machine Learning, Python web scraping, Node.js in practice, Web application project training, Network automation deployment"
   tags: ["Agent", "机器学习", "Node.js", "Web 开发"]
+  tags_en: ["Agent", "Machine Learning", "Node.js", "Web development"]
 
 - period: "2024.06 — 2025.08"
   kind: "工作"
+  kind_en: "Work"
   title: "WebGL 前端开发工程师"
+  title_en: "WebGL Frontend Engineer"
   org: "国科星图（深圳）数字技术产业研发中心有限公司"
+  org_en: "Guoke Xingtu (Shenzhen) Digital Technology R&D Center Co., Ltd."
   summary: "负责 WebGIS 页面开发与性能优化，保障项目稳定交付与流畅运行。"
+  summary_en: "WebGIS page development and performance optimization, ensuring stable delivery and smooth runtime."
   points:
     - "负责 WebGIS 页面开发与页面多端适配，封装高频复用组件，降低代码冗余并提升可维护性"
     - "排查并优化 Cesium 卡帧、3D 模型（glb）及倾斜摄影加载性能"
     - "闭环修复线上 BUG，保障项目稳定交付"
+  points_en:
+    - "Developed WebGIS pages with multi-device adaptation; packaged frequently reused components to cut redundancy and improve maintainability"
+    - "Diagnosed and optimized Cesium frame drops plus loading performance for 3D models (glb) and oblique photogrammetry"
+    - "Closed the loop on production bugs to keep delivery stable"
   tags: ["WebGL", "Cesium", "Three.js", "性能优化"]
+  tags_en: ["WebGL", "Cesium", "Three.js", "Performance"]
 
 - period: "2021.09 — 2024.06"
   kind: "教育"
+  kind_en: "Education"
   title: "移动互联应用技术 · 专科"
+  title_en: "Mobile Internet Application Technology · Associate Degree"
   org: "广东南华工商职业学院"
+  org_en: "Guangdong Nanhua Vocational College of Industry and Commerce"
   summary: "专业排名 1/156（前 1%）。"
+  summary_en: "Ranked 1/156 in the major (top 1%)."
   tags: ["移动互联", "前端基础"]
+  tags_en: ["Mobile Internet", "Frontend basics"]

@@ -2,19 +2,34 @@
 {{- $showKind := .showKind -}}
 <div class="timeline">
   {{ range $items }}
+  {{ $ptsEn := .points_en }}
   <div class="tl-row">
     <div class="period">{{ .period }}</div>
     <div>
-      <h3>{{ .title }}{{ if $showKind }}{{ with .kind }}<span class="kind">{{ . }}</span>{{ end }}{{ end }}</h3>
-      <div class="org">{{ .org }}</div>
-      <p>{{ .summary }}</p>
+      <h3>
+        <span class="l-zh">{{ .title }}</span><span class="l-en">{{ or .title_en .title }}</span>{{ if $showKind }}{{ with .kind }}<span class="kind">{{ . }}</span>{{ end }}{{ end }}
+      </h3>
+      <div class="org">
+        <span class="l-zh">{{ .org }}</span><span class="l-en">{{ or .org_en .org }}</span>
+      </div>
+      <p>
+        <span class="l-zh">{{ .summary }}</span><span class="l-en">{{ or .summary_en .summary }}</span>
+      </p>
       {{ with .points }}
-      <ul class="points">
+      <div class="l-zh"><ul class="points">
         {{ range . }}<li>{{ . }}</li>{{ end }}
-      </ul>
+      </ul></div>
+      {{ end }}
+      {{ with (or $ptsEn .points) }}
+      <div class="l-en"><ul class="points">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul></div>
       {{ end }}
       {{ with .tags }}
-      <div class="tags">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      <div class="tags l-zh">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+      {{ with (or .tags_en .tags) }}
+      <div class="tags l-en">{{ range . }}<span class="tag-chip">{{ . }}</span>{{ end }}</div>
       {{ end }}
     </div>
   </div>

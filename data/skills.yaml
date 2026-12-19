@@ -1,9 +1,17 @@
 # 专业技能分组
 - label: "编程语言"
+  label_en: "Languages"
   items: ["Python（熟练）", "Go", "Java", "HTML / CSS"]
+  items_en: ["Python (proficient)", "Go", "Java", "HTML / CSS"]
 - label: "前端开发"
+  label_en: "Frontend"
   items: ["Vue（熟练）", "Three.js", "Cesium"]
+  items_en: ["Vue (proficient)", "Three.js", "Cesium"]
 - label: "AI 应用"
+  label_en: "AI Applications"
   items: ["RAG 开发", "DeepAgent", "MCP", "DashScope", "FAISS", "Paraformer-v2", "Vosk"]
+  items_en: ["RAG development", "DeepAgent", "MCP", "DashScope", "FAISS", "Paraformer-v2", "Vosk"]
 - label: "证书与语言"
+  label_en: "Certificates & Tests"
   items: ["CET-4（已通过）", "CET-6（考试中）"]
+  items_en: ["CET-4 (passed)", "CET-6 (in progress)"]

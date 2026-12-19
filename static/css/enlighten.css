@@ -57,6 +57,11 @@ html[data-theme="light"] {
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* ---------- 双语内容切换 ---------- */
+html[data-lang="en"] .l-zh { display: none; }
+html[data-lang="zh"] .l-en { display: none; }
+html:not([data-lang]) .l-en { display: none; }
+
 html { scroll-behavior: smooth; }
 
 body {
