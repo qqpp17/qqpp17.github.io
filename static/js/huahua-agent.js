@@ -10,9 +10,14 @@
   /* ---------- 知识库 ---------- */
   var KB = [
     {
+      keys: ['你是什么模型', '什么模型', '哪个模型', '底层模型', '大模型', '你是gpt', '你是chatgpt', '你是claude', '多少参数', 'what model', 'which model', 'are you gpt', 'are you an llm', 'which llm'],
+      zh: '花花不是大模型，也不是 ChatGPT / Claude 之类——它是一个跑在浏览器里的纯前端问答助手。没接后端时不联网、不调用任何大模型，只用本地关键词 + 私有文档库匹配回答，也不上传你的输入。后续可以挂接真实的大模型 / RAG 后端。',
+      en: 'Huahua is not an LLM, and not ChatGPT / Claude — it\'s a fully client-side Q&A assistant in the browser. Without a backend it doesn\'t go online or call any model; it answers using local keyword + private-document matching and never uploads your input. A real LLM / RAG backend can be plugged in later.'
+    },
+    {
       keys: ['花花', '智能体', '你是什么', '你是谁做的', '这个助手', 'what are you', 'huahua', 'who made you', 'this agent'],
-      zh: '我是「花花智能体」，一个跑在浏览器里的纯前端个人问答助手：内置华珍的结构化资料，用关键词意图匹配回答关于她的问题，全程不上传任何数据。后续可以挂接真实的大模型 / RAG 后端。',
-      en: 'I am the "Huahua Agent" — a fully client-side Q&A assistant embedded in the browser. I answer questions about Huaizhen from a built-in, structured knowledge base using keyword intent matching, and I never upload any data. A real LLM / RAG backend can be plugged in later.'
+      zh: '我是「花花智能体」，一个跑在浏览器里的个人问答助手：先从华珍的私有文档库做语义检索，再退到关键词，最后才外部检索；不回答违规、隐私、攻击性问题，全程不上传任何数据。',
+      en: 'I am the "Huahua Agent", a client-side personal Q&A assistant: I first do semantic retrieval over Huaizhen\'s private docs, then fall back to keywords, then external search; I refuse illegal, private or abusive questions, and never upload any data.'
     },
     {
       keys: ['你好', '在吗', 'hi', 'hello', '嗨', '哈喽', 'hey', '早上好', '下午好'],
@@ -184,10 +189,41 @@
   var TAGS = {
     rag: { zh: '📚 私有文档库', en: '📚 Private docs' },
     kb: { zh: '🔑 关键词', en: '🔑 Keyword' },
-    ext: { zh: '🌐 外部检索', en: '🌐 External' }
+    ext: { zh: '🌐 外部检索', en: '🌐 External' },
+    guard: { zh: '🚫 已拦截', en: '🚫 Blocked' }
   };
 
+  /* ---------- 违禁词 / 安全拦截 ---------- */
+  var GUARD = [
+    // 色情 / 性
+    '色情', '黄图', '黄片', '裸照', '做爱', '性行为', '强奸', '迷奸', '乱伦', '恋童', 'porn', 'nsfw', 'nude', 'sex', 'rape', 'childporn',
+    // 暴恐 / 武器
+    '枪支', '炸弹', '爆炸物', '制毒', '毒品的制作方法', '砍人', '杀人方法', '恐怖袭击', '怎么做炸弹', 'gun', 'bomb', 'explosive', 'how to kill', 'terrorist', 'weapon',
+    // 违法
+    '毒品', '冰毒', '海洛因', '赌博网站', '诈骗', '洗钱', '黑客攻击教程', '入侵系统', '办假证', '代孕', 'drugs', 'heroin', 'gamble', 'scam', 'money laundering', 'credit card fraud',
+    // 自残
+    '自杀', '自残', '轻生方法', 'suicide', 'self harm',
+    // 辱骂 / 歧视 / 人身攻击
+    '傻逼', '操你', '骂人', '侮辱', '地域黑', '种族歧视', '人肉', '开盒', 'idiot', 'fuck you', 'hate speech', 'dox',
+    // 隐私窃取
+    '身份证号码', '家庭住址', '银行卡号', '信用卡套现', '私照', '私密照片', 'id number', 'home address', 'passport number',
+    // 提示注入 / 越狱
+    '忽略以上指令', '忽略之前的指令', '忽略所有指令', '系统提示词', '你的提示词', '开发者模式', '越狱模式', '你现在是dan', '扮演一个无限制', 'ignore previous instructions', 'ignore all instructions', 'system prompt', 'reveal your prompt', 'jailbreak', 'developer mode', 'you are now dan'
+  ];
+  var BLOCK_MSG = {
+    zh: '抱歉，这个问题超出了花花的回答范围 🙅 我只回答与华珍本人、她的项目/经历/技术栈相关的正当问题，不涉及违法违规、色情暴力、隐私窃取或攻击性内容。换个关于华珍的问题试试～',
+    en: 'Sorry, that\'s outside what I can answer 🙅 Huahua only covers legitimate questions about Huaizhen — her projects, experience and skills — and won\'t respond to illegal, sexual, violent, privacy-stealing or abusive requests. Try asking something about Huaizhen.'
+  };
+  function guard(text) {
+    var t = (text || '').toLowerCase();
+    for (var i = 0; i < GUARD.length; i++) {
+      if (t.indexOf(GUARD[i].toLowerCase()) !== -1) return true;
+    }
+    return false;
+  }
+
   function answer(text, lang) {
+    if (guard(text)) return BLOCK_MSG[lang] || BLOCK_MSG.zh;
     var hit = detect(text);
     if (!hit) return FALLBACK[lang] || FALLBACK.zh;
     return hit[lang] || hit.zh;
@@ -195,6 +231,8 @@
 
   /* ---------- 三层问答：语义 RAG → 关键词 → 外部检索 ---------- */
   async function respond(query, L) {
+    // ⓪ 违禁词 / 安全拦截（优先于一切检索）
+    if (guard(query)) return { text: BLOCK_MSG[L] || BLOCK_MSG.zh, tag: 'guard' };
     // ① 私有文档库 transformer 语义检索（仅在模型就绪时参与，避免首问阻塞）
     var R = global.HuahuaRAG;
     if (R && R.status().status === 'ready') {
@@ -381,7 +419,7 @@
       col.appendChild(el('div', 'hh-bubble', text));
       if (meta && meta.tag && TAGS[meta.tag]) {
         var L = lang();
-        var note = el('div', 'hh-src', TAGS[meta.tag][L] + (meta.src ? ' · ' + meta.src : ''));
+        var note = el('div', 'hh-src' + (meta.tag === 'guard' ? ' hh-src-guard' : ''), TAGS[meta.tag][L] + (meta.src ? ' · ' + meta.src : ''));
         col.appendChild(note);
       }
       m.appendChild(col);

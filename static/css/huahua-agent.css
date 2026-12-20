@@ -178,6 +178,7 @@
 
 .hh-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .hh-src { font-size: 10.5px; color: var(--muted, #9a9a9f); padding-left: 2px; }
+.hh-src-guard { color: #e05656; }
 
 /* 打字指示器 */
 .hh-typing .hh-bubble { display: inline-flex; gap: 4px; align-items: center; }
