@@ -1,0 +1,170 @@
+[
+ {
+  "id": "identity",
+  "title": "华珍是谁",
+  "source": "个人介绍",
+  "content": "潘华珍 Huaizhen Pan 广州软件学院 网络工程 本科生 AI应用开发方向 常驻深圳 担任班长 花花的主人 个人问答助手",
+  "a_zh": "华珍（潘华珍 / Huaizhen Pan）是广州软件学院网络工程专业的本科生，方向是 AI 应用开发，常驻深圳，也担任班长。",
+  "a_en": "Huaizhen Pan is a Network Engineering undergraduate at Guangzhou Software Institute, focused on AI application development, based in Shenzhen, and serves as class monitor."
+ },
+ {
+  "id": "education",
+  "title": "教育背景",
+  "source": "经历",
+  "content": "广州软件学院 网络工程 本科 2025.09 2027.06 专业排名 4/261 前1% 广东南华工商职业学院 移动互联应用技术 专科 2021.09 2024.06 排名 1/156 前1% 主修 Agent智能体 机器学习 Python爬虫 Node.js Web应用开发 网络自动化部署",
+  "a_zh": "教育背景：\n· 本科 — 广州软件学院 · 网络工程（2025.09–2027.06），专业排名 4/261（前 1%）\n· 专科 — 广东南华工商职业学院 · 移动互联应用技术（2021.09–2024.06），专业排名 1/156（前 1%）\n主修：Agent 智能体构建、机器学习、Python 爬虫、Node.js、Web 应用开发、网络自动化部署。",
+  "a_en": "Education:\n· B.Eng. — Network Engineering, Guangzhou Software Institute (2025.09–2027.06), ranked 4/261 (top 1%)\n· Associate — Mobile Internet Application Technology, Guangdong Nanhua Vocational College (2021.09–2024.06), ranked 1/156 (top 1%)\nCore courses: Agent building, Machine Learning, Python scraping, Node.js, Web app development, Network automation."
+ },
+ {
+  "id": "graduation",
+  "title": "毕业时间",
+  "source": "经历",
+  "content": "什么时候毕业 应届 本科预计 2027.06 毕业 专科 2024.06 已毕业 广州软件学院 还有几年",
+  "a_zh": "华珍目前本科在读（网络工程），预计 2027.06 从广州软件学院毕业；专科已于 2024.06 毕业。",
+  "a_en": "Huaizhen is currently an undergraduate (Network Engineering), expected to graduate from Guangzhou Software Institute in 2027.06; she finished her associate degree in 2024.06."
+ },
+ {
+  "id": "internship",
+  "title": "实习经历",
+  "source": "经历",
+  "content": "广东泰迪科技 全栈开发实习生 2026.07 2026.08 FastAPI 后端接口 Redis 缓存热点数据 AI 提示词设计 记忆模块 多轮对话优化",
+  "a_zh": "实习经历：2026.07–2026.08 在广东泰迪科技做全栈开发实习生，基于 FastAPI 开发后端接口、用 Redis 缓存热点数据，参与 AI 提示词设计、记忆模块与多轮对话优化。",
+  "a_en": "Internship: Full-Stack Intern at Guangdong Taidi Technology (2026.07–2026.08) — built FastAPI backend APIs, cached hot data with Redis, and contributed to prompt design, memory modules and multi-turn dialogue tuning."
+ },
+ {
+  "id": "work",
+  "title": "工作经历",
+  "source": "经历",
+  "content": "国科星图 深圳 WebGL 前端开发工程师 2024.06 2025.08 WebGIS 页面开发 多端适配 封装复用组件 Cesium 卡帧优化 3D模型 glb 倾斜摄影 加载性能",
+  "a_zh": "工作经历：2024.06–2025.08 在国科星图（深圳）任 WebGL 前端开发工程师，负责 WebGIS 页面开发与多端适配、封装复用组件，并优化 Cesium 卡帧与 3D 模型（glb）、倾斜摄影的加载性能。",
+  "a_en": "Work: WebGL Frontend Engineer at Guoke Xingtu, Shenzhen (2024.06–2025.08) — WebGIS page development and multi-device adaptation, reusable component packaging, plus optimizing Cesium frame drops and loading of 3D models (glb) and oblique photogrammetry."
+ },
+ {
+  "id": "techstack",
+  "title": "技术栈与技能",
+  "source": "技能",
+  "content": "编程语言 Python 熟练 Go Java HTML CSS 后端 Spring Boot RESTful Redis 前端 Vue 熟练 Element Plus Ant Design Three.js Cesium AI应用 RAG DeepAgent MCP DashScope FAISS Paraformer-v2 Vosk 英语 CET-4 已过 CET-6 备考中 会什么 技能",
+  "a_zh": "技术栈：\n· 编程语言 — Python（熟练）、Go、Java、HTML/CSS\n· 后端与中间件 — Spring Boot、RESTful、Redis\n· 前端 — Vue（熟练）、Element Plus、Ant Design、Three.js、Cesium\n· AI 应用 — RAG、DeepAgent、MCP、DashScope、FAISS、Paraformer-v2、Vosk\n· 英语 — CET-4 已过，CET-6 备考中",
+  "a_en": "Tech stack:\n· Languages — Python (proficient), Go, Java, HTML/CSS\n· Backend & middleware — Spring Boot, RESTful, Redis\n· Frontend — Vue (proficient), Element Plus, Ant Design, Three.js, Cesium\n· AI — RAG, DeepAgent, MCP, DashScope, FAISS, Paraformer-v2, Vosk\n· English — CET-4 passed, CET-6 in progress"
+ },
+ {
+  "id": "projects",
+  "title": "代表项目",
+  "source": "项目",
+  "content": "项目 作品 做过 颐康智衣 颐康智防 中草药识别 写通知助手 数据可视化大屏 花花智能体 个人博客 开源 healthy",
+  "a_zh": "代表项目：颐康智衣（适老化智能养老监护服装，已开源）、颐康智防、中草药识别（MindSpore）、数据可视化大屏（Spring Boot + React + Cesium）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客和花花智能体。完整介绍在「项目」页。",
+  "a_en": "Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing, open-sourced), Yikang Zhifang, Chinese-herb recognition (MindSpore), Data Visualization Dashboard (Spring Boot + React + Cesium), Notice Writer (an AI Skill), plus this Enlighten-style blog and the Huahua Agent. Details on the Projects page."
+ },
+ {
+  "id": "yikang-zhiyi",
+  "title": "颐康智衣",
+  "source": "项目",
+  "content": "颐康智衣 适老化 智能养老 监护服装 乡村老人 智能体编排 RAG 知识库 小程序 开源 healthy 仓库",
+  "a_zh": "「颐康智衣」是面向乡村老人的适老化智能养老监护服装项目，华珍负责智能体编排与 RAG 知识库建设，配套小程序准备上线，相关代码已开源（healthy 仓库）。",
+  "a_en": "\"Yikang Zhiyi\" is an age-friendly smart monitoring clothing project for rural elderly. Huaizhen handled agent orchestration and the RAG knowledge base, with a companion mini-program preparing to launch; the code is open-sourced (the healthy repo)."
+ },
+ {
+  "id": "data-dashboard",
+  "title": "数据可视化大屏",
+  "source": "项目",
+  "content": "数据可视化大屏 数据大屏 uimaker 蓝色科技 Spring Boot 3 Java 17 React Cesium 真实地球 ECharts PostgreSQL Redis Docker Compose 四服务 缓存 cacheInfo 城市点位 航线动画 Esri 高德",
+  "a_zh": "「数据可视化大屏」是一个可一键启动的全栈环境 Demo：Spring Boot 3 供数、PostgreSQL 存指标、Redis 缓存整包响应、React + Cesium 渲染图表与真实地球（六城点位 + 航线动画），四个服务用 Docker Compose 一次编排，页面每 15 秒自动刷新。接口用 cacheInfo 标明数据来源（redis / postgresql / mock）。",
+  "a_en": "The \"Data Visualization Dashboard\" is a one-command full-stack demo: Spring Boot 3 serves data, PostgreSQL stores metrics, Redis caches the whole response, and React + Cesium render charts and a real globe (six city points + animated routes), with four services orchestrated by Docker Compose and auto-refresh every 15s. The API's cacheInfo marks the data source (redis / postgresql / mock)."
+ },
+ {
+  "id": "herb",
+  "title": "中草药识别",
+  "source": "项目",
+  "content": "中草药识别 MindSpore ResNet50 迁移学习 图像识别 Gradio 20类",
+  "a_zh": "「中草药识别」是基于 MindSpore + ResNet50 迁移学习的 20 类中草药图像识别系统，含手写训练循环、Top-3 概率可视化与 Gradio 交互界面。",
+  "a_en": "The herb-recognition project is a 20-class image-classification system built on MindSpore + ResNet50 transfer learning, with a hand-written training loop, Top-3 probability visualization and a Gradio interface."
+ },
+ {
+  "id": "notice-writer",
+  "title": "写通知助手",
+  "source": "项目",
+  "content": "写通知助手 AI Skill 通知模板 班级通知 学院通知 输入活动信息 反问 不编造 WorkBuddy 下载",
+  "a_zh": "「写通知助手」是华珍独立做的一个 AI Skill：输入活动信息，就按固定结构自动写出班级 / 学院通知，缺信息会先反问、不编造，支持图标标签格式和正式段落格式，可直接下载安装到 WorkBuddy。",
+  "a_en": "The \"Notice Writer\" is a standalone AI Skill Huaizhen built: feed it event info and it drafts structured class / college notices, asks back when info is missing (never invents), supports icon-tag and formal paragraph formats, and is downloadable for WorkBuddy."
+ },
+ {
+  "id": "huahua",
+  "title": "花花智能体",
+  "source": "项目",
+  "content": "花花智能体 你是什么 个人问答助手 纯前端 RAG transformer 私有文档库 语义检索 关键词 外部检索 不上传数据 自动弹窗",
+  "a_zh": "我是「花花智能体」，一个跑在浏览器里的个人问答助手。回答优先级：① 先从华珍的私有文档库做 transformer 语义检索（RAG）；② 命中不了再用关键词意图匹配；③ 还没有就转到外部检索。全程在本地完成，不上传你的输入。后续可挂接真实的大模型 / 检索后端。",
+  "a_en": "I'm the \"Huahua Agent\", a browser-side personal Q&A assistant. My answering order: 1) semantic RAG retrieval over Huaizhen's private document library using a transformer; 2) if nothing matches, keyword intent matching; 3) if still nothing, external retrieval. All runs locally and never uploads your input. A real LLM / retrieval backend can be plugged in later."
+ },
+ {
+  "id": "blog",
+  "title": "这个博客的技术栈",
+  "source": "项目",
+  "content": "这个博客 网站 站点 怎么搭建 Hugo 静态站点 自定义模板 设计系统 原生 HTML CSS JavaScript 无框架 Canvas 点阵地球 GitHub Actions GitHub Pages",
+  "a_zh": "这个博客是华珍独立设计与开发的：Hugo 静态站点 + 自定义模板与设计系统，纯原生 HTML / CSS / JavaScript（无框架），首屏是 Canvas 点阵旋转地球，通过 GitHub Actions 自动构建并部署到 GitHub Pages。",
+  "a_en": "This blog was designed and built by Huaizhen herself: a Hugo static site with custom templates and a design system, pure vanilla HTML / CSS / JavaScript (no framework), a Canvas dot-matrix rotating globe on the hero, auto-built and deployed to GitHub Pages via GitHub Actions."
+ },
+ {
+  "id": "challenge",
+  "title": "挑战杯",
+  "source": "荣誉",
+  "content": "挑战杯 第十五届 广东大学生创业计划竞赛 省赛铜奖 智护银龄 动态姿态识别 乡村老年智能防护衣",
+  "a_zh": "第十五届「挑战杯」广东大学生创业计划竞赛获省赛铜奖，项目为「智护银龄——基于动态姿态识别的乡村老年智能防护衣」。",
+  "a_en": "Won a provincial bronze award at the 15th \"Challenge Cup\" Guangdong College Students Entrepreneurship Plan Competition, for the project \"Zhihu Yuling — dynamic-posture-recognition smart protective clothing for the rural elderly\"."
+ },
+ {
+  "id": "honors",
+  "title": "荣誉奖项汇总",
+  "source": "荣誉",
+  "content": "荣誉 获奖 奖项 传智杯 程序设计挑战赛 省赛三等奖 优秀学生干部 学习标兵 28项 时间线",
+  "a_zh": "荣誉奖项共 28 项，例如：第九届传智杯程序设计挑战赛省赛三等奖、第十五届「挑战杯」广东创业计划竞赛省赛铜奖、网络空间安全学院优秀学生干部、班级学习标兵等。完整时间线在「经历 / 荣誉」页。",
+  "a_en": "28 honors in total, e.g. 9th Chuanzhi Cup Programming Challenge (provincial, 3rd prize), 15th \"Challenge Cup\" Guangdong Entrepreneurship Plan (provincial, bronze), Outstanding Student Cadre of the School of Cyberspace Security, Class Study Model, and more. Full timeline on the Experience / Honors page."
+ },
+ {
+  "id": "contact",
+  "title": "联系方式",
+  "source": "联系",
+  "content": "联系方式 邮箱 email nanhua2021@126.com GitHub qqpp17 CSDN 粉丝3900 访问量71万 微信 怎么找 链接 地址 主页 网址",
+  "a_zh": "联系方式：\n· 邮箱 — nanhua2021@126.com\n· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584（粉丝 3900+、访问量 71 万+）",
+  "a_en": "Contact:\n· Email — nanhua2021@126.com\n· GitHub — https://github.com/qqpp17\n· CSDN — https://blog.csdn.net/m0_72030584 (3,900+ followers, 710k+ views)"
+ },
+ {
+  "id": "jobintent",
+  "title": "求职意向",
+  "source": "个人介绍",
+  "content": "求职 意向 到岗 找工作 应届 AI应用开发 深圳 一个月内可到岗 job intent",
+  "a_zh": "求职意向：AI 应用开发方向，坐标深圳，一个月内可到岗。",
+  "a_en": "Job intent: AI application development, based in Shenzhen, available within one month."
+ },
+ {
+  "id": "city",
+  "title": "所在城市",
+  "source": "个人介绍",
+  "content": "城市 在哪 所在地 现居 深圳 city location based",
+  "a_zh": "华珍目前在深圳。",
+  "a_en": "Huaizhen is currently based in Shenzhen."
+ },
+ {
+  "id": "focus",
+  "title": "关注方向",
+  "source": "个人介绍",
+  "content": "方向 兴趣 关注 Agent 智能体 RAG 知识库 多模态 前端UI 设计系统 interest focus",
+  "a_zh": "关注方向：Agent 智能体、RAG 知识库、多模态应用，以及前端 UI 与设计系统。喜欢把技术做成能解决真实问题的产品。",
+  "a_en": "Areas of focus: AI agents, RAG knowledge bases, multimodal apps, plus frontend UI and design systems. Loves turning tech into products that solve real problems."
+ },
+ {
+  "id": "monitor",
+  "title": "班长职务",
+  "source": "个人介绍",
+  "content": "班长 职务 干部 class monitor cadre 写通知助手动机",
+  "a_zh": "华珍担任班长——这也是她做「写通知助手」的动机之一：把重复的通知写作交给 AI。",
+  "a_en": "Huaizhen serves as class monitor — one reason she built the Notice Writer: to hand repetitive notice-writing over to AI."
+ },
+ {
+  "id": "ability",
+  "title": "你能做什么",
+  "source": "个人介绍",
+  "content": "你能做什么 能问什么 help what can you 功能 能回答 能力 范围",
+  "a_zh": "花花能回答关于华珍的：身份、教育背景、毕业时间、实习与工作、技术栈、项目、荣誉、联系方式、求职意向、所在城市、关注方向，以及这个博客本身。我会先查私有文档库（语义检索），再退到关键词，最后才走外部检索。",
+  "a_en": "Huahua can answer about Huaizhen's: identity, education, graduation, internships & work, tech stack, projects, honors, contact, job intent, city, focus areas, and this blog itself. I first search the private document library (semantic retrieval), then fall back to keywords, and only then to external search."
+ }
+]

@@ -149,7 +149,7 @@
       send: '发送',
       close: '关闭',
       suggestTitle: '你可能想问',
-      greeting: '你好呀，我是花花 🌸\n想了解华珍什么，直接问我就好～',
+      greeting: '你好呀，我是花花 🌸\n我会先查华珍的私有文档库（语义检索），再退到关键词，最后才走外部检索～',
       chips: ['你是谁？', '代表项目', '联系方式']
     },
     en: {
@@ -159,7 +159,7 @@
       send: 'Send',
       close: 'Close',
       suggestTitle: 'You might ask',
-      greeting: 'Hi, I\'m Huahua 🌸\nWant to know something about Huaizhen? Just ask.',
+      greeting: 'Hi, I\'m Huahua 🌸\nI first search Huaizhen\'s private docs (semantic RAG), then keywords, then external search.',
       chips: ['Who is she?', 'Projects', 'Contact']
     }
   };
@@ -179,10 +179,73 @@
     return best;
   }
 
+  /* ---------- 外部检索后端（可选；静态站默认走搜索链接） ---------- */
+  var EXT = (global.HUAHUA_AGENT_CONFIG && global.HUAHUA_AGENT_CONFIG.external) || { endpoint: '' };
+  var TAGS = {
+    rag: { zh: '📚 私有文档库', en: '📚 Private docs' },
+    kb: { zh: '🔑 关键词', en: '🔑 Keyword' },
+    ext: { zh: '🌐 外部检索', en: '🌐 External' }
+  };
+
   function answer(text, lang) {
     var hit = detect(text);
     if (!hit) return FALLBACK[lang] || FALLBACK.zh;
     return hit[lang] || hit.zh;
+  }
+
+  /* ---------- 三层问答：语义 RAG → 关键词 → 外部检索 ---------- */
+  async function respond(query, L) {
+    // ① 私有文档库 transformer 语义检索（仅在模型就绪时参与，避免首问阻塞）
+    var R = global.HuahuaRAG;
+    if (R && R.status().status === 'ready') {
+      try {
+        var hits = await R.retrieve(query);
+        if (hits && hits.length && hits[0].accept) {
+          var d = hits[0].doc;
+          return { text: (L === 'en' ? d.a_en : d.a_zh) || d.a_zh, tag: 'rag', src: d.title };
+        }
+      } catch (e) {}
+    }
+    // ② 关键词意图匹配
+    var hit = detect(query);
+    if (hit) return { text: (hit[L] || hit.zh), tag: 'kb' };
+    // ③ 外部检索
+    return await external(query, L);
+  }
+
+  async function external(query, L) {
+    if (EXT.endpoint) {
+      try {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 9000);
+        var r = await fetch(EXT.endpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q: query, lang: L }), signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        var j = await r.json();
+        if (j && (j.answer || j.text)) return { text: j.answer || j.text, tag: 'ext', src: j.source };
+      } catch (e) {}
+    }
+    var q = encodeURIComponent(query);
+    var links = '· Google: https://www.google.com/search?q=' + q + '\n· CSDN: https://so.csdn.net/so/search?q=' + q + '\n· GitHub: https://github.com/search?q=' + q;
+    var msg = (L === 'en')
+      ? 'Huaizhen\'s private document library has no record of this, so I switched to external retrieval. This static site has no external backend configured — you can open these search links directly:\n' + links
+      : '华珍的私有文档库没有收录这个问题，已为你转到外部检索。当前静态站未配置外部检索后端，可直接点下面的链接查看：\n' + links;
+    return { text: msg, tag: 'ext' };
+  }
+
+  function updateStatus() {
+    if (!statusEl) return;
+    var L = lang();
+    var s = global.HuahuaRAG ? global.HuahuaRAG.status() : { status: 'error', docs: 0 };
+    var txt;
+    if (s.status === 'ready') txt = (L === 'en' ? '🧠 Semantic RAG ready · ' : '🧠 语义检索已就绪 · 私有文档 ') + (s.docs || 0) + (L === 'en' ? ' docs' : ' 篇');
+    else if (s.status === 'loading') txt = (L === 'en' ? '🧠 Loading semantic model…' : '🧠 正在加载语义模型…');
+    else if (s.status === 'idle') txt = (L === 'en' ? '🧠 Semantic RAG warming up…' : '🧠 语义检索预热中…');
+    else txt = (L === 'en' ? '🧠 Model unavailable · keyword mode' : '🧠 语义模型不可用 · 关键词模式');
+    statusEl.textContent = txt;
+    statusEl.className = 'hh-status hh-status-' + s.status;
   }
 
   /* ---------- 工具 ---------- */
@@ -206,7 +269,7 @@
     return i;
   }
 
-  var root, panel, body, launcher, launcherIco, input, form, suggest, greetingMsg, headTitle, headSub, opened = false;
+  var root, panel, body, launcher, launcherIco, input, form, suggest, greetingMsg, headTitle, headSub, statusEl, opened = false;
 
   /* ---------- 构建 UI ---------- */
   function build() {
@@ -266,8 +329,11 @@
     form.appendChild(inp);
 
     panel.appendChild(head);
+    statusEl = el('div', 'hh-status');
+    panel.appendChild(statusEl);
     panel.appendChild(body);
     panel.appendChild(form);
+    updateStatus();
     root.appendChild(panel);
     root.appendChild(launcher);
     document.body.appendChild(root);
@@ -304,12 +370,24 @@
     input.placeholder = STR[L].placeholder;
     greetingMsg.querySelector('.hh-bubble').textContent = STR[L].greeting;
     renderSuggest();
+    updateStatus();
   }
 
-  function addMsg(role, text) {
+  function addMsg(role, text, meta) {
     var m = el('div', 'hh-msg hh-' + role);
-    if (role === 'bot') m.appendChild(avatarImg('hh-bubble-ico'));
-    m.appendChild(el('div', 'hh-bubble', text));
+    if (role === 'bot') {
+      m.appendChild(avatarImg('hh-bubble-ico'));
+      var col = el('div', 'hh-col');
+      col.appendChild(el('div', 'hh-bubble', text));
+      if (meta && meta.tag && TAGS[meta.tag]) {
+        var L = lang();
+        var note = el('div', 'hh-src', TAGS[meta.tag][L] + (meta.src ? ' · ' + meta.src : ''));
+        col.appendChild(note);
+      }
+      m.appendChild(col);
+    } else {
+      m.appendChild(el('div', 'hh-bubble', text));
+    }
     body.appendChild(m);
     body.scrollTop = body.scrollHeight;
     return m;
@@ -330,11 +408,13 @@
     if (suggest && suggest.parentNode) suggest.parentNode.removeChild(suggest);
     addMsg('me', q);
     var typing = showTyping();
-    var delay = reduceMotion() ? 0 : 460;
-    setTimeout(function () {
+    Promise.resolve(respond(q, lang())).then(function (res) {
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
-      addMsg('bot', answer(q, lang()));
-    }, delay);
+      addMsg('bot', res.text, res);
+    }).catch(function () {
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      addMsg('bot', answer(q, lang()), { tag: 'kb' });
+    });
   }
 
   function open() {
@@ -342,6 +422,8 @@
     root.classList.add('hh-open');
     panel.setAttribute('aria-hidden', 'false');
     opened = true;
+    if (global.HuahuaRAG) { global.HuahuaRAG.load(); }
+    updateStatus();
     setTimeout(function () { try { input.focus(); } catch (e) {} }, reduceMotion() ? 0 : 260);
   }
   function hide() {
@@ -355,6 +437,7 @@
   function start() {
     if (document.getElementById('hhAgent')) return;
     build();
+    if ('addEventListener' in global) global.addEventListener('huahua:rag', updateStatus);
     setTimeout(open, reduceMotion() ? 0 : 700); // 每次刷新自动弹出
     if ('MutationObserver' in global) {
       new MutationObserver(refreshChrome).observe(document.documentElement, {

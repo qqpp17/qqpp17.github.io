@@ -119,6 +119,21 @@
 }
 .hh-close:hover { background: var(--surface-3, #202024); color: var(--fg, #fff); }
 
+/* 语义模型状态条 */
+.hh-status {
+  padding: 7px 16px;
+  font-size: 11.5px;
+  font-family: var(--mono, monospace);
+  color: var(--muted, #9a9a9f);
+  border-bottom: 1px solid var(--line, #262629);
+  background: var(--surface-2, #17171b);
+  letter-spacing: 0.01em;
+}
+.hh-status-ready { color: var(--accent, #2447ff); }
+.hh-status-loading { color: var(--muted, #9a9a9f); animation: hhBlink 1.2s ease-in-out infinite; }
+.hh-status-error { color: #c98a2b; }
+@keyframes hhBlink { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
 /* 消息区 */
 .hh-body {
   flex: 1;
@@ -160,6 +175,9 @@
   color: #fff;
   border-top-right-radius: 4px;
 }
+
+.hh-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hh-src { font-size: 10.5px; color: var(--muted, #9a9a9f); padding-left: 2px; }
 
 /* 打字指示器 */
 .hh-typing .hh-bubble { display: inline-flex; gap: 4px; align-items: center; }
