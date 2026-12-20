@@ -5,8 +5,12 @@
   items_en: ["Python (proficient)", "Go", "Java", "HTML / CSS"]
 - label: "前端开发"
   label_en: "Frontend"
-  items: ["Vue（熟练）", "Three.js", "Cesium"]
-  items_en: ["Vue (proficient)", "Three.js", "Cesium"]
+  items: ["Vue（熟练）", "Element Plus", "Ant Design", "Three.js", "Cesium"]
+  items_en: ["Vue (proficient)", "Element Plus", "Ant Design", "Three.js", "Cesium"]
+- label: "后端与中间件"
+  label_en: "Backend & Middleware"
+  items: ["Spring Boot", "RESTful", "Redis"]
+  items_en: ["Spring Boot", "RESTful", "Redis"]
 - label: "AI 应用"
   label_en: "AI Applications"
   items: ["RAG 开发", "DeepAgent", "MCP", "DashScope", "FAISS", "Paraformer-v2", "Vosk"]
