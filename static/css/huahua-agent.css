@@ -179,6 +179,18 @@
 .hh-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .hh-src { font-size: 10.5px; color: var(--muted, #9a9a9f); padding-left: 2px; }
 .hh-src-guard { color: #e05656; }
+.hh-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.hh-opt {
+  border: 1px solid var(--accent, #2447ff);
+  background: transparent;
+  color: var(--accent, #2447ff);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.hh-opt:hover { background: var(--accent, #2447ff); color: #fff; }
 
 /* 打字指示器 */
 .hh-typing .hh-bubble { display: inline-flex; gap: 4px; align-items: center; }

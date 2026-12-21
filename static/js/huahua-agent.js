@@ -190,6 +190,7 @@
     rag: { zh: '📚 私有文档库', en: '📚 Private docs' },
     kb: { zh: '🔑 关键词', en: '🔑 Keyword' },
     ext: { zh: '🌐 外部检索', en: '🌐 External' },
+    clarify: { zh: '❓ 需澄清', en: '❓ Clarify' },
     guard: { zh: '🚫 已拦截', en: '🚫 Blocked' }
   };
 
@@ -229,29 +230,49 @@
     return hit[lang] || hit.zh;
   }
 
-  /* ---------- 三层问答：语义 RAG → 关键词 → 外部检索 ---------- */
+  /* ---------- 抗幻觉路由：拦截 → 高置信检索 → 关键词 → 澄清 → 兑底（无世界知识/外部） ---------- */
   async function respond(query, L) {
-    // ⓪ 违禁词 / 安全拦截（优先于一切检索）
+    // ⓪ 边界：违禁词 / 安全拦截（优先于一切）
     if (guard(query)) return { text: BLOCK_MSG[L] || BLOCK_MSG.zh, tag: 'guard' };
-    // ① 私有文档库 transformer 语义检索（仅在模型就绪时参与，避免首问阻塞）
-    var R = global.HuahuaRAG;
+
+    // ① 工具：私有文档库检索（长文分块 + 混合打分 + 置信度）
+    var R = global.HuahuaRAG, diag = null;
     if (R && R.status().status === 'ready') {
-      try {
-        var hits = await R.retrieve(query);
-        if (hits && hits.length && hits[0].accept) {
-          var d = hits[0].doc;
-          return { text: (L === 'en' ? d.a_en : d.a_zh) || d.a_zh, tag: 'rag', src: d.title };
-        }
-      } catch (e) {}
+      try { diag = await R.diagnose(query); } catch (e) { diag = null; }
     }
-    // ② 关键词意图匹配
+
+    // 高置信命中 → 直接返回文档原文（verbatim，不生成新事实）
+    if (diag && diag.confident && diag.bestDoc) {
+      var d = diag.bestDoc;
+      return { text: (L === 'en' ? d.a_en : d.a_zh) || d.a_zh, tag: 'rag', src: d.title, conf: 'high' };
+    }
+
+    // ② 工具：关键词精确命中（高精确，尤其专名/数字）
     var hit = detect(query);
-    if (hit) return { text: (hit[L] || hit.zh), tag: 'kb' };
-    // ③ 外部检索
-    return await external(query, L);
+    if (hit) return { text: (hit[L] || hit.zh), tag: 'kb', conf: 'high' };
+
+    // ③ 意图模糊：多个候选都不够确定 → 反问澄清，而不是猜（降低答非所问）
+    if (diag && diag.ambiguous && diag.candidates && diag.candidates.length >= 2) {
+      var opts = diag.candidates.slice(0, 3).map(function (c) { return { title: c.title, doc: c.doc }; });
+      var lead = (L === 'en')
+        ? 'I\'m not fully sure which one you mean — to avoid a wrong answer, which of these are you asking about?'
+        : '我不太确定你指的是哪一项，为避免答错，你想问的是下面哪个？';
+      return { text: lead, tag: 'clarify', conf: 'low', options: opts };
+    }
+
+    // ④ 单一弱命中 → 明确标注「不确定」并给出原文，交用户判断（不冒充确定）
+    if (diag && diag.bestDoc && diag.final >= R.THRESH) {
+      var d2 = diag.bestDoc;
+      var hedge = (L === 'en') ? '（low confidence — quoted from the private docs, please verify）\n' : '（不确定，以下摘自私有文档，仅供参考）\n';
+      return { text: hedge + ((L === 'en' ? d2.a_en : d2.a_zh) || d2.a_zh), tag: 'rag', src: d2.title, conf: 'low' };
+    }
+
+    // ⑤ 兑底：超出华珍资料范围 → 承认「无联网/无世界知识」，只给检索链接，绝不编造
+    return await abstainOrExternal(query, L);
   }
 
-  async function external(query, L) {
+  async function abstainOrExternal(query, L) {
+    // 若配置了外部检索后端，用真实检索结果（仍不自行编造）
     if (EXT.endpoint) {
       try {
         var ctrl = new AbortController();
@@ -262,15 +283,16 @@
         });
         clearTimeout(timer);
         var j = await r.json();
-        if (j && (j.answer || j.text)) return { text: j.answer || j.text, tag: 'ext', src: j.source };
+        if (j && (j.answer || j.text)) return { text: j.answer || j.text, tag: 'ext', src: j.source, conf: 'med' };
       } catch (e) {}
     }
+    // 静态站无后端：明确边界——花花只掌握华珍的资料，没有联网世界知识；只提供检索入口，不生成事实
     var q = encodeURIComponent(query);
     var links = '· Google: https://www.google.com/search?q=' + q + '\n· CSDN: https://so.csdn.net/so/search?q=' + q + '\n· GitHub: https://github.com/search?q=' + q;
     var msg = (L === 'en')
-      ? 'Huaizhen\'s private document library has no record of this, so I switched to external retrieval. This static site has no external backend configured — you can open these search links directly:\n' + links
-      : '华珍的私有文档库没有收录这个问题，已为你转到外部检索。当前静态站未配置外部检索后端，可直接点下面的链接查看：\n' + links;
-    return { text: msg, tag: 'ext' };
+      ? 'This is outside Huaizhen\'s private document library, and Huahua has no internet access or world knowledge — so I won\'t guess. I can only point you to search engines (no facts are generated here):\n' + links
+      : '这个问题不在华珍的私有文档库里，而花花没有联网、也不具备世界知识，所以不会瞎猜。我只能给你检索入口（以下不生成任何事实）：\n' + links;
+    return { text: msg, tag: 'ext', conf: 'low' };
   }
 
   function updateStatus() {
@@ -419,8 +441,18 @@
       col.appendChild(el('div', 'hh-bubble', text));
       if (meta && meta.tag && TAGS[meta.tag]) {
         var L = lang();
-        var note = el('div', 'hh-src' + (meta.tag === 'guard' ? ' hh-src-guard' : ''), TAGS[meta.tag][L] + (meta.src ? ' · ' + meta.src : ''));
+        var note = el('div', 'hh-src' + (meta.tag === 'guard' ? ' hh-src-guard' : ''), TAGS[meta.tag][L] + (meta.src ? ' · ' + meta.src : '') + (meta.conf === 'low' ? (L === 'en' ? ' · low confidence' : ' · 低置信') : ''));
         col.appendChild(note);
+      }
+      if (meta && meta.options && meta.options.length) {
+        var wrap = el('div', 'hh-opts');
+        meta.options.forEach(function (o) {
+          var b = el('button', 'hh-opt', o.title);
+          b.type = 'button';
+          b.addEventListener('click', function () { ask(o.title); });
+          wrap.appendChild(b);
+        });
+        col.appendChild(wrap);
       }
       m.appendChild(col);
     } else {
