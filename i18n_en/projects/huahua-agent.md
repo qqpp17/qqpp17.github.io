@@ -1,47 +1,54 @@
 ## Background
 
-A personal blog can usually only be *read*, not *asked*. A visitor who wants to know "what's her direction", "what projects has she done" or "how to reach her" has to dig through pages one by one.
+A personal blog can usually only be "read", not "asked". Visitors who want to know "what direction is she in", "what projects has she done", or "how to contact her" have to dig through pages themselves.
 
-The Huahua Agent adds a conversational entry point to the site: a 🌸 floating button at the bottom-right that **auto-opens on every refresh**. Visitors ask questions about Huaizhen in natural language, and Huahua retrieves answers from a built-in knowledge base. It doubles as an interactive piece within the blog itself.
+The Huahua Agent adds a conversational entry point to the site: a circular floating button at the bottom-right that **auto-opens on every refresh**. Visitors ask about Huaizhen in natural language, and Huahua retrieves from a private document library and answers. It is itself an interactive piece of this blog.
 
-## What it can answer
+## Interaction (modeled on Zhihu's "Kanshan")
 
-- **Identity**: who Huaizhen is, school, major, focus
-- **Education**: bachelor / associate degrees, dates, class rank, core courses
-- **Internship & work**: full-stack intern at Taidi, WebGL frontend at Guoke Xingtu
-- **Tech stack**: Python / Go / Java, Vue / Three.js / Cesium, RAG / DeepAgent / MCP / DashScope / FAISS
-- **Projects**: Yikang Zhiyi, Yikang Zhifang, herb recognition, Notice Writer, and this site
-- **Honors**: Chuanzhi Cup provincial 3rd prize, Challenge Cup provincial bronze, Outstanding Student Cadre, and 28 in total
-- **Contact / job intent / city / areas of focus**
+- **Circular FAB that morphs in place**: the bottom-right button morphs into an ✕ on click, and the panel grows from the button's corner (transform-origin bottom-right with a spring easing) rather than sliding in from the screen edge
+- **Empty-state suggestion cards**: opening shows a greeting plus "You might ask" cards; once you start, the cards give way to the conversation
+- **Messages with source tags**: every answer is tagged by origin (📚 Private docs / 🔑 Keyword / 🌐 External / ❓ Clarify / 🚫 Blocked) with a confidence hint, so you can see where an answer came from and how much to trust it
+- **Instant feedback**: a typing animation after sending; the semantic model warms up in the background — before it's ready questions fall back to keywords instantly, after it's ready semantic retrieval takes priority, never blocking each other
+- **Auto-open + closable**: opens on every refresh; the closed state isn't persisted, so "it pops up each refresh" is intended
+- **Accessible & adaptive**: `role="dialog"`, `aria-label`, animations off under `prefers-reduced-motion`; instant zh/en and light/dark switching
 
-## Interaction design
+## Retrieval & Answering Architecture
 
-I borrowed the layered thinking from Agent UI but trimmed it to "static site + lightweight Q&A" — keeping only what helps a Q&A flow, and skipping Run state machines, SSE and background execution.
+Answering is a routing pipeline with an explicit "abstain" path, highest priority first:
 
-- **Message structure**: each turn is its own bubble — user on the right, Huahua on the left with an avatar; answers support multiple lines (`\n` renders as a list) instead of one text blob
-- **Quick questions**: a row of chips (Who is she / Education / Tech stack / Projects / Honors / Contact / Job intent) lowers the "what can I even ask" barrier
-- **Instant feedback**: after sending, a "typing" three-dot animation shows before the answer lands, mimicking real conversation rhythm
-- **Auto-open + dismissible**: the panel opens itself on every refresh and greets you; once closed, the floating button stays for reopening. Close state is not persisted, so "it pops up on every refresh" holds true
-- **Accessibility**: `role="dialog"`, `aria-label`, and animations plus auto-delay disabled under `prefers-reduced-motion`
+1. **Safety guard** — forbidden-word hits are politely refused, ahead of all retrieval
+2. **Private-document semantic retrieval (RAG)** — a transformer runs in the browser; used only on a high-confidence, clearly-leading match
+3. **Keyword exact match** — a high-precision fallback for proper nouns and numbers
+4. **Intent clarification** — when several candidates are all uncertain, it asks "which one do you mean" instead of guessing
+5. **Out-of-scope fallback** — admits "no internet / world knowledge", offers only search entry points, never fabricates
+
+The private library is a structured corpus (`huahua-docs.json`, 21 docs: identity / education / experience / stack / projects / honors / contact / job intent, etc.). The embedding model is transformers.js's multilingual MiniLM (quantized), lazily imported from a CDN on first use, with document vectors cached in localStorage.
+
+## Anti-Hallucination Design
+
+Huahua generates no free text, so its "hallucination" mainly comes from low-confidence retrieval being treated as certain, answering the wrong intent, or making things up for out-of-scope questions. Five targeted measures:
+
+- **Long-document retrieval**: each doc is split into sentence-level chunks for "retrieve small, return whole" — the matched chunk is only used to locate the answer, and the reply is the parent doc's **verbatim text**, never stitched or reworded
+- **Hybrid scoring**: final = 0.72 × vector cosine + 0.28 × lexical coverage (CJK bigrams + Latin words), reducing misses on proper nouns and numbers
+- **Confidence & margin**: a match is trusted only if `final ≥ 0.52 and top1 leads top2 by ≥ 0.06`; a weak single hit gets a "low confidence, for reference" prefix and a low-confidence tag; ambiguous cases turn into clarification options
+- **World-knowledge boundary**: beyond Huaizhen's materials it won't pretend to know — it only gives Google / CSDN / GitHub search links and states "no facts are generated here"
+- **Pluggable backend**: an `external.endpoint` hook is reserved; wiring a real retrieval / LLM backend upgrades the fallback from "links only" to "a cited summary" without rewriting the frontend panel
+
+## Content Safety
+
+A built-in forbidden-word / safety guard covers sexual content, weapons/violence, illegal activity (drugs / gambling / fraud / intrusion), self-harm, abuse/discrimination/doxxing, privacy theft (ID / home address / bank card), and prompt injection / jailbreak ("ignore previous instructions", "system prompt", "jailbreak", etc.). Hits are refused in both languages, with the list centralized in one `GUARD` array for easy maintenance.
 
 ## Implementation
 
-- **Pure frontend, zero dependencies**: vanilla JS builds the floating panel; styles run on the site's theme variables, so light/dark and zh/en switch instantly (observing `data-lang` and `data-theme`)
-- **Knowledge base**: real resume, experience, honors and skills data are organized into structured entries, each with a set of keywords (mixed zh/en) and its answer
-- **Intent matching**: the input is lowercased, then each entry's keywords are substring-matched and scored by keyword length; the highest-scoring entry wins, otherwise a "what I can answer" fallback shows
-- **No data leaves the browser**: all matching runs locally; questions never leave the page
-- **Extensible**: the script reserves an `endpoint` hook — later the matching can be swapped for a real LLM / RAG backend without rewriting the frontend panel
+- **Pure client-side, zero build**: vanilla JS injects the panel — no framework, no bundler, hosted directly on GitHub Pages; transformers.js is dynamically `import()`ed from a CDN and never enters the build
+- **Theme & language adaptive**: styles use the site's CSS variables and listen to `data-lang` / `data-theme` for instant switching
+- **No data leaves the browser**: retrieval and matching all run locally; your questions never leave the page
 
-## Try it live
+## Try It Live
 
-The 🌸 button at the bottom-right of any page — and the panel that auto-opens on refresh — is Huahua itself. Ask it things like "what's her direction", "what projects", or "how to contact her".
-
-## Design notes
-
-- **Trim before you design**: a Q&A scene doesn't need a full agent state machine; spend effort on knowledge coverage and interaction feedback rather than unused backend concepts
-- **Data as fact**: every answer comes from real resume and data files, nothing invented; uncovered questions honestly say "not recorded yet" and list what can be asked
-- **Keep the entry light**: floating button + auto popup + quick chips let visitors start asking with zero learning cost
+The circular button at the bottom-right of any page — and the panel that auto-opens on refresh — is Huahua itself. Ask things like "what direction is she in", "what projects", "how to contact", or try an out-of-scope or disallowed question to see how it refuses and falls back.
 
 ## Takeaway
 
-Making "an interface that answers personal questions" feel solid isn't about how smart the model is — it's about knowledge coverage, matching accuracy, and a graceful fallback when nothing hits. The value of client-side Q&A is that it's instant, transparent, and sends no data off; when richer understanding is needed, a backend can be layered in smoothly later.
+Making "an interface that answers personal questions" trustworthy isn't about how smart the model is — it's about whether retrieval is accurate, whether confidence is judged correctly, and whether it honestly says "I don't know" when unsure. The value of client-side Q&A is "instant, transparent, no data uploaded"; the essence of anti-hallucination isn't "answer more", it's "stay silent when it should, clarify when it should, and cite a source when it should".
