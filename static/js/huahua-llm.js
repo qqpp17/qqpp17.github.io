@@ -109,13 +109,62 @@
       .catch(function (e) { clearTimeout(timer); state.error = String(e && e.message || e); emit(); throw e; });
   }
 
+  // ReAct 式工具调用循环（非流式，便于可靠解析 tool_calls）
+  // messages: [{role,content,...}]；tools: Ollama 工具定义；execute(name,args)->Promise<string>；opts:{maxSteps}
+  function chatWithTools(messages, tools, execute, opts) {
+    if (!cfg.enabled) return Promise.reject(new Error('llm disabled'));
+    opts = opts || {};
+    var maxSteps = opts.maxSteps || 4;
+    var trace = [];
+    var msgs = messages.slice();
+
+    function callOnce(withTools) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, cfg.timeout);
+      var body = { model: cfg.model, messages: msgs, stream: false, options: { temperature: cfg.temperature, num_predict: cfg.numPredict } };
+      if (withTools && tools && tools.length) body.tools = tools;
+      return fetch(cfg.endpoint + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal })
+        .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + (t || '').slice(0, 140)); }); return r.json(); })
+        .then(function (j) { clearTimeout(timer); return (j && j.message) || {}; })
+        .catch(function (e) { clearTimeout(timer); throw e; });
+    }
+
+    function runStep(step) {
+      if (step >= maxSteps) {
+        // 步数用尽：不带工具，强制给出最终回答
+        return callOnce(false).then(function (m) { return { content: m.content || '', trace: trace, steps: step, truncated: true }; });
+      }
+      return callOnce(true).then(function (m) {
+        var calls = m.tool_calls || [];
+        if (!calls.length) { state.connected = true; state.lastProbe = Date.now(); emit(); return { content: m.content || '', trace: trace, steps: step + 1 }; }
+        msgs.push({ role: 'assistant', content: m.content || '', tool_calls: calls });
+        var seq = Promise.resolve();
+        calls.forEach(function (c) {
+          seq = seq.then(function () {
+            var fn = c.function || {}; var name = fn.name;
+            var args = fn.arguments; if (typeof args === 'string') { try { args = JSON.parse(args); } catch (e) { args = {}; } }
+            return Promise.resolve(execute(name, args || {})).then(function (out) {
+              if (typeof out !== 'string') { try { out = JSON.stringify(out); } catch (e) { out = String(out); } }
+              trace.push({ name: name, args: args, result: String(out).slice(0, 160) });
+              var tm = { role: 'tool', content: String(out) }; if (name) tm.tool_name = name;
+              msgs.push(tm);
+            });
+          });
+        });
+        return seq.then(function () { return runStep(step + 1); });
+      });
+    }
+
+    return runStep(0).catch(function (e) { state.error = String(e && e.message || e); emit(); throw e; });
+  }
+
   function subscribe(fn) { listeners.push(fn); }
 
   g.HuahuaLLM = {
     snapshot: snapshot, status: snapshot,
     isEnabled: isEnabled, model: model, endpoint: function () { return cfg.endpoint; },
     setEnabled: setEnabled, setModel: setModel, setEndpoint: setEndpoint,
-    ping: ping, listModels: listModels, chat: chat, systemPrompt: systemPrompt, subscribe: subscribe
+    ping: ping, listModels: listModels, chat: chat, chatWithTools: chatWithTools, systemPrompt: systemPrompt, subscribe: subscribe
   };
 
   if (cfg.enabled) ping();

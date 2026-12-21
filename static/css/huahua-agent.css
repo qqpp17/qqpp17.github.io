@@ -219,6 +219,13 @@
 .hh-llm-ep:focus, .hh-llm-md:focus { outline: none; border-color: var(--accent, #2447ff); }
 .hh-llm-on { width: 16px; height: 16px; accent-color: var(--accent, #2447ff); cursor: pointer; }
 .hh-llm-hint { font-size: 11px; line-height: 1.5; color: var(--muted, #9a9a9f); opacity: 0.9; }
+.hh-llm-mem { font-size: 11.5px; color: var(--muted, #9a9a9f); }
+.hh-llm-btn {
+  border: 1px solid var(--line, #262629); background: transparent;
+  color: var(--muted, #9a9a9f); font-size: 11.5px;
+  padding: 3px 10px; border-radius: 999px; cursor: pointer;
+}
+.hh-llm-btn:hover { border-color: #e05656; color: #e05656; }
 
 /* 打字指示器 */
 .hh-typing .hh-bubble { display: inline-flex; gap: 4px; align-items: center; }
