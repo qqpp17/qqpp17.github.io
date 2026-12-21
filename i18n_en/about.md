@@ -1,6 +1,6 @@
 ## Hello, I'm Huaizhen Pan
 
-Undergraduate in Network Engineering at Guangzhou Software Institute (ranked 4/261, top 1%). My focus is AI application development, and I'm based in Shenzhen.
+Undergraduate in Network Engineering at Guangzhou Software Institute (ranked 4/261, top 1%). My focus is AI application development, and I'm based in Guangzhou.
 
 I care about Agent systems, RAG knowledge bases and multimodal applications, and I also work on frontend and WebGL — hands-on experience with Vue, Three.js and Cesium. I like turning technology into products that solve real problems, such as the fall-detection Agent for rural elderly people.
 
@@ -24,6 +24,6 @@ I care about Agent systems, RAG knowledge bases and multimodal applications, and
 
 - **GitHub**: [@qqpp17](https://github.com/qqpp17)
 - **Email**: nanhua2021@126.com
-- **City**: Shenzhen
+- **City**: Guangzhou
 
 > For the full timeline and projects, see [Experience](/experience/) and [Projects](/projects/).
