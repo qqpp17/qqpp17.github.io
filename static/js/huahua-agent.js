@@ -270,7 +270,7 @@
     if (LL && LL.isEnabled()) {
       try {
         var sys = LL.systemPrompt(buildContext(query, diag, L), L);
-        var msgs = [{ role: 'system', content: sys }, { role: 'user', content: query }];
+        var msgs = [{ role: 'system', content: sys }].concat(history.slice(-10)).concat([{ role: 'user', content: query }]);
         var full = await LL.chat(msgs, function (acc) { if (onToken) onToken(acc); });
         if (full) return { text: full, tag: 'llm', src: LL.model(), conf: 'med' };
       } catch (e) { /* 模型不可用 → 回退到离线分层 */ }
@@ -357,21 +357,33 @@
 
     var row3 = el('label', 'hh-llm-row');
     row3.appendChild(el('span', 'hh-llm-lb', 'Model'));
-    llmMdEl = el('input'); llmMdEl.type = 'text'; llmMdEl.className = 'hh-llm-md'; llmMdEl.value = LL.model(); llmMdEl.placeholder = 'deepseek-r1:1.5b';
+    llmMdEl = el('input'); llmMdEl.type = 'text'; llmMdEl.className = 'hh-llm-md'; llmMdEl.value = LL.model(); llmMdEl.placeholder = 'deepseek-r1:1.5b'; llmMdEl.setAttribute('list', 'hhLlmModels');
     row3.appendChild(llmMdEl);
+    llmModelsEl = el('datalist'); llmModelsEl.id = 'hhLlmModels';
 
     var hint = el('div', 'hh-llm-hint', L === 'en'
       ? 'Works only on your own machine via Ollama. Start Ollama and allow this site: OLLAMA_ORIGINS=https://qqpp17.github.io (add http://localhost:1313 for local preview). Other visitors automatically get the offline RAG fallback.'
       : '仅在你本机通过 Ollama 生效。启动 Ollama 并放行本站：OLLAMA_ORIGINS=https://qqpp17.github.io（本地预览再加 http://localhost:1313）。其它访客会自动回退到离线 RAG。');
 
-    llmCfg.appendChild(row1); llmCfg.appendChild(row2); llmCfg.appendChild(row3); llmCfg.appendChild(hint);
+    llmCfg.appendChild(row1); llmCfg.appendChild(row2); llmCfg.appendChild(row3); llmCfg.appendChild(llmModelsEl); llmCfg.appendChild(hint);
     llmBar.appendChild(llmChip); llmBar.appendChild(llmCfg);
 
-    llmChip.addEventListener('click', function () { llmCfg.hidden = !llmCfg.hidden; });
+    llmChip.addEventListener('click', function () { llmCfg.hidden = !llmCfg.hidden; if (!llmCfg.hidden) refreshModels(); });
     llmOnEl.addEventListener('change', function () { LL.setEnabled(llmOnEl.checked); });
     llmEpEl.addEventListener('change', function () { LL.setEndpoint(llmEpEl.value); });
     llmMdEl.addEventListener('change', function () { LL.setModel(llmMdEl.value); });
     return llmBar;
+  }
+
+  function refreshModels() {
+    var LL = global.HuahuaLLM;
+    if (!LL || !LL.isEnabled() || !llmModelsEl) return;
+    LL.listModels().then(function (names) {
+      llmModelsEl.innerHTML = '';
+      var cur = LL.model(); var seen = {};
+      if (cur) { var o = el('option'); o.value = cur; llmModelsEl.appendChild(o); seen[cur] = 1; }
+      (names || []).forEach(function (n) { if (!seen[n]) { var o = el('option'); o.value = n; llmModelsEl.appendChild(o); seen[n] = 1; } });
+    }).catch(function () {});
   }
 
   function updateLlmUI() {
@@ -388,6 +400,7 @@
     else txt = (L === 'en' ? 'Local LLM: not connected' : '本地模型：未连接');
     llmSt.textContent = txt;
     if (llmBar) llmBar.setAttribute('data-state', !s.enabled ? 'off' : (s.connected ? 'on' : (s.checking ? 'checking' : 'down')));
+    if (s.enabled && s.connected && llmModelsEl && !llmModelsEl.childNodes.length) refreshModels();
   }
 
   /* ---------- 工具 ---------- */
@@ -412,7 +425,8 @@
   }
 
   var root, panel, body, launcher, launcherIco, input, form, suggest, greetingMsg, headTitle, headSub, statusEl, opened = false;
-  var llmBar, llmChip, llmSt, llmCfg, llmOnEl, llmEpEl, llmMdEl;
+  var llmBar, llmChip, llmSt, llmCfg, llmOnEl, llmEpEl, llmMdEl, llmModelsEl;
+  var history = []; // 多轮上下文（仅内存，刷新即清；只嗂给本地大模型）
 
   /* ---------- 构建 UI ---------- */
   function build() {
@@ -582,7 +596,7 @@
       body.appendChild(botMsg);
     }
     function onToken(acc) { ensureBubble(); if (bubble) bubble.textContent = acc; body.scrollTop = body.scrollHeight; }
-    Promise.resolve(respond(q, lang(), onToken)).then(function (res) {
+      Promise.resolve(respond(q, lang(), onToken)).then(function (res) {
       if (!botMsg) {
         if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
         addMsg('bot', res.text, res);
@@ -590,6 +604,10 @@
         if (bubble) bubble.textContent = res.text;
         decorate(col, res);
         body.scrollTop = body.scrollHeight;
+      }
+      if (res && res.tag !== 'guard' && res.tag !== 'clarify') {
+        history.push({ role: 'user', content: q }, { role: 'assistant', content: res.text });
+        if (history.length > 16) history = history.slice(-16);
       }
     }).catch(function () {
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
