@@ -19,6 +19,7 @@ draft: false
 - 持续跟踪 GitHub 开源项目进展，关注前端 UI 与设计系统（如 Aura Design System 的 Nestling 设计方向）
 - 在 CSDN 分享技术实践，账号粉丝 3900+、访问量 711,140+
 - 备考 CET-6，夯实英语能力
+- 备考软考中级·软件设计师
 
 ## 这个站点的技术栈
 

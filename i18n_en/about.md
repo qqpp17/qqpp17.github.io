@@ -10,6 +10,7 @@ I care about Agent systems, RAG knowledge bases and multimodal applications, and
 - Following open-source progress on GitHub, with attention to frontend UI and design systems (e.g. the Nestling direction of the Aura Design System)
 - Sharing technical practice on CSDN — 3,900+ followers and 710K+ views
 - Preparing for CET-6
+- Preparing for the Soft Exam (Intermediate) — Software Designer
 
 ## Stack Behind This Site
 

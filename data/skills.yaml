@@ -7,10 +7,10 @@
   label_en: "Frontend"
   items: ["Vue（熟练）", "Element Plus", "Ant Design", "Three.js", "Cesium"]
   items_en: ["Vue (proficient)", "Element Plus", "Ant Design", "Three.js", "Cesium"]
-- label: "后端与中间件"
-  label_en: "Backend & Middleware"
-  items: ["Spring Boot", "RESTful", "Redis"]
-  items_en: ["Spring Boot", "RESTful", "Redis"]
+- label: "后端与数据库"
+  label_en: "Backend & Database"
+  items: ["Java（基础扎实）", "Spring Boot", "MyBatis-Plus", "MySQL（库表设计与索引优化）", "Redis（常用场景）", "RESTful"]
+  items_en: ["Java (solid fundamentals)", "Spring Boot", "MyBatis-Plus", "MySQL (schema design & index tuning)", "Redis (common use cases)", "RESTful"]
 - label: "AI 应用"
   label_en: "AI Applications"
   items: ["RAG 开发", "DeepAgent", "MCP", "DashScope", "FAISS", "Paraformer-v2", "Vosk"]
