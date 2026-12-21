@@ -226,6 +226,13 @@
   padding: 3px 10px; border-radius: 999px; cursor: pointer;
 }
 .hh-llm-btn:hover { border-color: #e05656; color: #e05656; }
+.hh-warn {
+  margin-top: 6px; font-size: 11.5px; line-height: 1.5;
+  color: #e0a94f; background: rgba(224, 169, 79, 0.10);
+  border: 1px solid rgba(224, 169, 79, 0.35); border-radius: 8px;
+  padding: 6px 9px;
+}
+html[data-theme="light"] .hh-warn { color: #9a6b12; background: rgba(224, 169, 79, 0.14); }
 
 /* 打字指示器 */
 .hh-typing .hh-bubble { display: inline-flex; gap: 4px; align-items: center; }

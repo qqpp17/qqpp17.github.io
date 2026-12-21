@@ -26,8 +26,8 @@
     },
     {
       keys: ['你是谁', '自我介绍', '介绍一下', '潘华珍', '华珍', '名字', '姓名', '叫什么', 'who are you', 'about her', 'huaizhen', 'name', 'pan'],
-      zh: '华珍（潘华珍 / Huaizhen Pan）是广州软件学院网络工程专业的本科生，方向是 AI 应用开发，常驻深圳，也担任班长。',
-      en: 'Huaizhen Pan is a Network Engineering undergraduate at Guangzhou Software Institute, focused on AI application development, based in Shenzhen, and serves as class monitor.'
+      zh: '华珍（潘华珍 / Huaizhen Pan）是广州软件学院网络工程专业的本科生，方向是 AI 应用开发，现居广州，也担任班长。',
+      en: 'Huaizhen Pan is a Network Engineering undergraduate at Guangzhou Software Institute, focused on AI application development, based in Guangzhou, and serves as class monitor.'
     },
     {
       keys: ['你能', '能问', '可以问', '能做什么', 'help', 'what can you', '功能', '能回答'],
@@ -110,9 +110,9 @@
       en: 'Job intent: AI application development, based in Shenzhen, available within one month.'
     },
     {
-      keys: ['城市', '在哪', '所在地', '深圳', 'city', 'location', 'based'],
-      zh: '华珍目前在深圳。',
-      en: 'Huaizhen is currently based in Shenzhen.'
+      keys: ['城市', '在哪', '所在地', '广州', '深圳', 'city', 'location', 'based'],
+      zh: '华珍目前现居广州。',
+      en: 'Huaizhen is currently based in Guangzhou.'
     },
     {
       keys: ['自媒体', '粉丝', '访问量', '写作', 'csdn', 'follower'],
@@ -325,7 +325,7 @@
     if (hit) return { text: (hit[L] || hit.zh), tag: 'kb', conf: 'high' };
 
     // ③ 工具：本地大模型 —— 优先 ReAct 工具调用循环，模型不支持工具则退回接地流式
-    var LL = global.HuahuaLLM;
+    var LL = global.HuahuaLLM, llmWarn = null;
     if (LL && LL.isEnabled()) {
       var hist = (global.HuahuaMemory ? global.HuahuaMemory.getHistory().slice(-10) : []);
       try {
@@ -343,7 +343,11 @@
           var msgs = [{ role: 'system', content: sys }].concat(hist).concat([{ role: 'user', content: query }]);
           var full = await LL.chat(msgs, function (acc) { if (onToken) onToken(acc); });
           if (full) return { text: full, tag: 'llm', src: LL.model(), conf: 'med' };
-        } catch (e2) { /* 仍失败 → 回退离线分层 */ }
+        } catch (e2) { /* 仍失败 → 标注本地模型不可用，回退离线分层 */
+          llmWarn = (L === 'en')
+            ? '⚠️ Local model unreachable — make sure Ollama is running (ollama serve), a model is pulled, and OLLAMA_ORIGINS allows this site. Answered offline instead.'
+            : '⚠️ 本地模型未连接：请确认本机已运行 Ollama（ollama serve）、已拉取模型，并设置 OLLAMA_ORIGINS 放行本站。已改用离线检索作答。';
+        }
       }
     }
 
@@ -353,18 +357,20 @@
       var lead = (L === 'en')
         ? 'I\'m not fully sure which one you mean — to avoid a wrong answer, which of these are you asking about?'
         : '我不太确定你指的是哪一项，为避免答错，你想问的是下面哪个？';
-      return { text: lead, tag: 'clarify', conf: 'low', options: opts };
+      return { text: lead, tag: 'clarify', conf: 'low', options: opts, warn: llmWarn };
     }
 
     // ⑤ 单一弱命中 → 标注「不确定」并给出原文
     if (diag && diag.bestDoc && R && diag.final >= R.THRESH) {
       var d2 = diag.bestDoc;
       var hedge = (L === 'en') ? '（low confidence — quoted from the private docs, please verify）\n' : '（不确定，以下摘自私有文档，仅供参考）\n';
-      return { text: hedge + ((L === 'en' ? d2.a_en : d2.a_zh) || d2.a_zh), tag: 'rag', src: d2.title, conf: 'low' };
+      return { text: hedge + ((L === 'en' ? d2.a_en : d2.a_zh) || d2.a_zh), tag: 'rag', src: d2.title, conf: 'low', warn: llmWarn };
     }
 
     // ⑥ 兑底：超出华珍资料范围 → 只给检索链接，绝不编造
-    return await abstainOrExternal(query, L);
+    var r6 = await abstainOrExternal(query, L);
+    if (llmWarn) r6.warn = llmWarn;
+    return r6;
   }
 
   async function abstainOrExternal(query, L) {
@@ -632,6 +638,9 @@
     if (meta.tag && TAGS[meta.tag]) {
       var cls = 'hh-src' + (meta.tag === 'guard' ? ' hh-src-guard' : '') + (meta.tag === 'llm' ? ' hh-src-llm' : '');
       col.appendChild(el('div', cls, TAGS[meta.tag][L] + (meta.src ? ' · ' + meta.src : '') + (meta.conf === 'low' ? (L === 'en' ? ' · low confidence' : ' · 低置信') : '')));
+    }
+    if (meta.warn) {
+      col.appendChild(el('div', 'hh-warn', meta.warn));
     }
     if (meta.options && meta.options.length) {
       var wrap = el('div', 'hh-opts');

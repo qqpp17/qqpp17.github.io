@@ -3,9 +3,9 @@
   "id": "identity",
   "title": "华珍是谁",
   "source": "个人介绍",
-  "content": "潘华珍 Huaizhen Pan 广州软件学院 网络工程 本科生 AI应用开发方向 常驻深圳 担任班长 花花的主人 个人问答助手",
-  "a_zh": "华珍（潘华珍 / Huaizhen Pan）是广州软件学院网络工程专业的本科生，方向是 AI 应用开发，常驻深圳，也担任班长。",
-  "a_en": "Huaizhen Pan is a Network Engineering undergraduate at Guangzhou Software Institute, focused on AI application development, based in Shenzhen, and serves as class monitor."
+  "content": "潘华珍 Huaizhen Pan 广州软件学院 网络工程 本科生 AI应用开发方向 现居广州 担任班长 花花的主人 个人问答助手",
+  "a_zh": "华珍（潘华珍 / Huaizhen Pan）是广州软件学院网络工程专业的本科生，方向是 AI 应用开发，现居广州，也担任班长。",
+  "a_en": "Huaizhen Pan is a Network Engineering undergraduate at Guangzhou Software Institute, focused on AI application development, based in Guangzhou, and serves as class monitor."
  },
  {
   "id": "education",
@@ -140,8 +140,8 @@
   "title": "所在城市",
   "source": "个人介绍",
   "content": "城市 在哪 所在地 现居 深圳 city location based",
-  "a_zh": "华珍目前在深圳。",
-  "a_en": "Huaizhen is currently based in Shenzhen."
+  "a_zh": "华珍目前现居广州。",
+  "a_en": "Huaizhen is currently based in Guangzhou."
  },
  {
   "id": "focus",
