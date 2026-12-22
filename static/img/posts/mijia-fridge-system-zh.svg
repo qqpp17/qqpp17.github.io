@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="375" viewBox="0 0 900 375" role="img" aria-label="实体冰箱三层系统框架：用户与App层、硬件系统层、履约体系层">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b8cff"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="373" rx="10" fill="#0b0e14" stroke="#1f2733"/>
+  <text x="28" y="38" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="19" font-weight="600">实体冰箱的三层系统框架</text>
+  <rect x="60" y="70" width="780" height="76" rx="6" fill="#101620" stroke="#1f2733"/>
+  <rect x="60" y="70" width="4" height="76" rx="2" fill="#6b8cff"/>
+  <text x="84" y="101" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">用户与 App 层</text>
+  <text x="84" y="126" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">产品外观 · 温控设定 · 食材管理 · 设备联动</text>
+  <text x="822" y="115" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="400" text-anchor="end">用户可见</text>
+  <line x1="450" y1="148" x2="450" y2="156" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="60" y="160" width="780" height="76" rx="6" fill="#101620" stroke="#1f2733"/>
+  <rect x="60" y="160" width="4" height="76" rx="2" fill="#6b8cff"/>
+  <text x="84" y="191" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">硬件系统层</text>
+  <text x="84" y="216" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">压缩机 · 蒸发器 · 风机 · 风门 · 传感器 · 离子净化模块</text>
+  <text x="822" y="205" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="400" text-anchor="end">硬件支撑</text>
+  <line x1="450" y1="238" x2="450" y2="246" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="60" y="250" width="780" height="76" rx="6" fill="#101620" stroke="#1f2733"/>
+  <rect x="60" y="250" width="4" height="76" rx="2" fill="#6b8cff"/>
+  <text x="84" y="281" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">履约体系层</text>
+  <text x="84" y="306" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">代工制造 · 品质检验 · 物流安装 · 售后网点</text>
+  <text x="822" y="295" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="400" text-anchor="end">体验短板常在此层</text>
+  <text x="60" y="350" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">迁移到硬件时最需要修正的，是最底层的制造一致性与上门服务</text>
+</svg>

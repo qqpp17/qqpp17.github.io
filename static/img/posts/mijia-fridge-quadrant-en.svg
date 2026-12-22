@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="Market size versus growth rate quadrant with refrigerators in the low-growth, large-market quadrant">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b8cff"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="428" rx="10" fill="#0b0e14" stroke="#1f2733"/>
+  <text x="28" y="38" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="19" font-weight="600">Market size × growth-rate quadrant</text>
+  <rect x="461" y="216" width="339" height="144" fill="#141d3a" opacity="0.55" stroke="#6b8cff" stroke-width="1.5"/>
+  <line x1="120" y1="70" x2="120" y2="360" stroke="#6b7a90" stroke-width="1.5"/>
+  <line x1="120" y1="360" x2="800" y2="360" stroke="#6b7a90" stroke-width="1.5"/>
+  <line x1="460" y1="70" x2="460" y2="360" stroke="#1f2733" stroke-dasharray="5 5"/>
+  <line x1="120" y1="215" x2="800" y2="215" stroke="#1f2733" stroke-dasharray="5 5"/>
+  <text x="140" y="112" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">High growth · Small</text>
+  <text x="140" y="136" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">Future stars</text>
+  <text x="480" y="112" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">High growth · Large</text>
+  <text x="480" y="136" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">Big players compete</text>
+  <text x="140" y="250" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">Low growth · Small</text>
+  <text x="140" y="274" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">Declining segments</text>
+  <text x="480" y="250" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" text-anchor="start">Low growth · Large</text>
+  <text x="480" y="274" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">Mature, replacement-driven</text>
+  <circle cx="700" cy="325" r="6" fill="#6b8cff"/>
+  <text x="690" y="302" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="end">Refrigerators: 2025 retail value -11.5%</text>
+  <text x="690" y="345" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="400" text-anchor="end">Volume -8.6%, competing for existing demand</text>
+  <text x="460" y="390" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="400" text-anchor="middle">Market size →</text>
+  <text x="46" y="215" fill="#9aa7b8" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" text-anchor="middle" transform="rotate(-90 46 215)">Growth rate ↑</text>
+  <text x="28" y="415" fill="#6b7a90" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="400" text-anchor="start">Source: AVC estimates (2025)</text>
+</svg>

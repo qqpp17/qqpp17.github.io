@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinClean Demo</title>
+  <style>
+    :root{--bg:#0b0e14;--panel:#10151d;--line:#232a36;--fg:#e8edf3;--muted:#9aa7b6;--dim:#6f7d90;--accent:#6b8cff;--ok:#4cc38a;--warn:#f0b45c;--err:#f07178;--radius:8px;--font:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+    *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:13px;line-height:1.6}
+    body{padding:14px}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);background:#0f141c;border-radius:var(--radius);margin-bottom:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(76,195,138,.12)}
+    .muted{color:var(--muted);font-size:12px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    button{font:inherit;font-size:12px;color:var(--fg);background:#151b25;border:1px solid var(--line);padding:7px 12px;border-radius:6px;cursor:pointer}
+    button:hover{border-color:#3a4660} button.primary{background:#18213a;border-color:#3550a8;color:#dbe5ff}
+    button:disabled{opacity:.5;cursor:default}
+    .grid{display:grid;grid-template-columns:280px 1fr;gap:12px}
+    .panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);min-width:0}
+    .ph{padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+    .pb{padding:12px}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .kpi{padding:10px;border:1px solid var(--line);border-radius:6px;background:#0d121a}
+    .kpi .n{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .l{font-size:11px;color:var(--muted);margin-top:2px}
+    .kpi.good .n{color:var(--ok)} .kpi.warn .n{color:var(--warn)} .kpi.err .n{color:var(--err)}
+    .tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .tab{padding:6px 10px;border-radius:5px;font-size:12px;color:var(--muted);cursor:pointer;border:1px solid transparent;background:transparent}
+    .tab.active{color:var(--fg);background:#151c28;border-color:var(--line)}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:8px 10px;border-bottom:1px solid #1a212c;text-align:left;vertical-align:top}
+    th{color:var(--muted);font-weight:500;white-space:nowrap}
+    .status{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;border:1px solid}
+    .s-clean{color:#7ed9ad;border-color:#275341;background:#10231c}.s-repaired{color:#8fb4ff;border-color:#2f4578;background:#121a2b}
+    .s-rejected{color:#f2a0a5;border-color:#6a2f36;background:#241216}.s-dup{color:#f0c98a;border-color:#6a5225;background:#241d10}
+    .lvl{font-family:var(--mono);font-size:11px}.lvl.err{color:var(--err)} .lvl.warn{color:var(--warn)}
+    .log{font-family:var(--mono);font-size:11px;line-height:1.8;color:#c8d3e0;background:#0a0f16;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
+    .agent-list{display:flex;flex-direction:column;gap:8px}
+    .agent{padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#0d121a}
+    .agent-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}
+    .agent-name{font-size:12px;font-weight:600}.agent-meta{font-size:11px;color:var(--muted)}
+    .pill{font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+    .pill.done{color:var(--ok);border-color:#275341;background:#10231c}.pill.run{color:#8fb4ff;border-color:#2f4578;background:#121a2b}
+    .pill.wait{color:var(--dim)}
+    .foot{margin-top:10px;font-size:11px;color:var(--dim)}
+    .hide{display:none}
+    @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div>
+      <div class="brand"><span class="dot" id="dot"></span>FinClean 财务凭证清洗平台 <span class="muted">· 效果演示</span></div>
+      <div class="muted" id="subtitle">基于 sample/财务凭证样例数据.csv 的前端模拟（不连接后端）</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btnLoad">1. 载入样例</button>
+      <button id="btnClean" disabled>2. 执行清洗</button>
+      <button id="btnAgent" disabled>3. 多 Agent 分析</button>
+      <button id="btnReset">重置</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ph"><span>清洗概览</span><span id="batchMeta" class="muted">未导入</span></div>
+      <div class="pb">
+        <div class="kpis">
+          <div class="kpi"><div class="n" id="kTotal">0</div><div class="l">原始行数</div></div>
+          <div class="kpi good"><div class="n" id="kValid">0</div><div class="l">有效行 (CLEAN+REPAIRED)</div></div>
+          <div class="kpi err"><div class="n" id="kReject">0</div><div class="l">拒绝行</div></div>
+          <div class="kpi warn"><div class="n" id="kDup">0</div><div class="l">重复行</div></div>
+          <div class="kpi warn"><div class="n" id="kIssue">0</div><div class="l">问题总数</div></div>
+          <div class="kpi"><div class="n" id="kTime">0 ms</div><div class="l">清洗耗时</div></div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="ph" style="padding:0 0 8px 0;border:none;margin-bottom:8px"><span>Agent 看板</span><span class="muted" id="agentState">待运行</span></div>
+          <div class="agent-list" id="agentList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="clean">清洗结果</button>
+        <button class="tab" data-tab="issues">异常明细</button>
+        <button class="tab" data-tab="trace">协作轨迹</button>
+      </div>
+      <div class="pb" id="tab-clean">
+        <table>
+          <thead><tr><th>行号</th><th>凭证号</th><th>日期</th><th>科目</th><th>借方</th><th>贷方</th><th>状态</th></tr></thead>
+          <tbody id="cleanBody"><tr><td colspan="7" class="muted">请先载入样例数据。</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pb hide" id="tab-issues">
+        <table>
+          <thead><tr><th>行号</th><th>级别</th><th>规则</th><th>问题说明</th></tr></thead>
+          <tbody id="issueBody"><tr><td colspan="4" class="muted">执行清洗后显示异常。</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pb hide" id="tab-trace">
+        <div class="log" id="traceLog">等待多 Agent 运行...</div>
+      </div>
+      <div class="foot" style="padding:0 12px 12px">演示数据取自仓库 sample 文件的真实清洗结果（25 行 / 40 问题 / 46ms）。真实项目支持上传 Excel/CSV、规则配置、导出三份报表与 Ollama 模型接入。</div>
+    </div>
+  </div>
+
+<script>
+const sampleRows = [
+  {row:2,no:'V-202603-001',date:'2026-03-01',sub:'1001 库存现金',debit:'12000.00',credit:'',status:'REPAIRED',note:'日期/金额已规范化'},
+  {row:3,no:'V-202603-001',date:'2026-03-01',sub:'6602 管理费用',debit:'',credit:'12000.00',status:'CLEAN',note:''},
+  {row:4,no:'V-202603-002',date:'2026-03-02',sub:'1002 银行存款',debit:'3500.50',credit:'',status:'REPAIRED',note:'金额 ¥3,500.50 解析'},
+  {row:5,no:'V-202603-002',date:'2026-03-02',sub:'6001 主营业务收入',debit:'',credit:'3500.50',status:'CLEAN',note:''},
+  {row:6,no:'V-202603-003',date:'2026-03-03',sub:'2221 应交税费',debit:'',credit:'',status:'REJECTED',note:'借贷同空'},
+  {row:7,no:'V-202603-004',date:'2026-03-04',sub:'6601 销售费用',debit:'880.00',credit:'880.00',status:'REJECTED',note:'借贷同填'},
+  {row:8,no:'V-202603-005',date:'2026-03-05',sub:'1002 银行存款',debit:'1500000.00',credit:'',status:'REPAIRED',note:'大额预警'},
+  {row:9,no:'V-202603-005',date:'2026-03-05',sub:'6001 主营业务收入',debit:'',credit:'1499000.00',status:'REPAIRED',note:'凭证借贷不平'},
+  {row:10,no:'V-202603-006',date:'(非法)',sub:'1403 原材料',debit:'abc',credit:'',status:'REJECTED',note:'日期/金额无法解析'},
+  {row:11,no:'V-202603-007',date:'2026-03-07',sub:'A001 科目编码错误',debit:'200.00',credit:'',status:'REPAIRED',note:'科目编码格式 WARN'},
+  {row:12,no:'V-202603-008',date:'2026-03-08',sub:'1001 库存现金',debit:'500.00',credit:'',status:'DUPLICATE',note:'与第 13 行重复'},
+  {row:13,no:'V-202603-008',date:'2026-03-08',sub:'1001 库存现金',debit:'500.00',credit:'',status:'REPAIRED',note:'重复组主行保留标记'},
+];
+const issues = [
+  {row:2,level:'WARN',rule:'R03/R04',msg:'全角/千分位金额已规范化为 12000.00；日期统一为 2026-03-01'},
+  {row:6,level:'ERROR',rule:'R05',msg:'借方与贷方同时为空，无法判定方向，行已拒绝'},
+  {row:7,level:'ERROR',rule:'R05',msg:'借方与贷方同时有值，行已拒绝'},
+  {row:8,level:'WARN',rule:'R09',msg:'单笔金额 1,500,000.00 超过阈值 1,000,000.00'},
+  {row:9,level:'WARN',rule:'R08',msg:'凭证 V-202603-005 借贷差额 1000.00，超过允许误差 0.01'},
+  {row:10,level:'ERROR',rule:'R02/R04',msg:'日期“2026/3/32”无法解析；金额“abc”无法解析'},
+  {row:11,level:'WARN',rule:'R07',msg:'科目编码“A001”不匹配正则 ^\\d{4}(\\d{2}){0,2}$'},
+  {row:12,level:'WARN',rule:'R06',msg:'与行 13 命中重复键（日期+凭证号+科目+金额），标记为 DUPLICATE'},
+];
+const agents = [
+  {name:'ImportAgent', role:'导入核对', tool:'verifyImport'},
+  {name:'CleanerAgent', role:'清洗执行', tool:'runCleaning'},
+  {name:'DiagnosticsAgent', role:'异常归因', tool:'listIssues / explainIssue'},
+  {name:'AnalystAgent', role:'统计分析', tool:'getOverview / getReport'},
+  {name:'ReporterAgent', role:'报告汇总', tool:'getExportPaths / summarize'},
+];
+
+let cleaned = false;
+const $ = id => document.getElementById(id);
+function setKpis(state){
+  $('kTotal').textContent = state.total; $('kValid').textContent = state.valid;
+  $('kReject').textContent = state.reject; $('kDup').textContent = state.dup;
+  $('kIssue').textContent = state.issue; $('kTime').textContent = state.time;
+  $('batchMeta').textContent = state.meta;
+}
+function renderAgents(active=-1, done=-1){
+  $('agentList').innerHTML = agents.map((a,i)=>{
+    const st = i <= done ? ['done','COMPLETED'] : i === active ? ['run','RUNNING'] : ['wait','PENDING'];
+    return `<div class="agent"><div class="agent-top"><div><div class="agent-name">${a.name}</div><div class="agent-meta">${a.role} · ${a.tool}</div></div><span class="pill ${st[0]}">${st[1]}</span></div></div>`;
+  }).join('');
+}
+function statusPill(s){
+  const m={CLEAN:['s-clean','CLEAN'],REPAIRED:['s-repaired','REPAIRED'],REJECTED:['s-rejected','REJECTED'],DUPLICATE:['s-dup','DUPLICATE']};
+  const x=m[s]||['','s']; return `<span class="status ${x[0]}">${x[1]}</span>`;
+}
+function renderRows(){
+  $('cleanBody').innerHTML = sampleRows.map(r=>`<tr><td>${r.row}</td><td>${r.no}</td><td>${r.date}</td><td>${r.sub}</td><td>${r.debit}</td><td>${r.credit}</td><td>${statusPill(r.status)}</td></tr>`).join('')
+    + `<tr><td colspan="7" class="muted">… 共 25 行，展示代表性 12 行（含 CLEAN / REPAIRED / REJECTED / DUPLICATE）。</td></tr>`;
+}
+function renderIssues(){
+  $('issueBody').innerHTML = issues.map(i=>`<tr><td>${i.row}</td><td><span class="lvl ${i.level==='ERROR'?'err':'warn'}">${i.level}</span></td><td>${i.rule}</td><td>${i.msg}</td></tr>`).join('')
+    + `<tr><td colspan="4" class="muted">… 共 40 条（ERROR 7 / WARN 8 / INFO 25），此处展示代表性 8 条。</td></tr>`;
+}
+function log(line){ const el=$('traceLog'); el.textContent += (el.textContent && el.textContent !== '等待多 Agent 运行...' ? '\n' : '') + line; el.scrollTop = el.scrollHeight; }
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+  ['clean','issues','trace'].forEach(n=>$('tab-'+n).classList.toggle('hide', n!==name));
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+
+$('btnLoad').onclick = ()=>{
+  setKpis({total:25,valid:0,reject:0,dup:0,issue:0,time:'0 ms',meta:'batch #1 · 财务凭证样例数据.csv'});
+  $('cleanBody').innerHTML = '<tr><td colspan="7" class="muted">样例已导入（25 行）。点击“执行清洗”。</td></tr>';
+  $('issueBody').innerHTML = '<tr><td colspan="4" class="muted">尚未清洗。</td></tr>';
+  $('traceLog').textContent = '等待多 Agent 运行...';
+  $('btnClean').disabled = false; $('btnAgent').disabled = true; cleaned = false;
+  renderAgents(-1,-1); $('agentState').textContent = '待运行'; $('subtitle').textContent = '已载入样例批次 #1（25 行）';
+};
+$('btnClean').onclick = ()=>{
+  setKpis({total:25,valid:19,reject:5,dup:1,issue:40,time:'46 ms',meta:'batch #1 · CLEANED'});
+  renderRows(); renderIssues(); cleaned = true; $('btnAgent').disabled = false; switchTab('clean');
+  $('subtitle').textContent = '清洗完成：有效 19 / 拒绝 5 / 重复 1 / 问题 40（ERROR 7, WARN 8）';
+};
+$('btnReset').onclick = ()=>{
+  setKpis({total:0,valid:0,reject:0,dup:0,issue:0,time:'0 ms',meta:'未导入'});
+  $('cleanBody').innerHTML = '<tr><td colspan="7" class="muted">请先载入样例数据。</td></tr>';
+  $('issueBody').innerHTML = '<tr><td colspan="4" class="muted">执行清洗后显示异常。</td></tr>';
+  $('traceLog').textContent = '等待多 Agent 运行...'; $('btnClean').disabled = true; $('btnAgent').disabled = true;
+  renderAgents(-1,-1); $('agentState').textContent = '待运行'; cleaned=false; switchTab('clean');
+  $('subtitle').textContent = '基于 sample/财务凭证样例数据.csv 的前端模拟（不连接后端）';
+};
+$('btnAgent').onclick = async ()=>{
+  if(!cleaned) return;
+  $('btnAgent').disabled = true; switchTab('trace'); $('traceLog').textContent = '';
+  $('agentState').textContent = '运行中';
+  const plan = ['ImportAgent 核对批次与原始行','CleanerAgent 执行清洗并生成报告','DiagnosticsAgent 归因异常与拒绝行','AnalystAgent 读取统计概览','ReporterAgent 汇总结论与导出路径'];
+  log('[Coordinator] Plan-and-Execute：生成 5 步计划');
+  plan.forEach((p,i)=>log(`  ${i+1}. ${p}`));
+  const thoughts = [
+    ['verifyImport','batch #1 共 25 行，字段齐全，进入清洗。'],
+    ['runCleaning','清洗完成：valid=19 rejected=5 duplicate=1 issues=40 elapsed=46ms。'],
+    ['listIssues','ERROR 7（日期/金额解析失败、借贷同填同空）；WARN 8（大额、借贷不平、编码格式、重复）。'],
+    ['getOverview','按科目/部门聚合完成；仅统计 CLEAN+REPAIRED 行；缓存键 stats:batch:1 命中策略已就绪。'],
+    ['getExportPaths','已生成 cleaned/issues/report 三份 Excel；结论已限定在工具事实范围内。']
+  ];
+  for(let i=0;i<agents.length;i++){
+    renderAgents(i,i-1);
+    log(`\n[${agents[i].name}] THOUGHT  需要确认${agents[i].role}相关事实。`);
+    await new Promise(r=>setTimeout(r, 450));
+    log(`[${agents[i].name}] ACTION   ${thoughts[i][0]}(batchId=1)`);
+    await new Promise(r=>setTimeout(r, 350));
+    log(`[${agents[i].name}] OBSERVE  ${thoughts[i][1]}`);
+    log(`[${agents[i].name}] REFLECT  信息充分，提交事实。`);
+    renderAgents(-1,i);
+  }
+  log('\n[Coordinator] 反思：所有计划步骤已完成，无需补步。');
+  log('[Coordinator] 最终结论：样例批次 25 行中 19 行可入账（含修复），5 行被拒绝，1 行重复；主要风险为非法日期/金额与借贷方向错误，建议修正源文件后重新导入。');
+  $('agentState').textContent = 'COMPLETED';
+  $('btnAgent').disabled = false;
+};
+
+renderAgents(-1,-1);
+</script>
+</body>
+</html>

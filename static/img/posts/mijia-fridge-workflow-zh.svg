@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="冰箱核心业务流程：选型号、下单、国补申领、配送、验机、使用、报修质保">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b8cff"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="198" rx="10" fill="#0b0e14" stroke="#1f2733"/>
+  <text x="28" y="38" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="19" font-weight="600">冰箱核心业务流程：七个环节</text>
+  <rect x="28" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="84" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">01</text>
+  <text x="84" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">线上选型号</text>
+  <line x1="142" y1="113" x2="146" y2="113" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="152" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="208" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">02</text>
+  <text x="208" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">下单</text>
+  <line x1="266" y1="113" x2="270" y2="113" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="276" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="332" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">03</text>
+  <text x="332" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">国补申领</text>
+  <line x1="390" y1="113" x2="394" y2="113" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="400" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="456" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">04</text>
+  <text x="456" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">配送入户</text>
+  <line x1="514" y1="113" x2="518" y2="113" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="524" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="580" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">05</text>
+  <text x="580" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">静置验机</text>
+  <line x1="638" y1="113" x2="642" y2="113" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="648" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="704" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">06</text>
+  <text x="704" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">日常使用</text>
+  <line x1="762" y1="113" x2="766" y2="113" stroke="#6b8cff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="772" y="80" width="112" height="66" rx="6" fill="#101620" stroke="#1f2733"/>
+  <text x="828" y="72" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="10" font-weight="400" text-anchor="middle">07</text>
+  <text x="828" y="108" fill="#e6edf3" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" text-anchor="middle">报修质保</text>
+  <text x="28" y="175" fill="#6b8cff" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" text-anchor="start">选型号信息密度最高 · 验机决定维权成本 · 售后是口碑分化主因</text>
+</svg>
