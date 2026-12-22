@@ -1,7 +1,7 @@
 /* 花花智能体 · 纯前端个人信息问答助手（交互参考知乎「看山」）
  * - 右下角圆形悬浮按钮，点击原地变形成 ✕，面板从该角弹性生长
  * - 空状态给「你可能想问」建议卡片，开口后卡片让位给对话
- * - 每次刷新自动弹出，内置结构化知识库 + 关键词意图匹配
+ * - 仅首页自动弹出，其他页面默认收起（点右下角悬浮按钮随时打开）
  * - 中英双语、明暗主题自适应、不上传任何数据
  */
 (function (global) {
@@ -545,6 +545,7 @@
     panel.id = 'hhPanel';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', STR[lang()].title);
+    panel.setAttribute('aria-hidden', 'true');
 
     var head = el('header', 'hh-head');
     head.appendChild(avatarImg('hh-avatar'));
@@ -743,7 +744,10 @@
     if ('addEventListener' in global) global.addEventListener('huahua:rag', updateStatus);
     if (global.HuahuaLLM && global.HuahuaLLM.subscribe) { global.HuahuaLLM.subscribe(updateLlmUI); }
     if (global.HuahuaMCP && global.HuahuaMCP.subscribe) { global.HuahuaMCP.subscribe(updateLlmUI); }
-    setTimeout(open, reduceMotion() ? 0 : 700); // 每次刷新自动弹出
+    // 仅首页自动弹出；其他页面默认收起，由用户点击悬浮按钮打开
+    if (document.documentElement.getAttribute('data-page') === 'home') {
+      setTimeout(open, reduceMotion() ? 0 : 700);
+    }
     if ('MutationObserver' in global) {
       new MutationObserver(refreshChrome).observe(document.documentElement, {
         attributes: true, attributeFilter: ['data-lang']
