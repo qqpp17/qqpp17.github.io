@@ -1,5 +1,15 @@
 # 荣誉奖项（荣誉页 / 经历页 / 首页共用）
 # 按获奖时间倒序排列。level: 省级 / 市级/区级 / 校级 / 院级；type: 集体 / 个人
+- date: '2026.12'
+  level: 市级
+  type: 集体
+  title: 东莞市 2026 年工业 AI 应用创新挑战“百景大赛” 优胜奖
+  team: 嘉世科技团队（吴笠华、潘华珍、吴子明、杨庞霖、曾鑫怡；指导老师：罗恒、唐晓波）
+  issuer: 东莞市科学技术局
+  img: /img/honors/baijing-ai-winner.jpg
+  title_en: "Dongguan 2026 Industrial AI Application Innovation Challenge “Hundred Scenarios Competition” — Overall Winner Award"
+  team_en: "Jiashi Technology Team (Wu Lihua, Pan Huaizhen, Wu Ziming, Yang Panglin, Zeng Xinyi; advisors: Luo Heng, Tang Xiaobo)"
+  issuer_en: Dongguan Science and Technology Bureau
 - date: '2026.11'
   level: 省级
   type: 个人
