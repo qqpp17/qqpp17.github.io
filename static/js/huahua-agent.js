@@ -91,8 +91,8 @@
     },
     {
       keys: ['荣誉', '获奖', '奖项', '传智杯', '奖', 'honor', 'award', 'prize'],
-      zh: '荣誉奖项共 28 项，例如：第九届传智杯程序设计挑战赛省赛三等奖、第十五届「挑战杯」广东创业计划竞赛省赛铜奖、网络空间安全学院优秀学生干部、班级学习标兵等。完整时间线在「经历 / 荣誉」页。',
-      en: '28 honors in total, e.g. 9th Chuanzhi Cup Programming Challenge (provincial, 3rd prize), 15th "Challenge Cup" Guangdong Entrepreneurship Plan (provincial, bronze), Outstanding Student Cadre of the School of Cyberspace Security, Class Study Model, and more. Full timeline on the Experience / Honors page.'
+      zh: '荣誉奖项共 43 项（含专科与本科阶段），例如：第九届传智杯程序设计挑战赛省赛三等奖、第十五届「挑战杯」广东创业计划竞赛省赛铜奖、广东省职业院校技能大赛 Web 应用软件开发二等奖、网络空间安全学院优秀学生干部、班级学习标兵等。完整时间线在「经历 / 荣誉」页。',
+      en: '43 honors in total (junior college & undergraduate), e.g. 9th Chuanzhi Cup Programming Challenge (provincial, 3rd prize), 15th "Challenge Cup" Guangdong Entrepreneurship Plan (provincial, bronze), Guangdong Vocational College Skills Competition — Web Application Development (2nd prize), Outstanding Student Cadre of the School of Cyberspace Security, Class Study Model, and more. Full timeline on the Experience / Honors page.'
     },
     {
       keys: ['链接', '地址', '主页', 'github 链接', 'csdn 链接', 'github 地址', 'csdn 地址', 'url', 'homepage', '网址'],
