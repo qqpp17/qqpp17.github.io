@@ -7,6 +7,7 @@ role: "Solo full-stack · web service + model inference + visualization"
 period: "2026.12"
 featured: true
 weight: 2
+repo: "https://github.com/qqpp17/malicious-traffic-detector"
 ---
 
 ## Background
@@ -49,4 +50,4 @@ The final deliverable of the *Web Application Development Practicum*: a **runnab
 
 - Training data is **synthetic**, generated to match the feature distribution of public intrusion-detection datasets — it contains no real user traffic or personal data; because synthetic classes are cleanly separated, real-world accuracy will be lower than reported
 - The default `admin` / `analyst` accounts are for local demo only; change passwords and set `SESSION_SECRET` before any shared deployment
-- This is a course practicum project for teaching and traffic-feature research; the code repository is not public
+- This is a course practicum project for teaching and traffic-feature research; the code is open-sourced at [github.com/qqpp17/malicious-traffic-detector](https://github.com/qqpp17/malicious-traffic-detector)

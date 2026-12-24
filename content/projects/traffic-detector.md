@@ -13,6 +13,7 @@ title_en: "Malicious Traffic Detection System — Node.js + Express + Machine Le
 summary_en: "A runnable web system for malicious network-traffic detection: Node.js + Express for the web service, Python + scikit-learn for Random-Forest inference, SQLite for persistence. It separates normal traffic from 5 attack classes and offers online detection, CSV batch detection, explainable results, history, a stats dashboard and user/role management."
 role_en: "Solo full-stack · web service + model inference + visualization"
 period_en: "2026.12"
+repo: "https://github.com/qqpp17/malicious-traffic-detector"
 ---
 
 ## 项目背景
@@ -55,4 +56,4 @@ period_en: "2026.12"
 
 - 训练数据为**按公开入侵检测数据集特征分布合成的示例数据**，不含真实用户流量或个人信息；合成数据类别边界较清晰，真实网络环境下准确率会低于报告值
 - 默认 `admin` / `analyst` 账号仅用于本地演示，部署到共享环境前必须改密并设置 `SESSION_SECRET`
-- 本项目为课程实训作品，用于教学与流量特征研究，未公开代码仓库
+- 本项目为课程实训作品，用于教学与流量特征研究，代码已开源：[github.com/qqpp17/malicious-traffic-detector](https://github.com/qqpp17/malicious-traffic-detector)
