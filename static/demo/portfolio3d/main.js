@@ -401,7 +401,9 @@ function addDynamicProp(type, x, z) {
     homeX: x, homeZ: z,
     radius,
     height,
-    knocked: false
+    knocked: false,
+    resting: false,
+    restY: 0
   });
 }
 
@@ -1059,6 +1061,8 @@ function resetWorld() {
     prop.vx = prop.vy = prop.vz = 0;
     prop.spinX = prop.spinZ = 0;
     prop.knocked = false;
+    prop.resting = false;
+    prop.restY = 0;
     prop.mesh.position.set(prop.x, 0, prop.z);
     prop.mesh.rotation.set(0, 0, 0);
   });
@@ -1235,13 +1239,18 @@ function updateProps(dt) {
       const dx = car.x - prop.x;
       const dz = car.z - prop.z;
       const distance = Math.hypot(dx, dz);
-      if (distance < prop.radius + 1.45 && car.y < prop.height + 0.4 && Math.abs(car.speed) > 2) {
-        const push = Math.max(3, Math.abs(car.speed) * 0.85);
-        const nx = distance > 0.01 ? dx / distance : 0;
-        const nz = distance > 0.01 ? dz / distance : 1;
-        prop.vx = Math.sin(car.angle) * push + nx * 3;
-        prop.vz = Math.cos(car.angle) * push + nz * 3;
-        prop.vy = 3.5 + Math.min(3, Math.abs(car.speed) * 0.12);
+      const fwdX = Math.sin(car.angle);
+      const fwdZ = Math.cos(car.angle);
+      const toPropX = distance > 0.01 ? -dx / distance : 0;
+      const toPropZ = distance > 0.01 ? -dz / distance : 1;
+      const facing = fwdX * toPropX + fwdZ * toPropZ;
+      if (distance < prop.radius + 1.05 && car.y < prop.height + 0.4 && Math.abs(car.speed) > 2.5 && facing > 0.15) {
+        const push = Math.max(2.4, Math.abs(car.speed) * 0.7);
+        const nx = toPropX;
+        const nz = toPropZ;
+        prop.vx = fwdX * push + nx * 2.2;
+        prop.vz = fwdZ * push + nz * 2.2;
+        prop.vy = 2.2 + Math.min(2.2, Math.abs(car.speed) * 0.09);
         prop.spinX = (random() - 0.5) * 10;
         prop.spinZ = (random() - 0.5) * 10;
         prop.knocked = true;
@@ -1254,6 +1263,7 @@ function updateProps(dt) {
       continue;
     }
 
+    if (prop.resting) continue;
     prop.vy -= 22 * dt;
     prop.x += prop.vx * dt;
     prop.z += prop.vz * dt;
@@ -1266,12 +1276,20 @@ function updateProps(dt) {
       prop.vz *= Math.exp(-4 * dt);
       prop.spinX *= 0.7;
       prop.spinZ *= 0.7;
+      if (prop.vy === 0 && Math.abs(prop.vx) + Math.abs(prop.vz) < 0.3) {
+        prop.resting = true;
+        prop.restY = prop.radius * 0.5;
+        prop.y = prop.restY;
+        prop.vx = prop.vz = 0;
+        prop.spinX = prop.spinZ = 0;
+        prop.mesh.position.set(prop.x, prop.restY, prop.z);
+      }
     }
     prop.x = THREE.MathUtils.clamp(prop.x, -HALF + 2, HALF - 2);
     prop.z = THREE.MathUtils.clamp(prop.z, -HALF + 2, HALF - 2);
     prop.mesh.position.set(prop.x, prop.y, prop.z);
-    prop.mesh.rotation.x += prop.spinX * dt;
-    prop.mesh.rotation.z += prop.spinZ * dt;
+    prop.mesh.rotation.x = THREE.MathUtils.clamp(prop.mesh.rotation.x + prop.spinX * dt, -1.4, 1.4);
+    prop.mesh.rotation.z = THREE.MathUtils.clamp(prop.mesh.rotation.z + prop.spinZ * dt, -1.4, 1.4);
   }
 }
 
@@ -1410,6 +1428,7 @@ function animate() {
 }
 
 window.__folio = { car, colliders: solidColliders, state, keys, startExperience };
+window.__props = props;
 
 /* ====== 面板折叠（欢迎卡 / 状态 HUD，localStorage 持久化） ====== */
 const foldPrefs = (() => {
