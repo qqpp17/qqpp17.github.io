@@ -4,7 +4,7 @@ Falls among rural elderly are often discovered too late, and dialect speech make
 
 ## Live Demo
 
-![Live demo](/img/projects/yikang-zhiyi-demo.gif)
+![Live demo](/img/projects/yikang-zhiyi-demo.gif?v=20261227)
 
 Captured on the uni-app H5 build: the floating AI entry and the Xiaohua health-assistant panel, reskinned in the Designeer catalog style (dot-grid canvas, hairline cards, monospace labels, restrained blue), streaming the six-stage decision chain with knowledge-base citations in offline acceptance mode.
 
