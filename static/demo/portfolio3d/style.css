@@ -349,3 +349,66 @@ button.active { background: var(--accent); color: #fff; }
 #status.folded > :not(.fold-btn) {
   display: none;
 }
+
+/* ====== 加载进度屏 ====== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(1200px 700px at 70% -10%, #ffe3d3 0%, transparent 60%),
+    linear-gradient(160deg, #fdf6f0 0%, #eef3fb 100%);
+  transition: opacity 0.6s ease;
+}
+
+#loader.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-inner {
+  text-align: center;
+  padding: 0 24px;
+}
+
+.loader-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
+
+.loader-name {
+  margin: 10px 0 26px;
+  font-size: clamp(34px, 7vw, 56px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #232a34;
+}
+
+.loader-bar {
+  width: min(320px, 74vw);
+  height: 6px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(35, 42, 52, 0.1);
+  overflow: hidden;
+}
+
+.loader-bar i {
+  display: block;
+  height: 100%;
+  width: 6%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8a4d, #ff6b3d);
+  transition: width 0.35s ease;
+}
+
+.loader-status {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #667184;
+}

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+if (window.__p3dProgress) window.__p3dProgress(35, '引擎就绪，正在搭建世界…');
 
 /* =========================================================
    可迁移配置区：替换这里的内容即可换成任意个人作品集
@@ -1369,6 +1370,7 @@ loadAchievements();
 camera.position.set(0, 8, -2);
 
 const clock = new THREE.Clock();
+let firstFrameDone = false;
 let minimapAccumulator = 0;
 
 function animate() {
@@ -1400,6 +1402,11 @@ function animate() {
   }
 
   renderer.render(scene, camera);
+
+  if (!firstFrameDone) {
+    firstFrameDone = true;
+    if (window.__p3dProgress) window.__p3dProgress(100, '加载完成，按任意键出发！');
+  }
 }
 
 window.__folio = { car, colliders: solidColliders, state, keys, startExperience };
@@ -1429,6 +1436,7 @@ function applyFold(card) {
   });
 });
 
+if (window.__p3dProgress) window.__p3dProgress(75, '世界已成型，渲染首帧…');
 drawMinimap();
 animate();
 
