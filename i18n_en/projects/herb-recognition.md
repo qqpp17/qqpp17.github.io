@@ -4,6 +4,12 @@ Final assignment for the "AI Cloud Development & Applications" course. The goal 
 
 > Positioning: an aid for identification, not a diagnostic tool. Output is an image-similarity reference only.
 
+## Live Demo
+
+![Live demo](/img/projects/herb-recognition-demo.gif)
+
+Captured locally with CPU inference: tab 1 loads a sample and recognizes it as mugwort (Top-1 30.15%) with Top-3 probability bars and a low-confidence hint; tab 2 shows training logs with loss/acc curves; tab 3 lists the 20-class dataset stats and checkpoint status.
+
 ## Dataset
 
 - 20 herb classes (Angelica, Mint, Bupleurum, Cangerzi, Dandelion, Gardenia, Ginseng, Heshouwu, Honeysuckle, Lotus Seed, Moneygrass, Ophiopogon, Perilla, Pinellia, Plantain, Radix Isatidis, Selfheal, Wormwood, Xiaoji, Agrimony)
