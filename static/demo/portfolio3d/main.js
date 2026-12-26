@@ -131,7 +131,11 @@ const state = {
   viewedBoards: new Set(),
   achievements: new Set(),
   activeBoard: null,
-  toastTimer: 0
+  toastTimer: 0,
+  offTrack: 0,
+  offWarn: 0,
+  gameOver: false,
+  runFrozen: false
 };
 
 const ACHIEVEMENTS = [
@@ -870,7 +874,7 @@ const KEY_MAP = {
 };
 
 window.addEventListener('keydown', event => {
-  if (!started) startExperience();
+  if (!started && !window.__folioLocked) startExperience();
   if (event.code === 'Escape' && !ui.modal.hidden) {
     closeModal();
     return;
@@ -893,7 +897,7 @@ window.addEventListener('keyup', event => {
   if (action) keys[action] = false;
 });
 
-if (ui.introScreen) ui.introScreen.addEventListener('pointerdown', startExperience);
+if (ui.introScreen) ui.introScreen.addEventListener('pointerdown', () => { if (!window.__folioLocked) startExperience(); });
 
 window.addEventListener('blur', () => {
   for (const key in keys) keys[key] = false;
@@ -1098,8 +1102,9 @@ ui.modal.addEventListener('click', event => {
    每帧更新逻辑
    ========================================================= */
 function updateCar(dt) {
-  const forward = started ? (keys.up ? 1 : 0) - (keys.down ? 1 : 0) : 0;
-  const steerInput = started ? (keys.left ? 1 : 0) - (keys.right ? 1 : 0) : 0;
+  const driving = started && !state.runFrozen;
+  const forward = driving ? (keys.up ? 1 : 0) - (keys.down ? 1 : 0) : 0;
+  const steerInput = driving ? (keys.left ? 1 : 0) - (keys.right ? 1 : 0) : 0;
   const boosting = Boolean(keys.boost && forward > 0 && car.boost > 1);
 
   if (boosting) {
@@ -1169,6 +1174,32 @@ function updateCar(dt) {
         if (car.speed * headingDot < 0) car.speed *= -0.35;
         else car.speed *= 0.4;
       }
+    }
+  }
+
+  /* ====== 赛道限制与世界边界 ====== */
+  if (driving) {
+    const R = ROAD_CENTER;
+    const HW = ROAD_HALF_WIDTH + 1.2;
+    const onRing = (Math.abs(Math.abs(car.x) - R) < HW && Math.abs(car.z) < R + HW) ||
+                   (Math.abs(Math.abs(car.z) - R) < HW && Math.abs(car.x) < R + HW);
+    const inPlaza = Math.abs(car.x) < R - ROAD_HALF_WIDTH && Math.abs(car.z) < R - ROAD_HALF_WIDTH;
+    if (!onRing && !inPlaza && car.grounded) {
+      car.speed *= Math.exp(-2.6 * dt);
+      state.offTrack += dt;
+      if (state.offTrack > 1.2 && state.offWarn <= 0) {
+        showToast('已离开赛道，正在减速！请回到道路');
+        state.offWarn = 5;
+      }
+      if (state.offTrack > 8) endRun('偏离赛道过久');
+    } else {
+      state.offTrack = Math.max(0, state.offTrack - dt * 2.5);
+    }
+    state.offWarn = Math.max(0, state.offWarn - dt);
+    if (Math.abs(car.x) > HALF - 4 || Math.abs(car.z) > HALF - 4) {
+      car.x = THREE.MathUtils.clamp(car.x, -HALF + 4, HALF - 4);
+      car.z = THREE.MathUtils.clamp(car.z, -HALF + 4, HALF - 4);
+      endRun('到达世界边界');
     }
   }
 
@@ -1427,7 +1458,39 @@ function animate() {
   }
 }
 
-window.__folio = { car, colliders: solidColliders, state, keys, startExperience };
+function endRun(reason) {
+  if (state.gameOver) return;
+  state.gameOver = true;
+  state.runFrozen = true;
+  keys.up = keys.down = keys.left = keys.right = keys.boost = keys.brake = false;
+  const stats = {
+    reason,
+    distance: Math.round(state.distanceDriven),
+    arches: state.archesPassed,
+    boards: state.viewedBoards.size,
+    knocked: state.knockedCount,
+    points: Math.max(5, Math.round(state.distanceDriven / 10 + state.archesPassed * 5 + state.viewedBoards.size * 5 + state.knockedCount * 2))
+  };
+  window.dispatchEvent(new CustomEvent('folio:gameover', { detail: stats }));
+}
+
+function startRun() {
+  state.distanceDriven = 0;
+  state.archesPassed = 0;
+  state.knockedCount = 0;
+  state.viewedBoards.clear();
+  state.boostTime = 0;
+  state.offTrack = 0;
+  state.offWarn = 0;
+  state.gameOver = false;
+  state.runFrozen = false;
+  arches.forEach(arch => { arch.passed = false; });
+  boards.forEach(board => { board.read = false; });
+  respawnCar();
+  startExperience();
+}
+
+window.__folio = { car, colliders: solidColliders, state, keys, startExperience, startRun, endRun };
 window.__props = props;
 
 /* ====== 面板折叠（欢迎卡 / 状态 HUD，localStorage 持久化） ====== */
