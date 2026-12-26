@@ -2,6 +2,12 @@
 
 A one-command data-dashboard environment demo, recreating the blue tech dashboard layout of uimaker.com page 3589. The goal was not a static mockup but a genuinely running pipeline — backend data serving → cache acceleration → frontend visualization → 3D globe → container orchestration: four services spun up together with Docker Compose, the page auto-refreshing every 15 seconds while metrics keep changing via a scheduled task.
 
+## Live Demo
+
+![Live demo](/img/projects/data-dashboard-demo.gif)
+
+Dashboard demo mode (badged “sample data”, top right): a Cesium 3D globe with device markers, live KPI rings, device/task status, alarm trend, runtime TOP-5 and warning summary charts.
+
 ## Stack & Architecture
 
 - **Backend** — Spring Boot 3.3.5 (Java 17) with `spring-boot-starter-web / jdbc / data-redis`, exposing `/api/dashboard/overview` plus cache-status and cache-clear endpoints

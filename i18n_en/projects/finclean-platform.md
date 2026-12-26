@@ -4,6 +4,12 @@ Financial transaction exports and voucher spreadsheets are usually messy: incons
 
 The core requirement here is: **cleaning must never overwrite raw data, and every change must trace back to its source row**. After a user uploads Excel or CSV, the system stores every raw row intact, then normalizes and validates row by row using enabled rules, and finally outputs cleaned vouchers, issue details, a cleaning report and statistics. Rules can be toggled and parameterized, and repeated runs never lose data.
 
+## Live Demo
+
+![Live demo](/img/projects/finclean-platform-demo.gif)
+
+Captured from the live demo: load the sample batch (25 rows) → run cleaning (19 valid / 5 rejected / 1 duplicate / 40 issues in 46 ms) → issue details → multi-agent ReAct trace (Import / Cleaner / Diagnostics / Analyst / Reporter completing one by one).
+
 ## Live demo
 
 Below is a **runnable front-end demo** (a static simulation based on the repo's sample data and real cleaning output — no backend connected). Try the flow: load sample → run cleaning → inspect issues → run multi-agent analysis.

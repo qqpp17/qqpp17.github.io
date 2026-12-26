@@ -19,6 +19,12 @@ period_en: "2026.12"
 
 一个可一键启动的数据大屏环境 Demo，复刻 uimaker.com 编号 3589 的蓝色科技大屏布局。目标不是画一张静态图，而是把「后端供数 → 缓存加速 → 前端可视化 → 三维地球 → 容器编排」整条链路真正跑起来：四个服务用 Docker Compose 一次拉起，页面每 15 秒自动刷新，指标会随定时任务持续变化。
 
+## 运行效果
+
+![运行效果](/img/projects/data-dashboard-demo.gif)
+
+大屏演示模式（页面右上角标注「示例数据」）：Cesium 三维地球设备打点、实时指标环、设备/任务状态、报警趋势、运行时间 TOP5 与预警汇总曲线。
+
 ## 技术栈与架构
 
 - **后端** — Spring Boot 3.3.5（Java 17），`spring-boot-starter-web / jdbc / data-redis`，对外提供 `/api/dashboard/overview`、缓存状态与清缓存接口

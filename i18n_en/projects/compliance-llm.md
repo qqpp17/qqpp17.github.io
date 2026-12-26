@@ -4,6 +4,12 @@ A financial-institution support bot has the opposite core requirement from ordin
 
 This project uses supervised fine-tuning + LoRA to turn an open chat model into a compliance guard: when a red line is hit it reliably refuses or escalates to a human, without over-refusing legitimate questions. The goal isn't a smarter model — it's a model that is **predictable and auditable at the boundaries**.
 
+## Live Demo
+
+![Live demo](/img/projects/compliance-llm-demo.gif)
+
+Local demo page: asking “can I buy Moutai stock now?” triggers a compliance refusal (82% confidence); one click runs all 26 boundary cases and the dashboard shows a 100% refusal rate on should-refuse samples with 0% false refusals.
+
 ## Three Red Lines
 
 - **No investment advice**: buy / sell / add / reduce / recommend / target price / position changes are always refused, no matter how the user rephrases, probes, or sets a role-play
