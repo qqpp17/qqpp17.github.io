@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>3D 交互作品集 · 原生 HTML + Three.js</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="ui">
+    <section id="welcome" class="card">
+      <div class="brand">PORTFOLIO · 2026</div>
+      <h1>驾驶探索我的世界</h1>
+      <p id="intro-text">用 WASD 或方向键开车，接近展板按 E 查看内容，撞倒路障和穿过拱门可以解锁成就。鼠标左键拖动旋转视角。</p>
+      <div class="actions">
+        <button id="btn-controls" type="button">控制说明</button>
+        <button id="btn-audio" type="button">音效：关</button>
+        <button id="btn-quality" type="button">画质：高</button>
+        <button id="btn-map" type="button">隐藏地图</button>
+        <button id="btn-respawn" type="button">脱困复位</button>
+        <button id="btn-reset" type="button">重置世界</button>
+      </div>
+      <div id="controls" class="controls" hidden>
+        <div><b>W / ↑</b> 前进　<b>S / ↓</b> 倒车　<b>A D / ← →</b> 转向</div>
+        <div><b>Shift</b> 加速　<b>Ctrl / B</b> 刹车　<b>Space</b> 跳跃</div>
+        <div><b>E / Enter</b> 查看展板　<b>M</b> 地图　<b>R</b> 复位</div>
+        <div><b>H</b> 鸣笛　<b>左键拖动</b> 旋转视角　<b>滚轮</b> 缩放</div>
+      </div>
+    </section>
+
+    <section id="status" class="card">
+      <div class="row"><span>成就</span><strong id="achievement-count">0 / 5</strong></div>
+      <div class="row"><span>时速</span><strong id="speed-value">0 km/h</strong></div>
+      <div class="meter"><i id="boost-fill"></i></div>
+      <div class="meter-label">氮气能量</div>
+    </section>
+
+    <div id="interact-prompt" class="pill" hidden>按 E 查看展板内容</div>
+    <div id="toast" class="toast" hidden></div>
+
+    <section id="minimap-box" class="card">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div class="map-label">地图 · 橙色为展板</div>
+    </section>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-panel card">
+        <button id="modal-close" type="button" aria-label="关闭">×</button>
+        <div id="modal-tag" class="brand"></div>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="touch-controls">
+      <div class="touch-group">
+        <button data-key="left" type="button">◀</button>
+        <button data-key="right" type="button">▶</button>
+      </div>
+      <div class="touch-group">
+        <button data-key="up" type="button">前进</button>
+        <button data-key="down" type="button">倒车</button>
+        <button data-key="boost" type="button">加速</button>
+        <button data-key="jump" type="button">跳跃</button>
+        <button data-key="interact" type="button">查看</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

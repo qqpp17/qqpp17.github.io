@@ -27,6 +27,14 @@ period_en: "2026.08 — present"
 
 首页点阵词球与标语揭晓、经历页时间轴、荣誉页证书灯箱、项目列表与浅色主题切换的整站导览。
 
+## 3D 驾驶探索 Demo
+
+原生 HTML + Three.js 的零构建 3D 交互作品集：低多边形岛屿上开车探索，接近展板按 <b>E</b> 查看内容，撞断路障、穿过拱门可解锁成就。
+
+<p><a href="/demo/portfolio3d/" target="_blank" rel="noopener" style="color:#6b8cff;text-decoration:none">新窗口打开 ↗</a>（建议桌面端体验，触屏有虚拟按键）</p>
+
+<iframe src="/demo/portfolio3d/" title="3D 驾驶探索作品集" loading="lazy" style="width:100%;height:720px;border:0;display:block;border-radius:12px;background:#bfe3f2" allow="autoplay"></iframe>
+
 ## 技术方案
 
 - 使用 Hugo 生成静态站点，自定义模板与设计系统，不修改主题源码
