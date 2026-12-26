@@ -100,6 +100,23 @@ const ui = {
   modalBody: document.getElementById('modal-body')
 };
 ui.intro.textContent = PORTFOLIO.intro;
+ui.introScreen = document.getElementById('intro-screen');
+ui.welcome = document.getElementById('welcome');
+
+let started = false;
+let introTime = 0;
+let shake = 0;
+
+function startExperience() {
+  if (started) return;
+  started = true;
+  if (ui.introScreen) {
+    ui.introScreen.classList.add('leaving');
+    setTimeout(() => ui.introScreen && ui.introScreen.remove(), 800);
+  }
+  if (ui.welcome) ui.welcome.hidden = false;
+  showToast('出发！用 WASD 开车，接近橙色展板按 E 查看');
+}
 
 const keys = Object.create(null);
 const state = {
@@ -574,6 +591,179 @@ for (let i = 0; i < 12; i++) {
 }
 
 /* =========================================================
+   开场巨型名牌（参考 bruno-simon 的姓名场景）
+   ========================================================= */
+const SIGN_Z = 30;
+
+function createSignTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  roundRectPath(ctx, 40, 40, c.width - 80, c.height - 80, 46);
+  ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ff6b3d';
+  ctx.font = '800 42px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('P O R T F O L I O   ·   2 0 2 6', c.width / 2, 152);
+  ctx.fillStyle = '#232a34';
+  ctx.font = '900 172px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('潘华珍', c.width / 2, 318);
+  ctx.fillStyle = '#667184';
+  ctx.font = '600 40px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('网络工程 · AI 应用开发 · 广州', c.width / 2, 408);
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+  return texture;
+}
+
+const signGroup = new THREE.Group();
+{
+  const panel = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 10),
+    new THREE.MeshBasicMaterial({ map: createSignTexture(), transparent: true, side: THREE.DoubleSide })
+  );
+  panel.position.y = 9;
+  signGroup.add(panel);
+  for (const side of [-1, 1]) {
+    const post = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.3, 0.36, 4.6, 8),
+      new THREE.MeshLambertMaterial({ color: '#3b4453' })
+    );
+    post.position.set(side * 6.4, 2.3, 0);
+    post.castShadow = true;
+    signGroup.add(post);
+  }
+}
+signGroup.position.set(0, 0, SIGN_Z);
+signGroup.rotation.y = Math.PI;
+scene.add(signGroup);
+
+/* =========================================================
+   轮胎印（漂移 / 急刹留痕）
+   ========================================================= */
+const SKID_COUNT = 640;
+const skidGeo = new THREE.PlaneGeometry(0.36, 1.15);
+skidGeo.rotateX(-Math.PI / 2);
+const skidMat = new THREE.MeshBasicMaterial({ color: '#39424f', transparent: true, opacity: 0.3, depthWrite: false });
+const skids = new THREE.InstancedMesh(skidGeo, skidMat, SKID_COUNT);
+skids.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+skids.frustumCulled = false;
+scene.add(skids);
+const skidPool = {
+  index: 0, clock: 0,
+  x: new Float32Array(SKID_COUNT), z: new Float32Array(SKID_COUNT),
+  a: new Float32Array(SKID_COUNT), t: new Float32Array(SKID_COUNT).fill(-99)
+};
+const skidDummy = new THREE.Object3D();
+let skidAccum = 0;
+let dustAccum = 0;
+
+function stampSkids() {
+  const cos = Math.cos(car.angle);
+  const sin = Math.sin(car.angle);
+  for (const side of [-1, 1]) {
+    const lx = side * 1.18;
+    const lz = -1.35;
+    const i = skidPool.index;
+    skidPool.x[i] = car.x + lx * cos + lz * sin;
+    skidPool.z[i] = car.z - lx * sin + lz * cos;
+    skidPool.a[i] = car.angle;
+    skidPool.t[i] = skidPool.clock;
+    skidPool.index = (skidPool.index + 1) % SKID_COUNT;
+  }
+}
+
+function updateSkids(dt) {
+  skidPool.clock += dt;
+  for (let i = 0; i < SKID_COUNT; i++) {
+    const age = skidPool.clock - skidPool.t[i];
+    const scale = age > 7 ? 0 : Math.max(0.001, 1 - age / 7);
+    skidDummy.position.set(skidPool.x[i], 0.045, skidPool.z[i]);
+    skidDummy.rotation.set(0, skidPool.a[i], 0);
+    skidDummy.scale.set(1, 1, scale);
+    skidDummy.updateMatrix();
+    skids.setMatrixAt(i, skidDummy.matrix);
+  }
+  skids.instanceMatrix.needsUpdate = true;
+}
+
+/* =========================================================
+   扬尘粒子
+   ========================================================= */
+const DUST_COUNT = 260;
+const dustGeo = new THREE.BufferGeometry();
+const dustPos = new Float32Array(DUST_COUNT * 3);
+const dustCol = new Float32Array(DUST_COUNT * 3);
+for (let i = 0; i < DUST_COUNT; i++) dustPos[i * 3 + 1] = -60;
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
+
+function createDustSprite() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+  g.addColorStop(0, 'rgba(255,255,255,0.9)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  size: 1.1, map: createDustSprite(), transparent: true,
+  depthWrite: false, vertexColors: true, sizeAttenuation: true
+}));
+dust.frustumCulled = false;
+scene.add(dust);
+const dustState = {
+  index: 0,
+  vx: new Float32Array(DUST_COUNT), vy: new Float32Array(DUST_COUNT),
+  vz: new Float32Array(DUST_COUNT), life: new Float32Array(DUST_COUNT)
+};
+
+function spawnDust(n, spread) {
+  const cos = Math.cos(car.angle);
+  const sin = Math.sin(car.angle);
+  for (let k = 0; k < n; k++) {
+    const i = dustState.index;
+    const side = k % 2 === 0 ? -1 : 1;
+    const lx = side * 1.18;
+    const lz = -1.5;
+    dustPos[i * 3] = car.x + lx * cos + lz * sin + (Math.random() - 0.5) * 0.5;
+    dustPos[i * 3 + 1] = 0.25 + Math.random() * 0.3;
+    dustPos[i * 3 + 2] = car.z - lx * sin + lz * cos + (Math.random() - 0.5) * 0.5;
+    dustState.vx[i] = -sin * car.speed * 0.12 + (Math.random() - 0.5) * spread;
+    dustState.vy[i] = 1.2 + Math.random() * spread * 0.5;
+    dustState.vz[i] = -cos * car.speed * 0.12 + (Math.random() - 0.5) * spread;
+    dustState.life[i] = 0.9 + Math.random() * 0.5;
+    dustState.index = (dustState.index + 1) % DUST_COUNT;
+  }
+}
+
+function updateDust(dt) {
+  for (let i = 0; i < DUST_COUNT; i++) {
+    if (dustState.life[i] <= 0) continue;
+    dustState.life[i] -= dt;
+    if (dustState.life[i] <= 0) { dustPos[i * 3 + 1] = -60; continue; }
+    dustPos[i * 3] += dustState.vx[i] * dt;
+    dustPos[i * 3 + 1] += dustState.vy[i] * dt;
+    dustPos[i * 3 + 2] += dustState.vz[i] * dt;
+    dustState.vy[i] -= 1.5 * dt;
+    const k = Math.min(1, dustState.life[i]) * 0.85;
+    dustCol[i * 3] = k; dustCol[i * 3 + 1] = k * 0.98; dustCol[i * 3 + 2] = k * 0.92;
+  }
+  dustGeo.attributes.position.needsUpdate = true;
+  dustGeo.attributes.color.needsUpdate = true;
+}
+
+/* =========================================================
    车辆模型与运动状态
    ========================================================= */
 const car = {
@@ -657,6 +847,7 @@ const KEY_MAP = {
 };
 
 window.addEventListener('keydown', event => {
+  if (!started) startExperience();
   if (event.code === 'Escape' && !ui.modal.hidden) {
     closeModal();
     return;
@@ -678,6 +869,8 @@ window.addEventListener('keyup', event => {
   const action = KEY_MAP[event.code];
   if (action) keys[action] = false;
 });
+
+if (ui.introScreen) ui.introScreen.addEventListener('pointerdown', startExperience);
 
 window.addEventListener('blur', () => {
   for (const key in keys) keys[key] = false;
@@ -808,6 +1001,22 @@ function playHonk() {
   });
 }
 
+function playThud(intensity) {
+  if (!state.audioOn || !audioContext) return;
+  const now = audioContext.currentTime;
+  const osc = audioContext.createOscillator();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(95, now);
+  osc.frequency.exponentialRampToValueAtTime(38, now + 0.18);
+  const gain = audioContext.createGain();
+  gain.gain.setValueAtTime(Math.min(0.12, 0.02 + intensity * 0.015), now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start(now);
+  osc.stop(now + 0.26);
+}
+
 function respawnCar() {
   car.x = 0;
   car.z = 12;
@@ -864,8 +1073,8 @@ ui.modal.addEventListener('click', event => {
    每帧更新逻辑
    ========================================================= */
 function updateCar(dt) {
-  const forward = (keys.up ? 1 : 0) - (keys.down ? 1 : 0);
-  const steerInput = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
+  const forward = started ? (keys.up ? 1 : 0) - (keys.down ? 1 : 0) : 0;
+  const steerInput = started ? (keys.left ? 1 : 0) - (keys.right ? 1 : 0) : 0;
   const boosting = Boolean(keys.boost && forward > 0 && car.boost > 1);
 
   if (boosting) {
@@ -901,13 +1110,23 @@ function updateCar(dt) {
   if (Math.abs(car.x) > limit) {
     car.x = Math.sign(car.x) * limit;
     car.speed *= -0.3;
+    shake = Math.min(0.8, shake + 0.35);
+    playThud(4);
   }
   if (Math.abs(car.z) > limit) {
     car.z = Math.sign(car.z) * limit;
     car.speed *= -0.3;
+    shake = Math.min(0.8, shake + 0.35);
+    playThud(4);
+  }
+  if (started && Math.abs(car.z - SIGN_Z) < 1.7 && Math.abs(car.x) < 10.5 && car.y < 6) {
+    car.z = SIGN_Z + Math.sign(car.z - SIGN_Z || 1) * 1.7;
+    car.speed *= -0.35;
+    shake = Math.min(0.9, shake + 0.4);
+    playThud(Math.abs(car.speed) + 2);
   }
 
-  if (keys.jump && car.grounded) {
+  if (started && keys.jump && car.grounded) {
     car.vy = 9.5;
     car.grounded = false;
   }
@@ -918,6 +1137,9 @@ function updateCar(dt) {
       car.y = 0;
       car.vy = 0;
       car.grounded = true;
+      shake = Math.min(0.8, shake + 0.3);
+      playThud(3);
+      spawnDust(10, 2.4);
     }
   }
 
@@ -935,6 +1157,15 @@ function updateCar(dt) {
     if (entry.front) entry.pivot.rotation.y = car.steer * 0.42;
   });
   wheelMeshes.forEach(wheel => { wheel.rotation.x = car.wheelSpin; });
+
+  skidAccum += dt;
+  dustAccum += dt;
+  const drifting = started && car.grounded && (
+    (Math.abs(car.steer) > 0.55 && Math.abs(car.speed) > 9) ||
+    (keys.brake && Math.abs(car.speed) > 6)
+  );
+  if (drifting && skidAccum > 0.03) { stampSkids(); skidAccum = 0; }
+  if (started && car.grounded && Math.abs(car.speed) > 13 && dustAccum > 0.06) { spawnDust(2, 1.2); dustAccum = 0; }
 
   const bob = Math.sin(performance.now() * 0.012) * Math.min(Math.abs(car.speed), 12) * 0.004;
   carGroup.position.set(car.x, car.y + bob, car.z);
@@ -974,6 +1205,8 @@ function updateProps(dt) {
         prop.knocked = true;
         state.knockedCount += 1;
         car.speed *= 0.93;
+        shake = Math.min(0.9, shake + 0.25 + Math.abs(car.speed) * 0.02);
+        playThud(Math.abs(car.speed));
         if (state.knockedCount >= 5) unlock('knock');
       }
       continue;
@@ -1022,6 +1255,14 @@ function updateCheckpointsAndBoards() {
   ui.interactPrompt.hidden = !state.activeBoard || !ui.modal.hidden;
 }
 
+function updateIntroCamera(dt) {
+  introTime += dt;
+  const a = introTime * 0.22;
+  const r = 30;
+  camera.position.set(Math.sin(a) * r, 10 + Math.sin(introTime * 0.5) * 1.4, SIGN_Z - Math.cos(a) * r);
+  camera.lookAt(0, 6.5, SIGN_Z);
+}
+
 function updateCamera(dt) {
   const totalYaw = car.angle + cameraYaw;
   const horizontal = Math.cos(cameraPitch) * cameraDist;
@@ -1033,6 +1274,19 @@ function updateCamera(dt) {
   camera.position.y += (targetY - camera.position.y) * alpha;
   camera.position.z += (targetZ - camera.position.z) * alpha;
   camera.lookAt(car.x + Math.sin(car.angle) * 1.8, car.y + 1.3, car.z + Math.cos(car.angle) * 1.8);
+
+  if (shake > 0.001) {
+    shake = Math.max(0, shake - dt * 1.8);
+    camera.position.x += (Math.random() - 0.5) * shake * 0.6;
+    camera.position.y += (Math.random() - 0.5) * shake * 0.45;
+    camera.position.z += (Math.random() - 0.5) * shake * 0.6;
+  }
+
+  const targetFov = 55 + Math.min(16, Math.abs(car.speed) * 0.75);
+  if (Math.abs(camera.fov - targetFov) > 0.05) {
+    camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 4);
+    camera.updateProjectionMatrix();
+  }
 }
 
 function drawMinimap() {
@@ -1083,7 +1337,10 @@ function animate() {
   updateCar(dt);
   updateProps(dt);
   updateCheckpointsAndBoards();
-  updateCamera(dt);
+  updateSkids(dt);
+  updateDust(dt);
+  if (started) updateCamera(dt);
+  else updateIntroCamera(dt);
 
   clouds.forEach(cloud => {
     cloud.mesh.position.x += cloud.speed * dt;

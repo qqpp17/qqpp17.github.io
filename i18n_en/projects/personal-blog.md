@@ -10,7 +10,7 @@ A site tour: the dotted word-globe hero and tagline reveal, the experience timel
 
 ## 3D Driving Demo
 
-A zero-build interactive portfolio in native HTML + Three.js: explore a low-poly island by car, press <b>E</b> near a board to read it, and unlock achievements by knocking over cones or passing through arches.
+A zero-build interactive portfolio in native HTML + Three.js: explore a low-poly island by car, press <b>E</b> near a board to read it, and unlock achievements by knocking over cones or passing through arches — with a bruno-simon-style giant-name intro, drift skid marks, dust particles and speed-based FOV.
 
 <p><a href="/demo/portfolio3d/" target="_blank" rel="noopener" style="color:#6b8cff;text-decoration:none">Open in a new tab ↗</a> (best on desktop; touch controls on mobile)</p>
 

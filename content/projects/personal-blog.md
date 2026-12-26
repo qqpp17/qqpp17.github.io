@@ -29,7 +29,7 @@ period_en: "2026.08 — present"
 
 ## 3D 驾驶探索 Demo
 
-原生 HTML + Three.js 的零构建 3D 交互作品集：低多边形岛屿上开车探索，接近展板按 <b>E</b> 查看内容，撞断路障、穿过拱门可解锁成就。
+原生 HTML + Three.js 的零构建 3D 交互作品集：低多边形岛屿上开车探索，接近展板按 <b>E</b> 查看内容，撞断路障、穿过拱门可解锁成就；含 bruno-simon 式巨型姓名开场、漂移胎印、扬尘与速度感 FOV 特效。
 
 <p><a href="/demo/portfolio3d/" target="_blank" rel="noopener" style="color:#6b8cff;text-decoration:none">新窗口打开 ↗</a>（建议桌面端体验，触屏有虚拟按键）</p>
 

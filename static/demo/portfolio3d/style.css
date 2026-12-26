@@ -253,3 +253,55 @@ button.active { background: var(--accent); color: #fff; }
   #status { top: auto; bottom: 92px; right: 15px; width: 140px; }
   #minimap-box { display: none; }
 }
+
+/* ===== 开场屏（参考 bruno-simon：巨型姓名 + 任意键开始） ===== */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(130% 130% at 50% 0%, rgba(216, 240, 255, 0.88) 0%, rgba(169, 220, 245, 0.6) 55%, rgba(133, 200, 232, 0.42) 100%);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.75s ease, visibility 0.75s;
+  cursor: pointer;
+}
+#intro-screen.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+.intro-name {
+  margin: 16px 0 8px;
+  font-size: clamp(64px, 14vw, 148px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-shadow: 0 8px 0 rgba(255, 255, 255, 0.5), 0 26px 44px rgba(28, 44, 66, 0.22);
+}
+.intro-sub {
+  margin: 0;
+  font-size: clamp(14px, 2.4vw, 19px);
+  color: var(--muted);
+  letter-spacing: 0.14em;
+}
+.intro-hint {
+  margin-top: 46px;
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  animation: intro-pulse 1.8s ease-in-out infinite;
+}
+@keyframes intro-pulse {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
