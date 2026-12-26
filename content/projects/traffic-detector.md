@@ -52,6 +52,14 @@ repo: "https://github.com/qqpp17/malicious-traffic-detector"
 - **完全离线可视化**：Chart.js 本地托管，无外网 CDN，内网/离线演示也能出图
 - **可解释 + 可复现**：每条结果附特征偏离依据；`npm run train` 可从数据集复现模型与指标
 
+## 运行效果
+
+登录 → 统计仪表盘 → 在线检测（SYN Flood 示例一键识别为 DoS）→ 检测记录 → 结果详情（含关键特征偏离依据）：
+
+![恶意流量识别系统运行效果](/img/projects/traffic-detector-demo.gif)
+
+> 本地复现：克隆仓库后依次执行 `npm install`、`python -m pip install -r requirements.txt`、`npm start`，浏览器访问 `http://localhost:3000/login.html`（演示账号 `admin / admin123`）。
+
 ## 说明与边界
 
 - 训练数据为**按公开入侵检测数据集特征分布合成的示例数据**，不含真实用户流量或个人信息；合成数据类别边界较清晰，真实网络环境下准确率会低于报告值

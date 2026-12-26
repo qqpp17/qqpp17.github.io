@@ -46,6 +46,14 @@ The final deliverable of the *Web Application Development Practicum*: a **runnab
 - **Fully offline visualization**: Chart.js is self-hosted, so charts render even on intranets / offline demos
 - **Explainable & reproducible**: every result carries feature-deviation reasoning; `npm run train` reproduces the model and metrics from the dataset
 
+## Live Demo
+
+Login → stats dashboard → online detection (the SYN-Flood preset is classified as DoS in one click) → history records → result detail with feature-deviation reasoning:
+
+![Malicious traffic detector in action](/img/projects/traffic-detector-demo.gif)
+
+> Reproduce locally: clone the repo, then run `npm install`, `python -m pip install -r requirements.txt`, `npm start`, and open `http://localhost:3000/login.html` (demo account `admin / admin123`).
+
 ## Notes & Limits
 
 - Training data is **synthetic**, generated to match the feature distribution of public intrusion-detection datasets — it contains no real user traffic or personal data; because synthetic classes are cleanly separated, real-world accuracy will be lower than reported
