@@ -51,17 +51,17 @@
   "id": "projects",
   "title": "代表项目",
   "source": "项目",
-  "content": "项目 作品 做过 颐康智衣 中草药识别 写通知助手 数据可视化大屏 花花智能体 个人博客",
-  "a_zh": "代表项目：颐康智衣（适老化智能养老监护服装）、中草药识别（MindSpore）、数据可视化大屏（Spring Boot + React + Cesium）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客和花花智能体。完整介绍在「项目」页。",
-  "a_en": "Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing), Chinese-herb recognition (MindSpore), Data Visualization Dashboard (Spring Boot + React + Cesium), Notice Writer (an AI Skill), plus this Enlighten-style blog and the Huahua Agent. Details on the Projects page."
+  "content": "项目 作品 做过 颐康智衣 开源 healthy 中草药识别 写通知助手 数据可视化大屏 花花智能体 个人博客",
+  "a_zh": "代表项目：颐康智衣（适老化智能养老监护服装，已开源）、中草药识别（MindSpore）、数据可视化大屏（Spring Boot + React + Cesium）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客和花花智能体。完整介绍在「项目」页。",
+  "a_en": "Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing, open-sourced), Chinese-herb recognition (MindSpore), Data Visualization Dashboard (Spring Boot + React + Cesium), Notice Writer (an AI Skill), plus this Enlighten-style blog and the Huahua Agent. Details on the Projects page."
  },
  {
   "id": "yikang-zhiyi",
   "title": "颐康智衣",
   "source": "项目",
-  "content": "颐康智衣 适老化 智能养老 监护服装 乡村老人 智能体编排 RAG 知识库 小程序",
-  "a_zh": "「颐康智衣」是面向乡村老人的适老化智能养老监护服装项目，华珍负责智能体编排与 RAG 知识库建设，配套小程序准备上线，代码暂未公开。",
-  "a_en": "\"Yikang Zhiyi\" is an age-friendly smart monitoring clothing project for rural elderly. Huaizhen handled agent orchestration and the RAG knowledge base, with a companion mini-program preparing to launch; the code is not public yet."
+  "content": "颐康智衣 适老化 智能养老 监护服装 乡村老人 智能体编排 RAG 知识库 小程序 开源 healthy 仓库",
+  "a_zh": "「颐康智衣」是面向乡村老人的适老化智能养老监护服装项目，华珍负责智能体编排与 RAG 知识库建设，配套小程序准备上线，相关代码已开源（healthy 仓库）。",
+  "a_en": "\"Yikang Zhiyi\" is an age-friendly smart monitoring clothing project for rural elderly. Huaizhen handled agent orchestration and the RAG knowledge base, with a companion mini-program preparing to launch; the code is open-sourced (the healthy repo)."
  },
  {
   "id": "data-dashboard",

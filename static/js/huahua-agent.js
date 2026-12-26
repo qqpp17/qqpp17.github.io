@@ -66,8 +66,8 @@
     },
     {
       keys: ['颐康智衣', '养老', '监护服', '适老', '智能服'],
-      zh: '「颐康智衣」是面向乡村老人的适老化智能养老监护服装项目，华珍负责智能体编排与 RAG 知识库建设，配套小程序准备上线，代码暂未公开。',
-      en: '"Yikang Zhiyi" is an age-friendly smart monitoring clothing project for rural elderly. Huaizhen handled agent orchestration and the RAG knowledge base, with a companion mini-program preparing to launch; the code is not public yet.'
+      zh: '「颐康智衣」是面向乡村老人的适老化智能养老监护服装项目，华珍负责智能体编排与 RAG 知识库建设，配套小程序准备上线，相关代码已开源（healthy 仓库）。',
+      en: '"Yikang Zhiyi" is an age-friendly smart monitoring clothing project for rural elderly. Huaizhen handled agent orchestration and the RAG knowledge base, with a companion mini-program preparing to launch; the code is open-sourced (the healthy repo).'
     },
     {
       keys: ['中草药', '中药', 'mindspore', 'herb'],
@@ -80,9 +80,9 @@
       en: 'Won a provincial bronze award at the 15th "Challenge Cup" Guangdong College Students Entrepreneurship Plan Competition, for the project "Zhihu Yuling — dynamic-posture-recognition smart protective clothing for the rural elderly".'
     },
     {
-      keys: ['项目', '作品', '做过', '颐康', '通知', 'project', 'portfolio'],
-      zh: '代表项目：颐康智衣（适老化智能养老监护服装）、中草药识别（MindSpore）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客。完整介绍在「项目」页。',
-      en: 'Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing), Chinese-herb recognition (MindSpore), Notice Writer (an AI Skill), and this Enlighten-style personal blog. Details live on the Projects page.'
+      keys: ['项目', '作品', '做过', '颐康', '通知', 'healthy', 'project', 'portfolio'],
+      zh: '代表项目：颐康智衣（适老化智能养老监护服装，已开源）、中草药识别（MindSpore）、写通知助手（AI Skill），以及这个 Enlighten 风格的个人博客。完整介绍在「项目」页。',
+      en: 'Selected projects: Yikang Zhiyi (elderly-care smart monitoring clothing, open-sourced), Chinese-herb recognition (MindSpore), Notice Writer (an AI Skill), and this Enlighten-style personal blog. Details live on the Projects page.'
     },
     {
       keys: ['写通知', '通知助手', 'notice writer', '通知模板'],

@@ -34,3 +34,4 @@ Captured on the uni-app H5 build against the local Node backend demo mode: healt
 - Bronze Award, 15th "Challenge Cup" Guangdong College Students Entrepreneurship Plan Competition
 - Selected as a key project of the Guangdong "Climb Plan"
 - Co-author of an ICR paper (not first author)
+- Source code open sourced: [qqpp17/healthy](https://github.com/qqpp17/healthy) (upstream team repo: [Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou))

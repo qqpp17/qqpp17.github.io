@@ -13,6 +13,7 @@ title_en: "Yikang Zhiyi — Fall-Detection Agent for the Elderly"
 summary_en: "Wearable project for rural elderly fall prevention: dynamic posture recognition, dialect speech, health Q&A and alert advice. Core developer."
 role_en: "Core developer · Agent orchestration & RAG"
 period_en: "2025.10 — present"
+repo: "https://github.com/qqpp17/healthy"
 ---
 
 ## 项目背景
@@ -51,3 +52,4 @@ uni-app H5 端实拍（连接本地 Node 后端演示模式）：首页健康总
 - 获第十五届“挑战杯”广东大学生创业计划竞赛铜奖
 - 入选“攀登计划”省重点项目
 - 参与 ICR 论文撰写（非第一作者）
+- 项目代码已开源：[qqpp17/healthy](https://github.com/qqpp17/healthy)（上游团队仓库：[Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou)）
