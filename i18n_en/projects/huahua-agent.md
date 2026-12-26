@@ -4,6 +4,12 @@ A personal blog can usually only be "read", not "asked". Visitors who want to kn
 
 The Huahua Agent adds a conversational entry point to the site: a circular floating button at the bottom-right that **auto-opens on every refresh**. Visitors ask about Huaizhen in natural language, and Huahua retrieves from a private document library and answers. It is itself an interactive piece of this blog.
 
+## Live Demo
+
+![Live demo](/img/projects/huahua-agent-demo.gif)
+
+Ask Huahua “who are you”, “signature projects” or “how to contact HuaiZhen” — every answer carries a source tag (keyword / semantic retrieval), all without leaving the blog.
+
 ## Interaction (modeled on Zhihu's "Kanshan")
 
 - **Circular FAB that morphs in place**: the bottom-right button morphs into an ✕ on click, and the panel grows from the button's corner (transform-origin bottom-right with a spring easing) rather than sliding in from the screen edge

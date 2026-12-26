@@ -4,6 +4,12 @@ Being class monitor, the most draining part isn't the work itself — it's writi
 
 Notice Writer hands that repetitive work to AI: I turned my notice-writing rules into a reusable Skill. Give it the activity info and it drafts the notice in one shot.
 
+## Live Demo
+
+![Live demo](/img/projects/notice-writer-demo.gif)
+
+Fill in the on-page demo form and a ready-to-send class notice with emoji labels is generated live below; empty fields are dropped automatically.
+
 ## What It Solves
 
 - **Missing details**: 8 required fields (type / topic / time / place / audience / issuer / how to join / key content). If anything is missing it asks first — never guesses dates, invents places or makes up benefits

@@ -2,6 +2,12 @@
 
 I wanted a long-lived personal homepage to present my experience, coursework projects and technical writing, and to serve as a frontend exercise at the same time: no React/Vue framework, no npm build chain — plain HTML / CSS / JavaScript only, so GitHub Pages can host it directly.
 
+## Live Demo
+
+![Live demo](/img/projects/personal-blog-demo.gif)
+
+A site tour: the dotted word-globe hero and tagline reveal, the experience timeline, the honors certificate lightbox, the projects grid, and the light theme.
+
 ## Technical Approach
 
 - Static site generated with Hugo, custom templates and design system, without touching any theme source code
