@@ -299,6 +299,7 @@ function mulberry32(seed) {
 
 const random = mulberry32(9527);
 const props = [];
+const solidColliders = [];
 const arches = [];
 const boards = [];
 const clouds = [];
@@ -338,6 +339,7 @@ function addTree(x, z, scale = 1) {
   group.position.set(x, 0, z);
   group.rotation.y = random() * Math.PI * 2;
   scene.add(group);
+  solidColliders.push({ x, z, r: 0.6 + 0.55 * scale, label: 'tree' });
 }
 
 for (let i = 0; i < 75; i++) {
@@ -434,6 +436,7 @@ function addLamp(x, z) {
   group.add(head);
   group.position.set(x, 0, z);
   scene.add(group);
+  solidColliders.push({ x, z, r: 0.65, label: 'lamp' });
 }
 
 for (let t = -30; t <= 30; t += 20) {
@@ -505,6 +508,14 @@ function addArch(spec, index) {
   group.position.set(spec.x, 0, spec.z);
   group.rotation.y = spec.rotation;
   scene.add(group);
+  {
+    const cr = Math.cos(spec.rotation);
+    const sr = Math.sin(spec.rotation);
+    for (const side of [-1, 1]) {
+      const lx = side * 5.5;
+      solidColliders.push({ x: spec.x + lx * cr, z: spec.z - lx * sr, r: 1.15, label: 'arch' });
+    }
+  }
   arches.push({ x: spec.x, z: spec.z, passed: false, index });
 }
 
@@ -570,6 +581,13 @@ PORTFOLIO.boards.forEach(spec => {
   group.position.set(x, 0, z);
   group.rotation.y = Math.atan2(-x, -z);
   scene.add(group);
+  {
+    const cr = Math.cos(group.rotation.y);
+    const sr = Math.sin(group.rotation.y);
+    for (const lx of [-3, 0, 3]) {
+      solidColliders.push({ x: x + lx * cr, z: z - lx * sr, r: 2.15, label: 'board' });
+    }
+  }
   boards.push({ ...spec, x, z, mesh: group });
 });
 
@@ -641,6 +659,8 @@ const signGroup = new THREE.Group();
 signGroup.position.set(0, 0, SIGN_Z);
 signGroup.rotation.y = Math.PI;
 scene.add(signGroup);
+solidColliders.push({ x: -6.4, z: SIGN_Z, r: 0.85, label: 'sign-post' });
+solidColliders.push({ x: 6.4, z: SIGN_Z, r: 0.85, label: 'sign-post' });
 
 /* =========================================================
    轮胎印（漂移 / 急刹留痕）
@@ -1120,10 +1140,31 @@ function updateCar(dt) {
     playThud(4);
   }
   if (started && Math.abs(car.z - SIGN_Z) < 1.7 && Math.abs(car.x) < 10.5 && car.y < 6) {
-    car.z = SIGN_Z + Math.sign(car.z - SIGN_Z || 1) * 1.7;
+    car.z = SIGN_Z + Math.sign(car.z - SIGN_Z || 1) * 1.76;
     car.speed *= -0.35;
     shake = Math.min(0.9, shake + 0.4);
     playThud(Math.abs(car.speed) + 2);
+  }
+  if (car.y < 2.4) {
+    for (const c of solidColliders) {
+      const dx = car.x - c.x;
+      const dz = car.z - c.z;
+      const d = Math.hypot(dx, dz);
+      const min = c.r + 1.45;
+      if (d < min && d > 0.0001) {
+        const nx = dx / d;
+        const nz = dz / d;
+        car.x = c.x + nx * (min + 0.06);
+        car.z = c.z + nz * (min + 0.06);
+        if (Math.abs(car.speed) > 3) {
+          shake = Math.min(0.8, shake + 0.28);
+          playThud(Math.abs(car.speed) * 0.7);
+        }
+        const headingDot = Math.sin(car.angle) * nx + Math.cos(car.angle) * nz;
+        if (car.speed * headingDot < 0) car.speed *= -0.35;
+        else car.speed *= 0.4;
+      }
+    }
   }
 
   if (started && keys.jump && car.grounded) {
@@ -1360,6 +1401,8 @@ function animate() {
 
   renderer.render(scene, camera);
 }
+
+window.__folio = { car, colliders: solidColliders, state, keys, startExperience };
 
 drawMinimap();
 animate();
