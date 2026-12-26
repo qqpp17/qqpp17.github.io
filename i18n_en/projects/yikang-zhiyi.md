@@ -2,12 +2,6 @@
 
 Falls among rural elderly are often discovered too late, and dialect speech makes voice interaction hard. Yikang Zhiyi brings posture recognition, dialect speech, health Q&A and alert advice together in a wearable device.
 
-## Live Demo
-
-![Live demo](/img/projects/yikang-zhiyi-demo.gif)
-
-Captured on the uni-app H5 build against the local Node backend demo mode: health overview home, live heart-rate / SpO2 / battery with SOS on the device page, weekly calendar and heart-rate trends, and the guardian/device-binding user page.
-
 ## Core Capabilities
 
 - **Dynamic posture recognition**: detects falls and other abnormal postures in real time and raises alerts

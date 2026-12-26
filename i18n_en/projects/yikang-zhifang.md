@@ -2,6 +2,12 @@
 
 Falls and sudden health events are among the most common and most dangerous risks for elderly people living alone or in rural areas. Yikang Zhifang targets "detect early, alert in time" with a safety solution for the elderly, part of the same Yikang family as Yikang Zhiyi.
 
+## Live Demo
+
+![Live demo](/img/projects/yikang-zhifang-demo.gif)
+
+Captured from the companion monitoring app (uni-app H5 against the local Node backend demo mode): health overview home, live heart-rate / SpO2 / battery with an SOS button on the device page, weekly calendar and heart-rate trends, and the guardian / device-binding user page.
+
 ## My Work
 
 - Took part in solution design and technology selection, mapping risk points in daily activity scenarios
