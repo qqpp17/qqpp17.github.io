@@ -22,9 +22,9 @@ repo: "https://github.com/qqpp17/healthy"
 
 ## 运行效果
 
-![运行效果](/img/projects/yikang-zhiyi-demo.gif?v=20261227)
+![运行效果](/img/projects/yikang-zhiyi-demo.gif?v=20261227b)
 
-uni-app H5 端实拍：悬浮 AI 入口与「小花」健康助手面板——按 Designeer 灵感页风格换肤（点阵画布、发丝线卡片、等宽字体标注、克制蓝强调），展示六阶段决策链流式输出、知识库依据引用（QA 编号）与离线验收模式。
+uni-app H5 端实拍：悬浮 AI 入口与「小花」健康助手面板——按 Designeer 灵感页风格换肤（点阵画布、发丝线卡片、等宽字体标注、克制蓝强调），展示六阶段决策链流式输出、知识库依据引用（QA 编号）与离线验收模式；气泡带 AI/用户头像，可在状态条一键切换「左右分列 / 同侧排列」（偏好持久化）。
 
 ## 核心能力
 
