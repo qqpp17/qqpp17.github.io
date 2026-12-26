@@ -6,7 +6,6 @@ tags: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk",
 tags_en: ["DeepAgent", "MCP", "RAG", "DashScope", "FAISS", "Paraformer-v2", "Vosk", "uni-app", "MQTT", "FastAPI"]
 role: "核心开发 · 智能体编排与 RAG"
 period: "2025.10 — 至今"
-repo: "https://github.com/qqpp17/healthy"
 featured: true
 weight: 1
 draft: false
@@ -32,7 +31,7 @@ period_en: "2025.10 — present"
 - **RAG 知识库**：基于通义千问（DashScope）、DashScope Embedding 与本地 FAISS，完成文档解析清洗、分块向量化、检索重排与效果评估
 - **多模态协同**：把姿态识别结果、语音输入与知识库检索统一到同一条对话链路中
 
-## 工程架构（代码已开源）
+## 工程架构
 
 - **前端**：uni-app + Vue 3 跨平台应用（H5 / 微信小程序），六个业务页面（首页、数据、详情、设备、用户、登录）+ SCSS 样式，全局状态管理与统一悬浮 AI 入口
 - **后端**：Node.js + Express，订阅 MQTT 设备数据后通过 WebSocket 实时推送前端，提供数据/设备/用户等 REST 接口；未接硬件时自动进入模拟数据模式便于联调
@@ -46,4 +45,3 @@ period_en: "2025.10 — present"
 - 获第十五届“挑战杯”广东大学生创业计划竞赛铜奖
 - 入选“攀登计划”省重点项目
 - 参与 ICR 论文撰写（非第一作者）
-- 项目代码已开源：[qqpp17/healthy](https://github.com/qqpp17/healthy)（上游团队仓库：[Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou)）

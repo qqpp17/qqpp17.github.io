@@ -18,5 +18,6 @@ Captured from the companion monitoring app (uni-app H5 against the local Node ba
 
 - Third Prize, 19th "Challenge Cup" Extracurricular Academic Sci-Tech Works Competition (college-level), School of Electronic Information & Control Engineering
 - Capabilities carried over into Yikang Zhiyi (dynamic posture recognition + voice interaction + health Q&A)
+- Source code open sourced: [qqpp17/healthy](https://github.com/qqpp17/healthy) (upstream team repo: [Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou))
 
 ![Third Prize certificate, 19th "Challenge Cup" college round](/img/honors/yikang-zhifang-third.jpg)

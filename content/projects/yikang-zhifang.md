@@ -6,7 +6,7 @@ tags: ["智能硬件", "姿态识别", "老年人关怀", "挑战杯"]
 tags_en: ["Smart hardware", "Posture recognition", "Elderly care", "Challenge Cup"]
 role: "团队成员 · 方案设计与实现"
 period: "2025.09 — 2025.11"
-repo: ""
+repo: "https://github.com/qqpp17/healthy"
 featured: true
 weight: 2
 draft: false
@@ -36,5 +36,6 @@ period_en: "2025.09 — 2025.11"
 
 - 获电子信息与控制工程学院**第十九届“挑战杯”广东大学生课外学术科技作品竞赛院赛 三等奖**
 - 相关能力沉淀后延续到「颐康智衣」项目中（动态姿态识别 + 语音交互 + 健康知识问答）
+- 项目代码已开源：[qqpp17/healthy](https://github.com/qqpp17/healthy)（上游团队仓库：[Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou)）
 
 ![第十九届“挑战杯”院赛三等奖证书](/img/honors/yikang-zhifang-third.jpg)

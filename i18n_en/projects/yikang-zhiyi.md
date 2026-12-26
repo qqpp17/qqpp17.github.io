@@ -14,7 +14,7 @@ Falls among rural elderly are often discovered too late, and dialect speech make
 - **RAG knowledge base**: Tongyi Qianwen (DashScope), DashScope Embedding and local FAISS for document parsing, chunking, vectorization, retrieval re-ranking and evaluation
 - **Multimodal coordination**: posture results, speech input and knowledge retrieval unified into one conversation pipeline
 
-## Engineering Architecture (open source)
+## Engineering Architecture
 
 - **Frontend**: uni-app + Vue 3 cross-platform app (H5 / WeChat Mini Program), six business pages (home, data, detail, device, user, login) with SCSS, global state management and a unified floating AI entry
 - **Backend**: Node.js + Express, subscribing to MQTT device data and pushing it to the frontend over WebSocket; REST APIs for data/device/user; automatically falls back to a mock data mode when no hardware is connected
@@ -28,4 +28,3 @@ Falls among rural elderly are often discovered too late, and dialect speech make
 - Bronze Award, 15th "Challenge Cup" Guangdong College Students Entrepreneurship Plan Competition
 - Selected as a key project of the Guangdong "Climb Plan"
 - Co-author of an ICR paper (not first author)
-- Source code open sourced: [qqpp17/healthy](https://github.com/qqpp17/healthy) (upstream team repo: [Gamesome666/fulvshou](https://github.com/Gamesome666/fulvshou))
