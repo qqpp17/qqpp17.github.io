@@ -1145,12 +1145,12 @@ function updateCar(dt) {
     shake = Math.min(0.9, shake + 0.4);
     playThud(Math.abs(car.speed) + 2);
   }
-  if (car.y < 2.4) {
+  if (car.y < 4.2) {
     for (const c of solidColliders) {
       const dx = car.x - c.x;
       const dz = car.z - c.z;
       const d = Math.hypot(dx, dz);
-      const min = c.r + 1.45;
+      const min = c.r + 1.55;
       if (d < min && d > 0.0001) {
         const nx = dx / d;
         const nz = dz / d;
@@ -1403,6 +1403,31 @@ function animate() {
 }
 
 window.__folio = { car, colliders: solidColliders, state, keys, startExperience };
+
+/* ====== 面板折叠（欢迎卡 / 状态 HUD，localStorage 持久化） ====== */
+const foldPrefs = (() => {
+  try { return JSON.parse(localStorage.getItem('folio_fold')) || {}; } catch (e) { return {}; }
+})();
+function applyFold(card) {
+  if (!card) return;
+  const folded = card.classList.contains('folded');
+  const btn = card.querySelector('.fold-btn');
+  if (btn) btn.textContent = folded ? '+' : '\u2212';
+}
+[['welcome', 'fold-welcome'], ['status', 'fold-status']].forEach(([id]) => {
+  const card = document.getElementById(id);
+  if (!card) return;
+  if (foldPrefs[id]) card.classList.add('folded');
+  applyFold(card);
+  const btn = card.querySelector('.fold-btn');
+  if (btn) btn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    card.classList.toggle('folded');
+    applyFold(card);
+    foldPrefs[id] = card.classList.contains('folded');
+    try { localStorage.setItem('folio_fold', JSON.stringify(foldPrefs)); } catch (e) { /* ignore */ }
+  });
+});
 
 drawMinimap();
 animate();
