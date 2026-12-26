@@ -24,7 +24,7 @@ repo: "https://github.com/qqpp17/healthy"
 
 ![运行效果](/img/projects/yikang-zhiyi-demo.gif)
 
-uni-app H5 端实拍（连接本地 Node 后端演示模式）：首页健康总览、设备页心率/血氧/电量实时状态与紧急呼叫、数据页周历与心率趋势、用户页守护人与设备绑定。
+uni-app H5 端实拍：悬浮 AI 入口与「小花」健康助手面板——按 Designeer 灵感页风格换肤（点阵画布、发丝线卡片、等宽字体标注、克制蓝强调），展示六阶段决策链流式输出、知识库依据引用（QA 编号）与离线验收模式。
 
 ## 核心能力
 

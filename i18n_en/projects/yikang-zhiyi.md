@@ -6,7 +6,7 @@ Falls among rural elderly are often discovered too late, and dialect speech make
 
 ![Live demo](/img/projects/yikang-zhiyi-demo.gif)
 
-Captured on the uni-app H5 build against the local Node backend demo mode: health overview home, live heart-rate / SpO2 / battery with SOS on the device page, weekly calendar and heart-rate trends, and the guardian/device-binding user page.
+Captured on the uni-app H5 build: the floating AI entry and the Xiaohua health-assistant panel, reskinned in the Designeer catalog style (dot-grid canvas, hairline cards, monospace labels, restrained blue), streaming the six-stage decision chain with knowledge-base citations in offline acceptance mode.
 
 ## Core Capabilities
 
